@@ -16,8 +16,8 @@ from payload import command_of
 
 HINT = 'python -I "<skill>/scripts/guard.py" check'
 POLL_SECONDS = 5.0
-FLAGS = (("ram_gb", "--ram-gb", "free RAM in GB"), ("cpu", "--cpu", "CPU load in %"),
-         ("disk", "--disk", "disk busy time in %"), ("timeout", "--timeout", "seconds to wait"))
+FLAGS = (("ram_gb", "--ram-gb", "free RAM in GB"), ("cpu", "--cpu", "CPU load in %%"),
+         ("disk", "--disk", "disk busy time in %%"), ("timeout", "--timeout", "seconds to wait"))
 
 
 def arguments():
