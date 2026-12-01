@@ -6,6 +6,7 @@ MEGABYTE = 1_000_000
 LARGE_BYTES = 5 * MEGABYTE
 SHOWN = 4
 TOOLING = re.compile(r"(^|/)(\.ia|\.claude|\.cursor|\.aider[^/]*)(/|$)|(^|/)CLAUDE(\.local)?\.md$")
+IA_FOLDER = re.compile(r"(^|/)\.ia(/|$)")
 SECRET_NAME = re.compile(r"(^|/)(\.env(\.(?!(example|sample|template|dist)$)[^/]+)?|id_(rsa|ed25519|ecdsa)[^/]*"
                          r"|[^/]+\.(pem|key|p12|pfx|keystore|jks)|[^/]*credentials[^/]*\.json"
                          r"|[^/]*service-account[^/]*\.json|\.npmrc|\.pypirc|\.netrc)$")
@@ -37,9 +38,9 @@ def _secret_in(file):
     return None
 
 
-def classify(root, entry):
+def classify(root, entry, allow_ia=False):
     path, file = entry["path"], root / entry["path"]
-    if TOOLING.search(path):
+    if TOOLING.search(path) and not (allow_ia and IA_FOLDER.search(path)):
         return TOOLING_KIND, "AI tooling path, never committed"
     if SECRET_NAME.search(path) and not entry["deleted"]:
         return SECRET_KIND, "file name of a secret store"

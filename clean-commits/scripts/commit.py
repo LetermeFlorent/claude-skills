@@ -24,7 +24,7 @@ def _relative(root, raw):
     return resolved.relative_to(root).as_posix() if resolved.is_relative_to(root) else None
 
 
-def _paths(root, wanted, allow_large):
+def _paths(root, wanted, allow_large, allow_ia):
     known = {entry["path"]: entry for entry in changes(root)}
     known.update({entry["from"]: {**entry, "path": entry["from"]} for entry in list(known.values()) if "from" in entry})
     picked, problems = [], []
@@ -37,7 +37,7 @@ def _paths(root, wanted, allow_large):
         if entry is None:
             problems.append(f"{path} has no change to commit (list files one by one, not folders)")
             continue
-        kind, reason = classify(root, entry)
+        kind, reason = classify(root, entry, allow_ia)
         if kind != OK_KIND and not (kind == LARGE_KIND and allow_large):
             problems.append(f"{path} is {kind}: {reason}")
         picked.append(entry)
@@ -70,6 +70,7 @@ def main():
     parser.add_argument("--message-file", default=STDIN, help="file holding the message, - for stdin (default)")
     parser.add_argument("--language", choices=LANGUAGES, help="language the user chose, when there is no history")
     parser.add_argument("--allow-large", action="store_true", help="the user agreed to commit a large new file")
+    parser.add_argument("--allow-ia", action="store_true", help="private repository: .ia/ files may be committed")
     args = parser.parse_args()
     root = find_root(Path.cwd())
     given = Path(args.message_file)
@@ -77,7 +78,7 @@ def main():
     busy = operation(root)
     found = profile(root)
     wanted, problems = _language(found, args.language)
-    entries, path_problems = _paths(root, args.paths, args.allow_large)
+    entries, path_problems = _paths(root, args.paths, args.allow_large, args.allow_ia)
     problems += path_problems + check(text, found, wanted)
     problems += [f"a {busy} is in progress: ask the user"] if busy else []
     if problems:

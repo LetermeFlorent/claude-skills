@@ -36,6 +36,9 @@ the command fails: `git ls-files` and every unpushed commit (`git diff --name-on
 none of these paths. One found: no push; untrack it (`git rm --cached`, add it to `.git/info/exclude`) and
 tell the user. Already in pushed history: tell the user, never rewrite it alone.
 
+Private repository (`PRIVATE` or `INTERNAL`): `.ia/` may be committed and pushed, through clean-commits'
+`commit.py --allow-ia`. Other AI files stay out there too.
+
 ## Never
 
 `Co-Authored-By` or `Claude-` trailer, "Generated with" line, claude.ai or claude.com link, AI tool named as

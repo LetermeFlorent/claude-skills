@@ -49,19 +49,22 @@ class MessageTest(unittest.TestCase):
 
 
 class PathsTest(unittest.TestCase):
-    def kind(self, name, text=""):
+    def kind(self, name, text="", allow_ia=False):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         (root / name).write_text(text, encoding="utf-8")
-        return classify(root, {"path": name, "new": True, "deleted": False})[0]
+        return classify(root, {"path": name, "new": True, "deleted": False}, allow_ia)[0]
 
     def test_kinds(self):
         self.assertEqual(self.kind(".env"), SECRET_KIND)
         self.assertEqual(self.kind(".env.example"), OK_KIND)
         self.assertEqual(self.kind("config.ts", "key = 'sk-ant-" + "a" * 30 + "'"), SECRET_KIND)
         self.assertEqual(self.kind(".ia/plan.md"), TOOLING_KIND)
+        self.assertEqual(self.kind(".ia/plan.md", allow_ia=True), OK_KIND)
+        self.assertEqual(self.kind(".ia/.env", allow_ia=True), SECRET_KIND)
+        self.assertEqual(self.kind("CLAUDE.md", allow_ia=True), TOOLING_KIND)
         self.assertEqual(self.kind("src/app.ts", "export {}"), OK_KIND)
 
 
