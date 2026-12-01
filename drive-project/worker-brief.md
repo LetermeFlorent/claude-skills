@@ -68,6 +68,10 @@ skipped: <what you did not do or check, and the risk; or none>
   read each screenshot, then browser-bidi Procedure step 5 for the port it released. launch.py and bidi.py
   only to click, type, wait for a selector or sign in. Headless always. Visual proof pastes command,
   screenshot path and a text or value read showing the change.
+- The user never hears or sees a test: sound muted or sent to a dummy device (`SDL_AUDIODRIVER=dummy`,
+  `--mute-audio`, null sink), windows hidden (headless mode, `QT_QPA_PLATFORM=offscreen`,
+  `xvfb-run`, an off-screen desktop). No hidden way for that program: `skipped:` names the test and why,
+  never run it in the open.
 - Code written follows clean-code's Writing code rules (`<repo>/clean-code/SKILL.md`): Read that part once.
 - Check failing only on a file of Running beside: once more; still only there, `done: no` with `neighbour:`
   and failing lines under check.
