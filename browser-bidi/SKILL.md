@@ -23,7 +23,8 @@ These hold for every task, whatever the page.
 
 1. Pick mode yourself, never ask. `--visible` when a person must see or act in window: sign-in, code or
    phone check, user says they want to watch. Headless for everything else (reading, checks,
-   screenshots, /browser-bidi).
+   screenshots, /browser-bidi). Sound always muted (Chrome `--mute-audio`, Firefox `media.volume_scale`
+   `0.0`): the user never hears a test.
 2. One port per task, never shared. Profile `<temp>/claude-skills/<browser>-<port>` (`chrome-9300`,
    `firefox-9300`), downloads in `<browser>-<port>-downloads`, session in `bidi-<port>.session`. Never
    user's profile.

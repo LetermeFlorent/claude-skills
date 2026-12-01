@@ -77,7 +77,7 @@ def browser_arguments(profile, size, headless, firefox):
         return [str(find_firefox()), "-no-remote", "-profile", str(profile), "-width", str(size[0]),
                 "-height", str(size[1])] + (["-headless"] if headless else [])
     return [str(CHROME), "--no-first-run", "--no-default-browser-check", "--disable-features=Translate",
-            f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}"] + (
+            "--mute-audio", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}"] + (
         ["--headless=new", "--hide-scrollbars"] if headless else [])
 
 

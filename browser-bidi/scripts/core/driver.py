@@ -119,7 +119,8 @@ def write_firefox_prefs(profile):
              "permissions.default.microphone": 2, "network.cookie.cookieBehavior": 1,
              "privacy.donottrackheader.enabled": True, "browser.download.folderList": 2,
              "browser.download.useDownloadDir": True, "browser.download.dir": str(downloads),
-             "browser.download.always_ask_before_handling_new_types": False}
+             "browser.download.always_ask_before_handling_new_types": False,
+             "media.volume_scale": "0.0"}
     lines = [f"user_pref({json.dumps(name)}, {json.dumps(value)});" for name, value in prefs.items()]
     (profile / "user.js").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

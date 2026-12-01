@@ -10,6 +10,7 @@ import launch
 import measure_images
 from actions import inputs, reading
 from core.common import driver_port, profile_dir, split_value
+from core.browser import browser_arguments
 from core.driver import build_of, write_firefox_prefs
 from actions.forms import literal
 from actions.page import flatten, index_of, locator, plain
@@ -38,7 +39,12 @@ class CommonTest(unittest.TestCase):
             write_firefox_prefs(profile)
             lines = (profile / "user.js").read_text(encoding="utf-8").splitlines()
         self.assertIn('user_pref("marionette.port", 0);', lines)
+        self.assertIn('user_pref("media.volume_scale", "0.0");', lines)
         self.assertTrue(all(line.startswith("user_pref(") and line.endswith(");") for line in lines))
+
+    def test_chrome_is_muted_in_both_modes(self):
+        for headless in (True, False):
+            self.assertIn("--mute-audio", browser_arguments(Path("p"), (800, 600), headless, False))
 
 
 class SharedTest(unittest.TestCase):
