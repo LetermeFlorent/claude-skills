@@ -28,6 +28,7 @@ Each line gives the command that starts the skill and what it does.
 | clean-architecture | `/clean-arch` | audits and reorganises the folder tree: misplaced, duplicated and useless files, crowded folders, cycles |
 | drive-project | `/drive` | takes a goal to pushed commits: every question first, then a silent run that shows only a percentage, every task handed to helper agents |
 | clean-commits | `/commit` | splits changes into clean commits, one per intention |
+| github-access | none | reaches GitHub through the accounts tool, without a login window, and never pushes AI files to a public repository |
 | limited-run | `/limited-run` | starts each task with a memory limit and closes it as soon as it is no longer needed |
 | claude-model-effort | `/claude-model-effort` | picks the Claude model and effort level for each agent, never the max effort |
 | other-model-effort | `/other-model-effort` | the same choice for models that are not Claude, in light, all-round and top tiers |

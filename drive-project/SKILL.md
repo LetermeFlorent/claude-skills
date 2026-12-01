@@ -88,6 +88,7 @@ user's language.
 | Page or layout seen | browser-bidi |
 | Failure then fix that worked | project skill (Project skills) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
+| Push, close box | github-access: no AI file pushed to a public repository |
 | Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (scout and optimise boxes) |
 
 ## Procedure

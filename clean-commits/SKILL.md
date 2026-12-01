@@ -19,6 +19,7 @@ Hold for every commit, whichever skill calls.
 2. Own paths only, named one by one. Never `git add .`, `-A`, `-a`, folder or glob. Changes you did not make belong to another session: no stash, reset, checkout or clean. Own ones not thrown away either: drop line with edit, never `git checkout`, `restore` or `reset` on path.
 3. Never `--no-verify`, force push, or `--amend` on commit this run did not make. Failing hook or check blocks commit until fixed or user decides.
 4. GitHub only via `push.py` (see Push and the accounts tool). No bare `fetch`, `pull`, `ls-remote` or `gh`.
+   Public repository: github-access skill's AI files rule holds before every push (`<skill>/../github-access/SKILL.md`).
 5. Refusal or crash of `commit.py`: fix or report, never bypass with plain `git commit`.
 
 ## Procedure
