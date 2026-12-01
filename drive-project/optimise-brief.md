@@ -1,5 +1,14 @@
 # Final optimisation
 
+## Search
+
+Several `scout` workers search side by side before the optimise worker changes anything, one per area:
+time and CPU; memory; disk, network and start-up; build, bundle and dependency size. Scout reads and
+measures, never edits. Per optimisation found, one line: file and line, what to change, measured cost now,
+expected gain, risk. Nothing found in its area: `none found`, with what it measured.
+
+## Change
+
 Optimise chain of drive-project, after `final`, before `clean`, only when start answer optimise is `yes`.
 Goal: run uses least resource possible (CPU, memory, disk, network, energy), nothing degraded. Paths: only
 the `files:` of your chain. Defects elsewhere reported, not fixed.

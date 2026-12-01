@@ -88,7 +88,7 @@ user's language.
 | Page or layout seen | browser-bidi |
 | Failure then fix that worked | project skill (Project skills) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
-| Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (optimise box) |
+| Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (scout and optimise boxes) |
 
 ## Procedure
 
@@ -150,8 +150,13 @@ One pass, in order.
        (failure run kit lists as already failing stays), then proof of start answer on what done means, end
        to end. Row Running tests at minimum. New failure: fix box added to the chain that owns the file,
        `final` resent after.
-     - `optimise`, only on start answer optimise `yes`, row Performance and profiling: optimise-brief.md on
-       run's files; before and after measures pasted.
+     - `scout`, only on start answer optimise `yes`: one chain per area of Search part of
+       `optimise-brief.md`, all `after: final`, started together, row Performance and profiling, box action
+       `Search part of <repo>/drive-project/optimise-brief.md, area <area>`, `files: none`, read only, `check: findings measured`.
+       Each puts the optimisations it found on run's files, measured, under `findings:`.
+     - `optimise`, only on start answer optimise `yes`, `after:` every `scout`, row Performance and
+       profiling: optimise-brief.md on run's files; lead pastes every scout's `findings:` lines in its
+       `Answers:`. Before and after measures pasted.
      - `clean`: step 6.
      - `close`: step 7, row Run upkeep.
    Nothing to do lives outside this file.
@@ -193,7 +198,8 @@ Box `Mode`, options *rapide* and *complet*, each stating what it skips or runs. 
 goal reads as one small change (one feature, a few files, no new project), else *complet*. *complet* =
 Procedure from step 2 as written.
 
-*rapide*: no mapping, run kit, other question (but step 3), review, `final`, `optimise` or `clean` chain.
+*rapide*: no mapping, run kit, other question (but step 3), review, `final`, `scout`, `optimise` or `clean`
+chain.
 
 1. Plan per step 4, top lines `lead: running`, goal, `Run tag:`, `Mode: rapide`; one chain
    `## q1 <goal> | row: Everyday code, <model> <effort> | lessons: none | after: none | proof: found by worker`,
