@@ -108,7 +108,8 @@ In this order, none skipped.
     every agent row of `## Work done` come from the digest's `model:` line, never from memory;
     main session rows take the model and effort this session runs on. `## Future work`
     lists every step still needed, each with every field of the template filled: a step reading only
-    "finish the feature" or "see report" is not done. Set `State: STOPPED`.
+    "finish the feature" or "see report" is not done. Last step always: commit and push the work
+    through clean-commits once every check passes. Set `State: STOPPED`.
 12. `resume_check.py "<path>" --agent <id>` for every depth 1 id until it prints OK; ListAgents must show no
     running subagent. After three failed attempts write what is wrong under `## Open questions`, tell user.
     Delete scratch folder.
@@ -150,3 +151,6 @@ In order, from file back to working agents.
    tell user.
 10. Delete scratch folder, take back own part from `## Main session`, answer in three or four lines in
     user's language.
+11. Every agent done and every `## Future work` check passing: commit and push the work through
+    clean-commits (`/commit` caller: commit then `push.py`), github-access rules holding; resume.md and
+    `.ia/` never committed. Push refused or a check failing: no push, tell user. Log line `pushed <hash>`.

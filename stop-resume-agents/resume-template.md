@@ -84,6 +84,8 @@ proves it done, what it depends on, the risk if skipped, and the agent type, mod
 
 1. <step>: <files and lines>; <commands>; check <command, expected result>; needs <steps or none>; risk
    <what breaks if skipped>; run by <agent type>, <model> <effort>
+2. Commit and push: clean-commits on the files above once every check passes, then `push.py`; resume.md
+   and `.ia/` stay out; check `git status -sb` shows no `ahead`; run by main session
 
 ## Processes, background tasks and tools stopped
 
