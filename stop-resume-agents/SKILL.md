@@ -104,7 +104,11 @@ In this order, none skipped.
     Digest sees Write and Edit only: shell-made changes show in `git status` and mtimes after agent's first
     activity. State gaps plainly, flag untrustworthy results (tests run while another agent edited). Fill
     `To relaunch`, `Relaunch order`, owned files with `resume_file.py hash <files>`, questions, plan.
-    Report Status maps to `Status:` as done, partial, not started, else unknown. Set `State: STOPPED`.
+    Report Status maps to `Status:` as done, partial, not started, else unknown. `Model and effort:` and
+    every agent row of `## Work done` come from the digest's `model:` line, never from memory;
+    main session rows take the model and effort this session runs on. `## Future work`
+    lists every step still needed, each with every field of the template filled: a step reading only
+    "finish the feature" or "see report" is not done. Set `State: STOPPED`.
 12. `resume_check.py "<path>" --agent <id>` for every depth 1 id until it prints OK; ListAgents must show no
     running subagent. After three failed attempts write what is wrong under `## Open questions`, tell user.
     Delete scratch folder.
@@ -132,7 +136,7 @@ In order, from file back to working agents.
    /drive run back through drive-project skill, which resumes from plan file. File written by same session
    (origin session equals `$CLAUDE_CODE_SESSION_ID`): SendMessage RESUME-ALL text of `relaunch-brief.md`
    to old id, check as that file says. Otherwise, or if that fails: Agent in background with same
-   subagent_type, description `<old description> (resumed)`, prompt filled from `relaunch-brief.md`. Type
+   subagent_type, model and effort as its `Model and effort:` line, description `<old description> (resumed)`, prompt filled from `relaunch-brief.md`. Type
    no longer existing: general-purpose.
 6. Independent agents start together, four at most at once, next when a slot frees. `after agent <id>`
    means after that agent finished and its result was checked. Two agents owning same file never run

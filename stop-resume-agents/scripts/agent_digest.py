@@ -43,6 +43,8 @@ def render(agent_id, path):
     lines = [f"## Agent {agent_id}", "",
              f"description: {meta.get('description', 'unknown')}",
              f"type: {meta.get('agentType', 'unknown')}, depth: {meta.get('spawnDepth', 1)}",
+             f"model: {meta.get('pickedEffortModel') or meta.get('model', 'unknown')}, "
+             f"effort: {meta.get('effort', 'default')}",
              f"finished flag: {meta.get('finished', 'unknown')}, tool calls: {data['calls']}",
              f"cwd: {data['cwd'] or 'unknown'}, git branch: {data['branch'] or 'none'}",
              f"first activity: {data['first']}, last activity: {data['last']}",

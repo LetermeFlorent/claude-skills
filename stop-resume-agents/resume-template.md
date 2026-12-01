@@ -43,6 +43,7 @@ One block per repository touched, raw output:
 ## Agent <id> : <description>
 
 Type: <agentType>. Depth: <1 or 2, parent if 2>.
+Model and effort: <model> <effort, from the digest's model line>
 Started at <time>, last activity at <time>.
 Answer at stop: <yes, at HH:MM | no, rebuilt from its log | no, finished before the stop>
 Status: <done | partial | not started | unknown>
@@ -66,6 +67,23 @@ Files it owns: <one line per file, fingerprint from resume_file.py hash then abs
 
 <what the digest and git show: files written, last commands, subagents started;
 any gap between its report and the disk, written plainly>
+
+## Work done
+
+One line per piece of work, main session and every agent, depth 2 included, in the order it happened:
+
+| What was done | Who (agent id or main session) | Model and effort | Proof it works |
+|---|---|---|---|
+| <what was done, files touched> | <agent id or main session> | <model> <effort> | <command and result, or not checked> |
+
+## Future work
+
+Every step still needed to reach the starting request, in order, each detailed enough for an agent that
+never saw this session: what to change and why, exact files and lines, commands to run, the check that
+proves it done, what it depends on, the risk if skipped, and the agent type, model and effort it needs.
+
+1. <step>: <files and lines>; <commands>; check <command, expected result>; needs <steps or none>; risk
+   <what breaks if skipped>; run by <agent type>, <model> <effort>
 
 ## Processes, background tasks and tools stopped
 

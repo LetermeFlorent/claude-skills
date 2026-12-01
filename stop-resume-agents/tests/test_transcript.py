@@ -53,10 +53,12 @@ class Transcript(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, "agent-a1.jsonl")
             path.write_text("\n".join(json.dumps(e) for e in self.ENTRIES), encoding="utf-8")
-            Path(folder, "agent-a1.meta.json").write_text('{"description": "fix"}', encoding="utf-8")
+            meta = '{"description": "fix", "model": "opus", "effort": "low"}'
+            Path(folder, "agent-a1.meta.json").write_text(meta, encoding="utf-8")
             text = agent_digest.render("a1", str(path))
         self.assertIn("## Agent a1", text)
         self.assertIn("description: fix", text)
+        self.assertIn("model: opus, effort: low", text)
         self.assertIn("Do the work", text)
         self.assertIn("t2 Bash [background] make", text)
         self.assertIn("Status: partial", text)

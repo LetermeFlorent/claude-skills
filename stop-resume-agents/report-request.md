@@ -20,7 +20,7 @@ Files modified: absolute path, what changed, line numbers
 Files read for context: absolute paths that matter to understand the work
 State-changing commands: installs, migrations, git operations, servers started (command, PID, port)
 Still running from you: commands, processes or subagents you started that may still run, or none
-Remaining steps in order: numbered, precise enough to run without asking
+Remaining steps in order: numbered, each with what to change and why, files and lines, commands, the check proving it done, what it depends on, the risk if skipped
 Decisions and rejected approaches: what you chose and why, what failed
 Blockers and open questions: anything that needs the user or another agent
 Resume instructions: what the agent that takes over must check and do first
