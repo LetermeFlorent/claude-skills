@@ -53,7 +53,7 @@ user's language.
 
 1. Questions only at start, `AskUserQuestion` boxes, as many as needed, recommended option first: scope and
    what done means, stack when not set, every decision only user can make (public name or id, licence, URL
-   user owns, money, anything deleted, anything published beyond push of run's branch), edge cases mapping
+   user owns, money, anything deleted, anything published beyond push of run's branch and github-access issues), edge cases mapping
    found. *complet*: two boxes always asked, options *peu*, *moyen*, *beaucoup*, *max* (Other open), each stating mapping
    worker's task count; *moyen* recommended for reflection, *peu* for completion:
    - Reflection (depth per task). *peu*: smallest change + its check. *moyen*: + edge cases and a test.
@@ -62,7 +62,7 @@ user's language.
    - Completion (breadth around goal). *peu*: goal alone. *moyen*: direct neighbours. *beaucoup*: mechanics
      clearly tied to it. *max*: every connected mechanic mapping found, each wired in.
 2. After last answer: no question, no waiting, ever. New choice takes safest option: nothing deleted run did
-   not create, nothing published but push, a called skill's recommended option, else the one changing least.
+   not create, nothing published but push and github-access issues, a called skill's recommended option, else the one changing least.
 3. Every text message during run: one line, whole number + `%`, nothing else. Workers write no text outside
    final report block. Any skill's closing line, note or report stays unsaid.
 4. Percentage = share of ticked boxes, posted after each report that ticks one; never lower than last posted.
@@ -88,7 +88,7 @@ user's language.
 | Page or layout seen | browser-bidi |
 | Failure then fix that worked | project skill (Project skills) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
-| Push, close box | github-access: no AI file pushed to a public repository |
+| Push, close box | github-access: no AI file pushed to a public repository, what is left becomes issues there |
 | Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (scout and optimise boxes) |
 
 ## Procedure
@@ -126,7 +126,7 @@ One pass, in order.
 4. Write plan `<project>/.ia/drive/<YYYY-MM-DD>-<goal-slug>.md` before any code. Slug = goal lowercased,
    accents dropped, each run of characters other than a-z and 0-9 one hyphen, none at either end. Top lines:
    `lead: running`, goal, `Run tag: <slug cut to 19, end hyphen dropped>-<HHMM start>`, `Run kit: <path>`,
-   `Graph:`, reflection and completion levels, answers (one line each). Then chains:
+   `Graph:`, `Issues:` (mapping's open issues goal solves, or none), reflection and completion levels, answers (one line each). Then chains:
 
    ```text
    ## c<n> <feature> | row: <claude-model-effort task name, cut at its first colon>, <model> <effort> | lessons: <paths, or none> | after: <chain ids, or none> | proof: <`command`, seen: <what>, or script only>
@@ -192,12 +192,14 @@ One pass, in order.
    5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
    `<repo>/clean-code/verify-brief.md`) then a fresh clean worker going on from Audit step 7.
 7. `close` worker: clean-commits as caller on run's paths still uncommitted (tooling paths left out),
-   pushes through `push.py`; no remote = commits stay local. Then, even when push failed:
+   pushes through `push.py`; no remote = commits stay local. Push done: issues per github-access, one per
+   `## Seen, not done` line and per `skipped` line under `## Choices` (lead pastes them in `Answers:` with
+   plan's `Issues:` line), then each `Issues:` number the run solved closed. Then, even when push failed:
    `python -I <repo>/limited-run/scripts/run.py list`, `run.py stop <name>` for each name starting
    `<run tag>-` (never `stop --all`), each item reports listed under `processes still running`, browser-bidi
    `bidi.py close --port <port>` + its Procedure step 5 check per port. Then tidies `<project>/.ia/skills/`
    (Project skills). Proof: `push.py` output, `git status -sb` without `ahead` (or `no remote: the commits
-   stay local`), last `run.py list`, `stopped ...` and `browser closed ...` lines, `ls <project>/.ia/skills`
+   stay local`), issue URLs (or `no issue: <visibility>`), last `run.py list`, `stopped ...` and `browser closed ...` lines, `ls <project>/.ia/skills`
    before and after. `100%` only once every box ticked; lead removes `lead: running` just before last message.
 
 ## Fast mode

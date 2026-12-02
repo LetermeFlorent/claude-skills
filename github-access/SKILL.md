@@ -1,6 +1,6 @@
 ---
 name: github-access
-description: Use when a command talks to GitHub (fetch, pull, push, clone, ls-remote, remote update, submodule update, gh), when a Git Credential Manager login window opens, or before pushing to a public repository.
+description: Use when a command talks to GitHub (fetch, pull, push, clone, ls-remote, remote update, submodule update, gh), when a Git Credential Manager login window opens, before pushing to a public repository, or when work left undone or solved must become or close a GitHub issue.
 ---
 
 # GitHub access
@@ -38,6 +38,32 @@ tell the user. Already in pushed history: tell the user, never rewrite it alone.
 
 Private repository (`PRIVATE` or `INTERNAL`): `.ia/` may be committed and pushed, through clean-commits'
 `commit.py --allow-ia`. Other AI files stay out there too.
+
+## What is left to do goes to issues on a public repository
+
+On a `PUBLIC` repository, work left undone becomes GitHub issues, created without asking the user: that
+is the user's standing choice. `PRIVATE`, `INTERNAL`, failed visibility check or no GitHub remote: no issue,
+what is left stays local.
+
+Each issue reads as a developer wrote it:
+
+- Title: imperative, at most 70 characters, no final period, no tag in brackets.
+- Body: 1 to 5 plain lines, what is missing or broken and where (path from the repository root); a task
+  list only for several steps. No heading, bold, emoji, table, closing sentence, "This issue aims to".
+- Never in title or body: an AI tool or agent named, `.ia/` or plan content, run tag, absolute or home
+  path, a name the repository does not already show, secret, log over 5 lines.
+- Labels: `bug` for a defect, `enhancement` otherwise, only when `gh label list` shows it.
+
+Per issue, `gh` through the accounts tool:
+
+1. `gh issue list --state open --search "<key words> in:title" --json number,title`. Same subject already
+   open: no new issue.
+2. Title on line 1, blank line, body, in a temporary file; strip-ai-traces `scan.py <file> --no-git` until
+   `0 to fix by hand`.
+3. `gh issue create --title "<line 1>" --body-file <body only> [--label <label>]`; the printed URL is the
+   proof. Temporary files deleted.
+
+Issue the pushed work solves: `gh issue close <n> --reason completed --comment "Fixed in <short sha>."`.
 
 ## Never
 

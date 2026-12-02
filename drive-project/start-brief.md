@@ -30,6 +30,8 @@ Findings field holds these headings, each on own line, in this order:
 - `Test:` test command and how to run one test file, or none.
 - `Graph:` absolute project root when code map was built, or none.
 - `Lessons:` path of each project skill bearing on goal, with the command, file or error it names, or none.
+- `Issues:` open GitHub issues goal solves, `#<n> <title>`, on a `PUBLIC` repository only (github-access
+  visibility check), or none.
 - `Edges:` edge cases worth a start question, and each sign-in only a human can type that goal or its proof
   needs.
 - `Mechanics:` mechanics around goal that connect to it.
