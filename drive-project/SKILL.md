@@ -1,6 +1,6 @@
 ---
 name: drive-project
-description: Use when user types /drive, or asks to take a goal on a project to pushed commits in one unattended run.
+description: Use when user types /drive, when user types reprend, resume or continue after a /drive run, or asks to take a goal on a project to pushed commits in one unattended run.
 ---
 
 # Driving a project from goal to push
@@ -73,8 +73,8 @@ user's language.
    (`Done and pushed.`, `Secret leaked, rotate it.`).
 6. User message during run obeyed. Question: one-line answer, only exception to rule 3. New information
    becomes boxes or updates answers in plan. Stop request: no new chain out; once running workers reported,
-   closing worker cleans up, nothing committed or pushed. Run cut by /stop-all restarts through /drive from
-   its plan, never /resume-all.
+   closing worker cleans up, nothing committed or pushed. Run cut by /stop-all restarts through /drive or
+   `reprend` from its plan, never /resume-all.
 
 ## Skills it runs
 
@@ -95,10 +95,17 @@ user's language.
 
 One pass, in order.
 
-1. Plan in `<project>/.ia/drive/` with unticked boxes resumed when `/drive` came with no goal or same goal
-   (several: newest): first line back to `lead: running`, skip to step 5 from first unticked box. First line
+1. Plan in `<project>/.ia/drive/` with unticked boxes resumed when `/drive` came with no goal or same goal,
+   or user typed `reprend`, `resume` or `continue` after a `/drive` (several: newest): first line back to
+   `lead: running`, sync worker below, then step 5 from first unticked box. First line
    already `lead: running`: maybe another session's live run; one start question, new plan (recommended) or
    resume. Other goal: own plan, old one left as is.
+   Sync worker, row Run upkeep, before any other chain goes out: GitHub may hold commits made elsewhere since
+   the plan stopped. Through github-access, in `<repo>` then in `<project>`, each with a remote: `git fetch`,
+   then `git pull --rebase --autostash` on its branch. Conflict in rebase: `git rebase --abort`; in stash
+   pop: stash left as is. In `<repo>` the run goes on with local skills, in `<project>` it ends per lead
+   rule 4 (blocked). Proof per folder: `git log --oneline -1`, `git status -sb` without `behind`. Pull
+   changed `drive-project/`: lead reads `SKILL.md` again before step 5.
    No plan resumed: first question, alone, box `Mode` (Fast mode), before any worker starts.
 2. Mapping worker, block per Mapping part of `start-brief.md`, at minimum of claude-model-effort's
    Understanding an unknown codebase row. With its report, before asking, run kit worker starts in
