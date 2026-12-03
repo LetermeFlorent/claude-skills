@@ -6,7 +6,7 @@ import time
 sys.dont_write_bytecode = True
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+sys.path[:0] = [str(Path(__file__).resolve().parent / folder) for folder in ("lib", "box")]
 
 import box
 import limits
