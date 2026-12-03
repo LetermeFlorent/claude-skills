@@ -31,6 +31,12 @@ Every change, any size.
 - Every caller, test and fixture change breaks: fixed in same change.
 - No abstraction, wrapper, option, config, type conversion or "for later" code nobody asked for. Values stay in
   form platform gives. Structure, layers, conventions stay. Deleting beats adding.
+- Growth check before writing: what breaks at 10x and 100x data, items, users or calls? Same size: shape that
+  holds (stream, not load all; batch, not per item; pure work per item, one merge step; no shared mutable
+  state). Holding costs more code: build it only when project shows growth (daily files, user library, server);
+  else name limit and next step in reply. "Fine for now" without this check = excuse.
+- Threads, processes, GPUs only when work is heavy and splits into independent parts; worker count bounded,
+  from config or cores. Light or I/O-bound work stays serial.
 - Bug: grep every caller of touched function first, fix root cause once in shared code.
 - Moved or merged code keeps its validation and error handling.
 - Two options of equal size: take one right on edge cases.

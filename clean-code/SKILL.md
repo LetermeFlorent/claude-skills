@@ -37,7 +37,8 @@ Every mode, whatever user asks.
 Threshold defaults in brackets. "Script" = module under `scripts/checks/`.
 
 0. Bad practice outside grid, 2.5 to 15 points. Secret in tracked file = rule 0 with `secret` cap, lifted
-   only by verifier for placeholder or sample value.
+   only by verifier for placeholder or sample value. Design breaking at 10x load where same-size design
+   holds (load all, per-item call, shared mutable state blocking parallel work) = rule 0.
 1. At most `max_lines` [150] lines per file, tests included, test data excepted. Script.
 2. One file, one job.
 3. No dead code: unimported files, unused imports and symbols, commented-out code, unreferenced images.
@@ -102,6 +103,9 @@ Code rules for this task:
 - Visual checks go through browser-bidi, headless.
 - Typecheck, lint and tests run through the project's package manager, never npx.
 - Defects in code you did not touch are reported, not fixed.
+- Before writing, ask what breaks at 10x and 100x data or load. Same size: take the shape that holds
+  (stream, batch, pure work per item then one merge, no shared mutable state). Threads, processes or
+  GPUs only for heavy work that splits into independent parts, worker count bounded.
 - No `shortcut:` or other note comment either: name the shortcut in your reply.
 - Secure by default: input hostile (validate, escape, parameterise queries, no shell or eval on user
   data), least privilege, no secret in code or logs, vetted crypto and libraries only, block every
