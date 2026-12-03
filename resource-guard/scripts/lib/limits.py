@@ -3,13 +3,14 @@ import os
 
 from common import TOOL
 
-DEFAULTS = {"ram_gb": 1.5, "cpu": 85.0, "disk": 100.0, "timeout": 300.0, "free_gb": 20.0}
+DEFAULTS = {"ram_gb": 1.5, "cpu": 85.0, "disk": 100.0, "timeout": 300.0, "free_gb": 20.0, "gpu_gb": 1.0}
 ENV_NAMES = {
     "ram_gb": "RESOURCE_GUARD_RAM_GB",
     "cpu": "RESOURCE_GUARD_CPU",
     "disk": "RESOURCE_GUARD_DISK",
     "timeout": "RESOURCE_GUARD_TIMEOUT",
     "free_gb": "RESOURCE_GUARD_FREE_GB",
+    "gpu_gb": "RESOURCE_GUARD_GPU_GB",
 }
 UNKNOWN = "unknown"
 
@@ -41,6 +42,9 @@ def reasons(sample, chosen):
         found.append(f"cpu {cpu:.0f} % > {chosen['cpu']:g} %")
     if disk is not None and disk > chosen["disk"]:
         found.append(f"disk {disk:.0f} % busy > {chosen['disk']:g} %")
+    gpu = sample.get("gpu_gb")
+    if gpu is not None and gpu < chosen["gpu_gb"]:
+        found.append(f"gpu {gpu:.1f} GB < {chosen['gpu_gb']:g} GB")
     return found
 
 
@@ -54,7 +58,8 @@ def _shown(value, pattern):
 
 
 def describe(sample):
-    return ", ".join((
+    gpu = ("gpu " + _shown(sample["gpu_gb"], "{:.1f} GB free"),) if "gpu_gb" in sample else ()
+    return ", ".join(gpu + (
         "ram " + _shown(sample.get("ram_gb"), "{:.1f} GB free"),
         "cpu " + _shown(sample.get("cpu"), "{:.0f} %"),
         "disk " + _shown(sample.get("disk"), "{:.0f} % busy"),

@@ -26,11 +26,14 @@ def free_space(folder=None):
     return anchor.rstrip("\\/") or ROOT, free
 
 
-def sample():
+def sample(gpu=False):
     module = platform_module()
     try:
         ram, cpu, disk = module.sample(WINDOW_SECONDS) if module else NOTHING
     except (OSError, ValueError, AttributeError):
         ram, cpu, disk = NOTHING
     drive, free = free_space()
-    return {"ram_gb": ram, "cpu": cpu, "disk": disk, "drive": drive, "free_gb": free}
+    found = {"ram_gb": ram, "cpu": cpu, "disk": disk, "drive": drive, "free_gb": free}
+    if gpu:
+        found["gpu_gb"] = getattr(module, "gpu_free_gb", lambda: None)()
+    return found

@@ -35,6 +35,7 @@ Flag beats environment variable, which beats default.
 | disk busy time at most | `--disk` | `RESOURCE_GUARD_DISK` | 100 % |
 | longest wait | `--timeout` | `RESOURCE_GUARD_TIMEOUT` | 300 s |
 | free disk space warning | none | `RESOURCE_GUARD_FREE_GB` | 20 GB |
+| free GPU memory, GPU command only | none | `RESOURCE_GUARD_GPU_GB` | 1 GB |
 
 Metric platform cannot give prints as `unknown`, never makes anyone wait (disk busy time on macOS, for one). Low
 free space only prints warning line: waiting does not free disk, deleting own leftovers does.
@@ -57,6 +58,25 @@ Heavy command waits as `wait` does; on timeout hook writes reason to stderr, exi
 agent why. After block, no retry loop: first finish or stop heavy job you started yourself (`run.py stop <name>`,
 never `--all`: limited-run's records hold every session's tasks), or tell user PC is full. Unreadable input lets
 call through.
+
+## Inside the clm-box container
+
+Hook knows it runs in box when hostname is `clm-box` or `/run/.containerenv` exists. Box has no cgroups, so
+caps come from each command. Real work there (build, test, interpreter, compiler, package manager, server,
+container, GPU program) is blocked with exit 2 unless every program carries:
+
+| Cap | Accepted |
+|---|---|
+| RAM | `prlimit --as=<bytes>`, `ulimit -v <KB>` earlier in same command, `run.py start` without `--ram-mb 0`, or heap cap `--max-old-space-size=<MB>` (also in `NODE_OPTIONS`) or `-Xmx` |
+| CPU | `taskset -c <list>` or mask, at most 2 cores |
+| GPU | device pin (`HIP_VISIBLE_DEVICES`, `ROCR_VISIBLE_DEVICES`, `GGML_VK_VISIBLE_DEVICES`, `LLAMA_ARG_DEVICE`, `--device`) plus VRAM cap: `GPU_MAX_HEAP_SIZE=<1-99>` (HIP heap, % of board memory), `-ngl <layers>` or `LLAMA_ARG_N_GPU_LAYERS` (llama.cpp), `OLLAMA_GPU_OVERHEAD=<bytes>` (VRAM ollama keeps free) |
+
+Example: `taskset -c 0,1 prlimit --as=2147483648 nice -n 10 make -j2`. GPU program = `ollama serve`, `llama-*`,
+`whisper*`, `blender`, `sd`, Python naming torch, tensorflow, jax, vllm, rocm, hip, cuda, vulkan and alike, or
+any command with a device pin set. Read-only commands, `--version` and `--help` pass. On host, only what goes
+through `clm-box` or `clm-box-enter` is checked; caps placed before `clm-box` do not cross into box. Allowed
+command runs at once: box commands never wait for room. Detection reads command line only: script run as
+`bash x.sh` or Python script loading torch without naming it is not seen.
 
 ## Wiring it into an agent
 

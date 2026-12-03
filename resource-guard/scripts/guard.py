@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
+import box
 import limits
 import metrics
 from common import BLOCKED, DECODE_ERRORS, ENCODING, NOT_OK, OK, TOOL, guard, say_error
@@ -32,13 +33,13 @@ def arguments():
     return parser.parse_args()
 
 
-def measure(chosen):
-    current = metrics.sample()
+def measure(chosen, gpu=False):
+    current = metrics.sample(gpu)
     return current, limits.reasons(current, chosen)
 
 
-def wait_for_room(chosen, say):
-    current, found = measure(chosen)
+def wait_for_room(chosen, say, gpu=False):
+    current, found = measure(chosen, gpu)
     if limits.low_disk(current, chosen):
         say(limits.disk_warning(current, chosen))
     if not found:
@@ -47,7 +48,7 @@ def wait_for_room(chosen, say):
     say(f"{TOOL}: waiting up to {chosen['timeout']:g} s ({', '.join(found)})")
     while found and time.monotonic() - start < chosen["timeout"]:
         time.sleep(max(0.0, min(POLL_SECONDS, chosen["timeout"] - (time.monotonic() - start))))
-        current, found = measure(chosen)
+        current, found = measure(chosen, gpu)
     return current, found, time.monotonic() - start
 
 
@@ -73,13 +74,19 @@ def hook():
         event = json.loads(sys.stdin.buffer.read().decode(ENCODING, DECODE_ERRORS))
     except (OSError, ValueError, AttributeError):
         return OK
-    if not is_heavy(command_of(event)):
+    command = command_of(event)
+    blocked, kinds = box.review(command)
+    if blocked:
+        say_error(blocked)
+        return BLOCKED
+    if kinds or box.inside() or not is_heavy(command):
         return OK
     current, found, waited = wait_for_room(limits.resolve(), say_error)
     if not found:
         return OK
-    say_error(f"{TOOL}: the command was not run: after {waited:.0f} s of waiting the PC is still short "
-              f"({', '.join(found)}). Other sessions are busy: retry later, or run one heavy job at a time.")
+    say_error(f"{TOOL}: not enough free resources, retry later: the command was not run, after {waited:.0f} s of "
+              f"waiting the PC is still short ({', '.join(found)}; {limits.describe(current)}). Other sessions are "
+              f"busy: retry later, or run one heavy job at a time.")
     return BLOCKED
 
 

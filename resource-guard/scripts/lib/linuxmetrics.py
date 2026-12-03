@@ -1,7 +1,9 @@
 import os
 import time
+from pathlib import Path
 
 KB_PER_GB = 1024 ** 2
+BYTES_PER_GB = 1024 ** 3
 PERCENT = 100.0
 MS_PER_SECOND = 1000.0
 IDLE_FIELDS = (3, 4)
@@ -61,6 +63,18 @@ def disk_busy(first, second, elapsed):
         return None
     shares = [PERCENT * (second[name] - first[name]) / (elapsed * MS_PER_SECOND) for name in second if name in first]
     return max(shares) if shares else None
+
+
+def gpu_free_gb(root="/sys/class/drm"):
+    free = None
+    for device in Path(root).glob("card*/device"):
+        for pool in ("vram", "gtt"):
+            try:
+                total, used = (int(read(device / f"mem_info_{pool}_{part}")) for part in ("total", "used"))
+            except ValueError:
+                continue
+            free = (free or 0) + max(0, total - used) / BYTES_PER_GB
+    return free
 
 
 def sample(window):

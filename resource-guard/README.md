@@ -12,6 +12,10 @@ Before each command, the agent checks whether it is heavy: a build, tests, docke
 
 Low on space on the current drive (under 20 GB)? A simple warning is shown, with no wait. Waiting does not free the disk, you have to clean up.
 
+## Inside clm-box
+
+The clm-box container has no way to cap a whole group of processes, so each command must cap itself. There, a build, a test run, an interpreter or a server is refused unless it is started with a memory cap and at most two cores, for example `taskset -c 0,1 prlimit --as=2147483648 nice -n 10 make -j2`. A command that uses the graphics card must also name the device and cap its memory. The refusal message gives the exact line to use. From the PC itself, the same rule applies to commands sent into the box with `clm-box`.
+
 ## By hand
 
 `python -I "<folder>/scripts/guard.py" check` prints a status line and says whether things are fine. `wait` waits until they are. The thresholds can be changed with options or environment variables, listed in `SKILL.md`.
