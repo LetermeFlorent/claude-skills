@@ -1,6 +1,6 @@
 ---
 name: clean-commits
-description: Use when changes must be committed or pushed, when the user types /commit, when another skill such as clean-code hands over the files of a finished step, or when an unpushed commit carries an AI tool attribution.
+description: Use when changes must be committed or pushed, the user types /commit, another skill such as clean-code hands over a finished step's files, or an unpushed commit carries an AI tool attribution.
 ---
 
 # Clean commits

@@ -1,6 +1,6 @@
 ---
 name: terse-speech
-description: Use when writing any text another agent reads (subagent prompt, brief, SendMessage, resend) or a report back to a lead, when a subagent report runs long with headings, bold, recaps or explanations nobody asked for, when context fills up with long reports, and before every reply to the user.
+description: Use when writing text another agent reads (subagent prompt, brief, SendMessage, resend) or a report to a lead, when a subagent report runs long with headings, bold, recaps or unasked explanations, when context fills with long reports, and before every reply to the user.
 ---
 
 # Speaking short

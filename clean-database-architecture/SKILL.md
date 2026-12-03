@@ -1,6 +1,6 @@
 ---
 name: clean-database-architecture
-description: Use when the user types /clean-db-arch, asks to audit or reorganise a database schema, its tables, keys, indexes or migrations, or when a table has no primary key, a foreign key is missing, money is stored as a float, two migrations share a number or the schema is written in two places.
+description: Use when the user types /clean-db-arch, asks to audit or reorganise a database schema, tables, keys, indexes or migrations, or a table lacks a primary key, a foreign key is missing, money is a float, two migrations share a number or the schema is written twice.
 ---
 
 # Clean database architecture

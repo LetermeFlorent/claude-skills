@@ -1,6 +1,6 @@
 ---
 name: other-model-effort
-description: Use when user types /other-model-effort, before starting an agent, subagent or run on a model that is not Claude, in any tool, whose model or reasoning effort must be picked, when such a run seems to need a stronger or cheaper model, or when a task with several agents is about to go to a model that is not Claude.
+description: Use when user types /other-model-effort, before starting an agent or run on a non-Claude model in any tool whose model or reasoning effort must be picked, when such a run needs a stronger or cheaper model, or when a multi-agent task is about to go to a non-Claude model.
 ---
 
 # Picking a model and an effort level outside Claude

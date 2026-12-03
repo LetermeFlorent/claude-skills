@@ -1,6 +1,6 @@
 ---
 name: progress-board
-description: Use when a run reports its percentage (the drive-project skill, a long task, several agents at once), when the user asks to see progress on the local page or the board, when http://127.0.0.1:8790 does not answer, or when curl to it fails with "connection refused" or exit code 7.
+description: Use when a run reports its percentage (drive-project, a long task, several agents), the user asks to see progress on the local page or board, or http://127.0.0.1:8790 does not answer (curl "connection refused", exit code 7).
 ---
 
 # Reporting progress to the local board

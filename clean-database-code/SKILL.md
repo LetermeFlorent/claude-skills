@@ -1,6 +1,6 @@
 ---
 name: clean-database-code
-description: Use when the user types /clean-db-code, asks to audit or tidy the code that talks to a database (queries, connections, transactions, repositories), or when a query is built by pasting values into SQL, runs inside a loop, uses SELECT *, has no LIMIT, swallows a database error or a connection is never closed.
+description: Use when the user types /clean-db-code, asks to audit or tidy code that talks to a database (queries, connections, transactions, repositories), or a query pastes values into SQL, runs in a loop, uses SELECT *, has no LIMIT, swallows a database error or a connection is never closed.
 ---
 
 # Clean database code

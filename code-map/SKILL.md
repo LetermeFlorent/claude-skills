@@ -1,6 +1,6 @@
 ---
 name: code-map
-description: Use when finding where something is defined or used, what calls what, mapping an unknown project before reading files one by one, looking for dead code or import cycles, remembering what was learned on a project, keeping a second brain or project memory, asking "why is this like that", or when the old graphify tool or a graphify-out folder is mentioned.
+description: Use when finding where something is defined or used, what calls what, mapping an unknown project before reading files, looking for dead code or import cycles, keeping project memory or a second brain, asking "why is this like that", or when graphify or a graphify-out folder is mentioned.
 ---
 
 # Mapping a project's code

@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: Use when the user types /clean-arch, asks to audit or reorganise a project's folder layout, or files look misplaced, duplicated or useless, or a folder has become a dumping ground.
+description: Use when the user types /clean-arch, asks to audit or reorganise a project's folder layout, or files look misplaced, duplicated or useless, or a folder became a dumping ground.
 ---
 
 # Clean architecture

@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: Use when work must start isolated from the current checkout (/isolate, "in a worktree", two sessions or agents on one repository, a plan about to run while the main checkout holds other changes), or when a worktree exists and must be located or removed.
+description: Use when work must start isolated from the current checkout (/isolate, "in a worktree", two sessions or agents on one repository, a plan about to run while the checkout holds other changes), or a worktree must be located or removed.
 ---
 
 # Isolating work in a git worktree

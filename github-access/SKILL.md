@@ -1,6 +1,6 @@
 ---
 name: github-access
-description: Use when a command talks to GitHub (fetch, pull, push, clone, ls-remote, remote update, submodule update, gh), when a Git Credential Manager login window opens, before pushing to a public repository, or when work left undone or solved must become or close a GitHub issue.
+description: Use when a command talks to GitHub (fetch, pull, push, clone, ls-remote, remote or submodule update, gh), a Git Credential Manager login window opens, before pushing to a public repository, or when undone or solved work must become or close a GitHub issue.
 ---
 
 # GitHub access

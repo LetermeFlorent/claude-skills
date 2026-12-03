@@ -1,6 +1,6 @@
 ---
 name: least-code
-description: Use when writing, fixing, refactoring or reviewing code, choosing a dependency, planning a task or deciding how far to search before acting, when a change grows wrappers, options or config nobody asked for, when a search keeps reading after the answer is found, or when the user says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
+description: Use when writing, fixing, refactoring or reviewing code, choosing a dependency, planning a task or deciding how far to search, when a change grows wrappers, options or config nobody asked for, when code must hold 10x more data or load or use threads or GPUs, or the user says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
 ---
 
 # Doing the least that fully works
