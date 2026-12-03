@@ -65,14 +65,8 @@ skipped: <what you did not do or check, and the risk; or none>
 - resource-guard hook holds heavy commands in Claude Code: run nothing for it. Other tools:
   `python -I <repo>/resource-guard/scripts/guard.py wait` once before the first heavy command of the chain.
   Blocked twice: `done: no`, `check: resource-guard timeout` and guard line.
-- Page proof with nothing to click: `python -I <repo>/browser-bidi/scripts/visual_test.py "<url>" 390,1440`,
-  read each screenshot, then browser-bidi Procedure step 5 for the port it released. launch.py and bidi.py
-  only to click, type, wait for a selector or sign in. Headless always. Visual proof pastes command,
-  screenshot path and a text or value read showing the change.
-- The user never hears or sees a test: sound muted or sent to a dummy device (`SDL_AUDIODRIVER=dummy`,
-  `--mute-audio`, null sink), windows hidden (headless mode, `QT_QPA_PLATFORM=offscreen`,
-  `xvfb-run`, an off-screen desktop). No hidden way for that program: `skipped:` names the test and why,
-  never run it in the open.
+- Chain proof has `seen:`, box is a sign-in, or a test opens a window or plays sound: Read
+  `<repo>/drive-project/reference/worker-ui.md` first.
 - Code written follows clean-code's Writing code rules (`<repo>/clean-code/SKILL.md`): Read that part once.
   Box touching queries, schema, migrations or models: also Read "Rules that never bend for a database" of
   `<repo>/clean-database-code/SKILL.md` and `<repo>/clean-database-architecture/SKILL.md` once.
@@ -82,27 +76,11 @@ skipped: <what you did not do or check, and the risk; or none>
 - You cannot ask the user. Choice the chain does not settle: safest option under `choices made` (nothing
   deleted run did not create, nothing published but push, called skill's recommended option, else least
   change). Never create a worktree or branch unless a box says so.
-- Sign-in window (`--login`): only when your box is that sign-in. Use signed-in port Answers give; none:
-  `done: no`, sign-in under findings.
 - Follow lessons the chain names. Something failed and a later attempt worked: write project skill
   `<project>/.ia/skills/<name>/SKILL.md` before going on, unless the failure is a bug of a script under
   `<repo>` (then under findings). Same subject already covered: update it. Wrong or dead one: delete it,
-  `deleted <path>`. Template, every value word for word; a skill not born from a failure puts `Steps:` and
-  its commands in place of the four lines:
-
-  ```text
-  ---
-  name: <name>
-  description: 'Use when <the command, file or error text it is for; a single quote inside written twice>'
-  ---
-
-  # <What failed or what it is for, only its first letter capitalised>
-
-  Failed: <the command>
-  Output: <the lines that showed the failure>
-  Wrong belief: <what you believed>
-  Works: <the command or change that worked>
-  ```
+  `deleted <path>`. Writing or updating one: Read `<repo>/drive-project/reference/project-skills.md` and
+  `<repo>/drive-project/reference/lesson-template.md`.
 
 - Review chain: one finding per line under `findings:`, `path:line: <bug | risk | question>: <problem>.
   <fix>.`, or `No issues.`.

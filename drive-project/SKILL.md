@@ -32,15 +32,9 @@ costs more" = excuses this rule exists for.
 3. Box ticked only when report pastes its check and proof passing. Worker ran other check proving same
    behaviour (same test target, or wider run including it): lead writes command that ran into box's `check:`
    before ticking. Any other substitute, or `skipped:` naming box's check or proof = failed box.
-4. Failed box, or nothing pasted: one SendMessage to same worker with failing lines (`Fix b7. Check failed.
-   Paste command + output.`). Fails again: fresh worker one step up (claude-model-effort rule 6) on chain's
-   unticked boxes, `Earlier attempt:` = failed WORKER REPORT. Failing at row's ceiling, or blocked on what no
-   worker can fix (push refused, missing credential, refusal needing user): run ends per Speaking rule 5,
-   after closing worker cleans up without commit or push.
-5. Not failed (resent at same setting, no step up): failure only on file of chain running beside
-   (`neighbour:`), heavy lock refusal, `check: resource-guard timeout` (resent once nothing runs beside it;
-   third in a row ends run like blocked box). Commit refused by `checks.py` or a hook: lead adds fix box first,
-   then resends.
+4. Failed box, or nothing pasted (resend, step up, blocked end): read reference/failed-box.md, rule 4.
+5. Failure only on `neighbour:` file, heavy lock refusal, `check: resource-guard timeout`, or commit refused by
+   `checks.py` or a hook: read reference/failed-box.md, rule 5.
 6. Report with `split:` lines: not failed; each line becomes new chain or box in its place.
 7. Text lead sends a worker = strict minimum per terse-speech, Agent to agent. `worker-brief.md` block stays as
    is, nothing added around it. Code, commands, paths, error text quoted exact.
@@ -72,10 +66,7 @@ language.
    `python -I <repo>/progress-board/server.py start` once, send again; still failing, board dropped.
 5. Last message, two lines: `100%` (or last percentage when run failed or stopped), then at most five words
    (`Done and pushed.`, `Secret leaked, rotate it.`).
-6. User message during run obeyed. Question: one-line answer, only exception to rule 3. New information
-   becomes boxes or updates answers in plan. Stop request: no new chain out; once running workers reported,
-   closing worker cleans up, nothing committed or pushed. Run cut by /stop-all restarts through /drive or
-   `reprend` from its plan, never /resume-all.
+6. User message during run: read reference/user-message.md.
 
 ## Skills it runs
 
@@ -87,7 +78,7 @@ language.
 | Each worker's model and effort | claude-model-effort; other-model-effort for model not Claude |
 | Heavy command | resource-guard hook; limited-run for build, test, install, server, container |
 | Page or layout seen | browser-bidi |
-| Failure then fix that worked | project skill (Project skills) |
+| Failure then fix that worked | project skill (reference/project-skills.md) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
 | Run changed queries, schema, migrations or models | clean-database-code, clean-database-architecture (clean box) |
 | Push, close box | github-access: no AI file pushed to a public repository, what is left becomes issues there |
@@ -97,17 +88,9 @@ language.
 
 One pass, in order.
 
-1. Plan in `<project>/.ia/drive/` with unticked boxes resumed when `/drive` came with no goal or same goal, or
-   user typed `reprend`, `resume` or `continue` after a `/drive` (several: newest): first line back to
-   `lead: running`, sync worker below, then step 5 from first unticked box. First line already
-   `lead: running`: maybe another session's live run; one start question, new plan (recommended) or resume.
-   Other goal: own plan, old one left as is.
-   Sync worker, row Run upkeep, before any other chain (GitHub may hold commits made elsewhere since plan
-   stopped). Through github-access, in `<repo>` then in `<project>`, each with a remote: `git fetch`, then
-   `git pull --rebase --autostash` on its branch. Conflict in rebase: `git rebase --abort`; in stash pop: stash
-   left as is. In `<repo>` run goes on with local skills, in `<project>` it ends per lead rule 4 (blocked).
-   Proof per folder: `git log --oneline -1`, `git status -sb` without `behind`. Pull changed `drive-project/`:
-   lead reads `SKILL.md` again before step 5.
+1. Plan in `<project>/.ia/drive/` with unticked boxes, and `/drive` came with no goal or same goal, or user typed
+   `reprend`, `resume` or `continue` after a `/drive`: read reference/resume.md. Other goal: own plan, old one
+   left as is.
    No plan resumed: first question, alone, box `Mode` (Fast mode), before any worker starts.
 2. Mapping worker, block per Mapping part of `start-brief.md`, at minimum of claude-model-effort's
    Understanding an unknown codebase row. With its report, before asking, run kit worker starts in background,
@@ -117,14 +100,9 @@ One pass, in order.
    - Optimise, always (not in *rapide*): `yes` or `no`; recommended `yes` when goal is about speed, size or
      memory, or reflection is *max*, else `no`. Only on `yes`: technologies to use or avoid (recommended
      `none given, AI picks`); graphics card (recommended `use it only when measured gain`, or `never`).
-   - New project (goal asks one, or `Branch:` says `no repository`): folder (mapping's, recommended) and commit
-     language (English recommended, or French). First box creates folder, runs `git init`.
-   - `Uncommitted:` lists goal's files: new worktree (recommended, first box makes it through
-     using-git-worktrees, later briefs give its path as `<project>`) or include those changes.
-   - `Branch:` = default branch: stay (recommended) or new branch named after goal, made by first box.
-   - Each sign-in only a human can type (`Edges:`): sign in now (recommended) or prove without it. Sign in now:
-     a worker runs browser-bidi's `launch.py --port <p> --login --visible --url <page>`, one more question box
-     asks user to answer once signed in. Chains using port `<p>` never run beside each other.
+   - New project (goal asks one, or `Branch:` says `no repository`), `Uncommitted:` lists goal's files,
+     `Branch:` = default branch, or `Edges:` names a sign-in only a human can type: read
+     reference/start-questions.md.
 4. Write plan `<project>/.ia/drive/<YYYY-MM-DD>-<goal-slug>.md` before any code. Slug = goal lowercased,
    accents dropped, each run of characters other than a-z and 0-9 one hyphen, none at either end. Top lines:
    `lead: running`, goal, `Run tag: <slug cut to 19, end hyphen dropped>-<HHMM start>`, `Run kit: <path>`,
@@ -151,22 +129,13 @@ One pass, in order.
      steps, never past ceiling, never `max` effort on Claude. Climbs only per lead rule 4.
    - `lessons:` = project skills whose `Use when` names a command, file or error of chain; picked from mapping
      report's `Lessons:` line, never by reading every skill.
-   - Review chain: *beaucoup* one after last code chain on all code files; *max* one after each code chain.
-     Row Code review. Reads `git diff HEAD -- <files>` + new files whole (no commit yet: files whole); proof =
-     `git diff --stat HEAD -- <files>` (or `git status --short -- <files>`) + finding lines, `No issues.` when
-     none. Each bug or risk line becomes a box before going on.
+   - Reflection *beaucoup* or *max*: review chain, read reference/review-chain.md.
    - Fixed end chains, in order, each `after:` every code and review chain, one box each, `files: none`
      (`clean` and `close` get theirs from reports when they go out), `check:` = proof they name:
      - `final`: clean-code's audit step 4 commands as worded there, outputs to `<plan>.checks.txt` (failure run
        kit lists as already failing stays), then proof of start answer on what done means, end to end. Row
        Running tests at minimum. New failure: fix box added to chain owning the file, `final` resent after.
-     - `scout`, only on start answer optimise `yes`: one chain per area of Search part of `optimise-brief.md`,
-       all `after: final`, started together, row Performance and profiling, box action
-       `Search part of <repo>/drive-project/optimise-brief.md, area <area>`, `files: none`, read only,
-       `check: findings measured`. Each puts optimisations found on run's files, measured, under `findings:`.
-     - `optimise`, only on start answer optimise `yes`, `after:` every `scout`, row Performance and profiling:
-       optimise-brief.md on run's files; lead pastes every scout's `findings:` lines in its `Answers:`. Before
-       and after measures pasted.
+     - `scout` then `optimise`, only on start answer optimise `yes`: read reference/optimise-chains.md.
      - `clean`: step 6.
      - `close`: step 7, row Run upkeep.
    Nothing to do lives outside this file.
@@ -187,18 +156,13 @@ One pass, in order.
       when no box changed a file after `final`. Verifier only at reflection *beaucoup* and *max*, row Code
       review; else worker checks each finding itself. Never deletes a whole file run did not create. After last
       step: `measure.py` on same files once, no second verifier, no `score.py`.
-   3. Database, skipped when no file of run holds SQL, a schema, a migration or a database model:
-      `python -I <repo>/clean-database-code/scripts/measure.py <file> ...` and
-      `python -I <repo>/clean-database-architecture/scripts/measure.py <file> ...`, once each, on files still
-      existing. Candidates on those files become steps of that skill in caller mode under limits of sub-step 2,
-      which replace its rule 1 (no `score.py`); its other "Rules that never bend for a database" hold, data
-      deletion goes under `Left as is`. No candidate: nothing more. Project with no database: nothing of this
-      sub-step runs, nothing about it in report.
+   3. Database: file of run holds SQL, a schema, a migration or a database model: read
+      `<repo>/drive-project/reference/clean.md`, Database. Else skipped, nothing about it in report.
    4. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one
       shell call; fixes every `by hand` row; passes at `0 to fix by hand`.
    Proof: last `measure.py` output of each skill run, `plan ok` line when a plan was written, last suite
-   output, each scan summary line, `git log --oneline -3`. Skill would send a subagent and worker cannot: Audit
-   steps 1 to 5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
+   output, each scan summary line, `git log --oneline -3`. Skill would send a subagent and worker cannot:
+   Audit steps 1 to 5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
    `verify-brief.md` of that skill) then fresh clean worker going on from Audit step 7.
 7. `close` worker: clean-commits as caller on run's paths still uncommitted (tooling paths left out), pushes
    through `push.py`; no remote = commits stay local. Push done: issues per github-access, one per
@@ -207,7 +171,7 @@ One pass, in order.
    `python -I <repo>/limited-run/scripts/run.py list`, `run.py stop <name>` for each name starting
    `<run tag>-` (never `stop --all`), each item reports listed under `processes still running`, browser-bidi
    `bidi.py close --port <port>` + its Procedure step 5 check per port. Then tidies `<project>/.ia/skills/`
-   (Project skills). Proof: `push.py` output, `git status -sb` without `ahead` (or
+   (`<repo>/drive-project/reference/project-skills.md`). Proof: `push.py` output, `git status -sb` without `ahead` (or
    `no remote: the commits stay local`), issue URLs (or `no issue: <visibility>`), last `run.py list`,
    `stopped ...` and `browser closed ...` lines, `ls <project>/.ia/skills` before and after. `100%` only once
    every box ticked; lead removes `lead: running` just before last message.
@@ -221,22 +185,9 @@ from step 2 as written.
 *rapide*: no mapping, run kit, other question (but step 3), review, `final`, `scout`, `optimise` or `clean`
 chain.
 
-1. Plan per step 4, top lines `lead: running`, goal, `Run tag:`, `Mode: rapide`; one chain
-   `## q1 <goal> | row: Everyday code, <model> <effort> | lessons: none | after: none | proof: found by worker`,
-   one box `- [ ] b1 | <goal> | files: found by worker | check: found by worker`. Board `0`.
-2. One worker, `worker-brief.md` block, `Chain:` = `quick: ` + chain header and box line, `none` in other
-   fields. Lead rules 3 to 5 hold. b1 ticked: board `100`, lead removes `lead: running`, last message per
-   Speaking rule 5.
-3. Report `done: no` with `split:` lines, nothing changed: goal too big for *rapide*. Lead deletes chain q1
-   from plan; split lines become chains `c<n>`. Findings hold Mapping headings: no mapping worker, go on from
-   step 2's run kit worker, then step 3 questions (Mode box not asked again). These questions are the one
-   exception to Speaking rule 2.
+Answer *rapide*: read reference/fast-mode.md.
 
 ## Project skills
 
-Any worker may write `<project>/.ia/skills/<name>/SKILL.md` (scripts in `<name>/scripts/`) per template of
-`worker-brief.md`; after a failure a later attempt got past, it must. Bug of a claude-skills script (bidi,
-clean-code, limited-run, ...) is no project skill: under findings, path and failing lines. Closing worker
-deletes each skill whose `Use when` names file, script or command project no longer has, merges two covering
-same thing, lists each under `lesson written:`. `.ia/` never committed to a public repository (github-access);
-next run's mapping lists it.
+Worker writing a project skill, or `close` worker tidying `<project>/.ia/skills/`: read
+`<repo>/drive-project/reference/project-skills.md`.

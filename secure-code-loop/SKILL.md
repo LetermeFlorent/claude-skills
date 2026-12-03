@@ -1,6 +1,6 @@
 ---
 name: secure-code-loop
-description: Use when the user types /secure-code-loop, when code written or changed must be secured, audited or hardened, when the user asks to run the security scanners, for a security review or for code without flaws, when Semgrep, Gitleaks, Trivy, SonarQube, Bandit, gosec, cargo audit, npm audit or OSV is named, when a secret or a vulnerable dependency turns up, or when the clean-code skill reports security findings.
+description: Use when the user types /secure-code-loop, code written or changed must be secured, audited or hardened, the user asks for security scanners, a security review or code without flaws, Semgrep, Gitleaks, Trivy, SonarQube, Bandit, gosec, cargo audit, npm audit or OSV is named, a secret or vulnerable dependency turns up, or clean-code reports security findings.
 ---
 
 # Secure code loop
@@ -100,24 +100,17 @@ Last line decides; others say what to do before next scan.
 | Line | Do |
 |---|---|
 | `stop: clean` | no blocking finding in scope, tests at least as green as iteration 1: step 11 |
-| `stop: limit of 5 iterations` | step 11, report what remains |
-| `stop: stalled, ...` | no drop in blocking over two iterations: step 11, remaining rows to user as design decisions |
-| `stop: no scanner ran` | step 2 by hand, then step 11; ask user before installing a scanner |
 | `continue: <n> blocking in scope` | fix `fix:` rows, step 9, rescan |
-| `continue: ..., tests worse than iteration 1` | regression first: redo fix, never old test |
-| `continue: ..., old tests touched` | rule 1 broken: undo change to old tests, rescan |
 | `fix:` | blocking in scope: fix |
 | `also:` | medium or lower in scope: fix when cheap, else report |
 | `elsewhere:` | blocking outside scope: report, fix only with user's consent |
-| `revoke:` | secret in git history: rule 7, never blocks |
 | `more: <n> rows in findings.json` | rest in `<work>/iteration-<n>/findings.json` |
 | `tool: <name> <place> missing` | rule 6 |
 | `tool: <name> <place> failed: ...` | rerun once; failing again, report it |
 | `tool: <name> <place> skipped: ...` | offline, no server or nothing to scan: report it |
 | `not covered: code`, `secrets`, `dependencies` | code: step 2; secrets: checklist `rg`; dependencies: step 5, web |
-| `bad line: <ledger>: ...` | that ledger line not applied: fix it |
-| `bloat: over 30%, ...` | share one helper instead of copies, drop extra checks |
-| `changed test:`, `missing test:` | rule 1 broken: undo now |
+
+Other line, or `continue:` line with more after the count: read `reference/rare-lines.md`.
 
 ## Lines of finish.py
 
@@ -126,16 +119,12 @@ Cleanup lines first, report material after.
 | Line | Do |
 |---|---|
 | `deleted: <file>` | nothing |
-| `kept: <entry> (a folder: list its files)` | put its files in manifest, rerun `finish.py` |
 | `kept: <entry> (<why>)` | existed at start, ignored, tool folder or outside project: never delete by hand |
-| `restored: <file>` | old test or file put back from git: rerun old tests |
-| `changed test:`, `missing test:`, `gone:` | could not be put back (uncommitted at start, no git): tell user |
-| `left: <file>` | temporary file missing from manifest: add it, rerun `finish.py` |
+| `kept: <entry> (a folder: list its files)` | put its files in manifest, rerun `finish.py` |
 | `new since start: <file>` | kept; name it in report so user sees it |
-| `tool: <name> <place> skipped: ...` or `failed: ...` | that place unchecked at last scan: report as not covered |
 | `closed: <work> deleted` | done |
 
-`--close` refuses while `changed test:`, `missing test:` or `left:` lines remain, or tests worse than iteration 1.
+Line missing from table, or `--close` refused: read `reference/rare-lines.md`.
 
 ## Report
 

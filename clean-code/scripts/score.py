@@ -115,4 +115,4 @@ def main():
 
 
 if __name__ == "__main__":
-    guard(main, "start from 100, take off the points of SKILL.md for each confirmed finding, keep the lowest cap")
+    guard(main, "start from 100, take off reference/scoring.md points per confirmed finding, keep lowest cap")

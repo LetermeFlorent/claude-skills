@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: Use when a skill must be created, edited or reviewed, when the user types /write-skill, when a fail-then-success lesson should be kept as a skill, or when an existing skill does not trigger or gets skipped under pressure.
+description: Use when a skill must be created, edited or reviewed, the user types /write-skill, a fail-then-success lesson should become a skill, or a skill does not trigger or gets skipped under pressure.
 ---
 
 # Writing skills
@@ -54,7 +54,7 @@ of a skills repository such as claude-skills is committed like any file.
 Lesson keeps one fail-then-success for the next agent: a few lines, no test loop. Needs rule 1's written baseline,
 rule 6 and a `SKILL.md`, nothing else: writer picks the name without asking, no subagent runs, no command, tests
 or README, `check_skill.py` not run on it. Lesson from a `/drive` run uses the template in
-`drive-project/worker-brief.md`.
+`drive-project/reference/lesson-template.md`.
 
 ## Folder
 

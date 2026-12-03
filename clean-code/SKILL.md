@@ -18,6 +18,8 @@ Audit writes only to `.ia/clean-code/<run>/` at project root (`measure.json`, `f
 `info/exclude`. Outside git, project root = scope folder. Other scripts take `--run <run folder>`. Scratch:
 `<temp>/claude-skills/clean-code-<run>`, deleted at end. Delete nothing you did not create.
 
+Adding check module or running this skill's tests: read `reference/extending.md`.
+
 ## Rules that never bend
 
 Every mode, whatever user asks.
@@ -68,19 +70,7 @@ Threshold defaults in brackets. "Script" = module under `scripts/checks/`.
 19. Every image WebP, cropped to its box, at 1x and 2x; SVG stays SVG: `reference/images.md`. Script, live
     boxes through `browser-bidi`.
 
-`score.py` starts from 100, deducts only for confirmed findings, no limit per rule, no floor:
-
-| Rule | Deduction |
-|---|---|
-| 0 | the points of each finding, 2.5 to 15 |
-| 1 | share of code files over the limit: 2.5 up to 10 %, then 12.5 more per 30 % (15 at 40 %, 40 at 100 %) |
-| 14, 15, 18 | 10 times the share of files carrying the defect |
-| 12 | 5 per finding |
-| 2, 5, 9, 10, 11 | 2.5 per finding |
-| 3, 4, 6, 7, 8, 13, 16, 17, 19 | 1 per finding |
-
-Caps hold note down, lowest wins: `secret` 25, `build` 40, `swallowed`, `test-in-prod` and `attribution` 50.
-Note rounded down to whole point: any deduction keeps it under 100.
+`score.py` failed or note to explain: read `reference/scoring.md`.
 
 ## Writing code
 
@@ -188,14 +178,10 @@ Per plan step:
 4. Red: restore step's own files, report output or refusal text, continue only with steps not depending
    on it.
 
-End of each phase that applied at least one step: typecheck without cache and full suite. Red: revert
-phase's step commits newest first with `git revert --no-edit` until green; report output of last one
-reverted. Bring back newer ones by reverting their revert commits, suite again; one turning it red goes back
-out, reported as culprit.
+End of each phase that applied at least one step: typecheck without cache and full suite. Red: read
+`reference/phase-red.md`.
 
-Secret moves to environment, sample entry in `.env.example`. Ever committed = leaked: ask whether to rotate,
-never print it. Caller forbids questions: never rotate secret or rewrite history; list under `Left as is`,
-hand back to caller. UI step ends with before and after screenshots at phone and desktop widths.
+Plan has secret step or UI step: read `reference/secret-ui-steps.md`.
 
 After last step: audit steps 2 to 7 again on same scope, reading limited to files plan changed = one pass.
 Next pass (audit steps 8 and 9 on new score, then Apply) while chosen count not reached or note not over
@@ -206,9 +192,3 @@ chosen target. Stop also at 100, or when a pass leaves note no higher than pass 
 Note after alone as heading, `# 85/100`, then in user's language: note after each pass, each step with commit
 hash, raw output of last full suite, what is left with reason. Question only for what user alone decides,
 such as rotating leaked secret.
-
-## Files
-
-New module in `scripts/checks/files/` (per file) or `scripts/checks/project/` (whole scope) whose
-`check(files, root, config)` returns `(findings, stats)` joins measure; `config["project_files"]` holds every
-project file. Tests: `python -I -B -m unittest discover -s tests -p "test_*.py"` from this folder.
