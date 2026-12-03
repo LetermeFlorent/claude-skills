@@ -14,6 +14,8 @@ if engine.MISSING:
 from common import guard
 import score
 
+score.TOP = engine.TOP
+score.STEP = engine.STEP
 score.EACH = engine.EACH
 score.SHARE = {}
 score.LONG_FILES = None

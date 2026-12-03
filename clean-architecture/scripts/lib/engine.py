@@ -8,6 +8,8 @@ LIB = "lib"
 sys.path[:0] = [str(SCRIPTS / LIB), str(CLEAN_CODE / LIB), str(CLEAN_CODE), str(CLEAN_CODE / "checks" / "project")]
 
 RULES = range(11)
+TOP = 20
+STEP = 0.5
 READ_RULES = (9, 10)
 EACH = {1: (1, 3), 2: (0.5, 2), 3: (0.5, 2), 4: (0.5, 2), 5: (1, 3), 6: (0.25, 1), 7: (0.25, 1), 8: (0.5, 1),
         9: (0.5, 2), 10: (0.5, 2)}

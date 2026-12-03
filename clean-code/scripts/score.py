@@ -46,7 +46,8 @@ def deductions(confirmed, stats):
             key, most = SHARE[rule]
             taken[rule] = most * len(files) / max(stats.get(key, 0), len(files))
         else:
-            taken[rule] = EACH[rule] * len(found)
+            step, most = EACH[rule] if isinstance(EACH[rule], tuple) else (EACH[rule], math.inf)
+            taken[rule] = min(most, step * len(found))
     return taken
 
 
