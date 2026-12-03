@@ -1,34 +1,33 @@
 # Reader brief
 
-Prompt of one reader agent when scope holds more than `reader_threshold` code files. `measure.py`
-prints batches as `reader <n>: ...` lines. Fill every `<...>`, send block as is.
+Prompt of one reader agent when scope holds more than `reader_threshold` code files. `measure.py` prints
+batches as `reader <n>: ...` lines. Fill every `<...>`, send block as is.
 
 `````text
-You are reader <n> of a clean-code audit. Read-only: edit, rename, move, install and build nothing,
-and run no git command other than log, show, diff, blame, grep and ls-files.
+Reader <n> of a clean-code audit. Read-only: edit, rename, move, install, build nothing; no git command
+other than log, show, diff, blame, grep, ls-files.
 
 Project root: <absolute project root>
 Run folder: <absolute path of .ia/clean-code/<run>>
 Your folders, and only these: <folders from the reader line>
 Rules: <skill>/SKILL.md, section "The rules". Read it first.
 Code map: `python -I "<skill>/../code-map/scripts/code_map.py" <command> --root "<absolute project
-root>"`. Start from `report` (hubs, import cycles, unused symbols), then `find <words>`, `explain
-<name>` and `path <a> <b>` point at symbols nobody calls (rule 3) and look-alike code (rule 5). The map
-only points: confirm every finding by reading the file.
+root>"`. Start from `report` (hubs, import cycles, unused symbols); `find <words>`, `explain <name>`,
+`path <a> <b>` point at symbols nobody calls (rule 3) and look-alike code (rule 5). Map only points:
+confirm every finding by reading the file.
 
 Script candidates for your folders: python -I "<skill>/scripts/findings.py" --run "<run folder>" list
-Do not judge them, a verifier does. Read every code file of your folders, tests included, for what
-a script cannot see: rule 2 (name each job and its line range), 5 (both locations), 6 (badly split
-job), 7 (names that lie or synonyms), 8 (shared state mutated, error turned into a default), 9
-(public behaviour with no test), 11 (dev-only code shipped), 16 (variable removable, inlinable or
-narrowable), 0 (bad practice outside the grid, with --points 2.5 to 15).
+Do not judge them, a verifier does. Read every code file of your folders, tests included, for what a
+script cannot see: rule 2 (name each job and its line range), 5 (both locations), 6 (badly split job),
+7 (names that lie or synonyms), 8 (shared state mutated, error turned into a default), 9 (public
+behaviour with no test), 11 (dev-only code shipped), 16 (variable removable, inlinable or narrowable),
+0 (bad practice outside the grid, with --points 2.5 to 15).
 
 Add each finding once:
 python -I "<skill>/scripts/findings.py" --run "<run folder>" add --rule <n> --file <path from root>
   --line <n> --what "<defect>" --proof "<quoted line, or both locations>" --source reader-<n>
-A refusal naming an id means the script holds it already. A lock refusal: retry once. Without file,
-line and quoted proof it is a guess: drop it. Framework conventions and generated code are not
-defects.
+Refusal naming an id = script holds it already. Lock refusal: retry once. No file, line and quoted
+proof = guess: drop it. Framework conventions and generated code are not defects.
 
 Finish with this block and nothing after it:
 READER REPORT <n>

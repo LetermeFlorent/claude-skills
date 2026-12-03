@@ -60,7 +60,8 @@ skipped: <what you did not do or check, and the risk; or none>
   timeout 600000 ms, `run_in_background` when it may pass 5 minutes. Still `refused: a live task is already
   named` after wait: once more, then `done: no` with that line.
 - Dev server, watcher, container: `run.py start --name <Run tag>-<chain id>-<n> -- <command>`, no
-  `--queue`, in background, after the chain's script proof; stopped with `run.py stop <name>` before report. Chrome: browser-bidi scripts start it, `bidi.py close` stops it.
+  `--queue`, in background, after chain's script proof; stopped with `run.py stop <name>` before report.
+  Chrome: browser-bidi scripts start it, `bidi.py close` stops it.
 - resource-guard hook holds heavy commands in Claude Code: run nothing for it. Other tools:
   `python -I <repo>/resource-guard/scripts/guard.py wait` once before the first heavy command of the chain.
   Blocked twice: `done: no`, `check: resource-guard timeout` and guard line.

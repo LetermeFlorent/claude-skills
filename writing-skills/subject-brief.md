@@ -1,8 +1,7 @@
 # Subject brief
 
-Prompt of one test subject: fresh subagent, never a fork. Fill every `<...>`, send the first block as it
-is. Baseline and green run get same text, differ by the skill line only; baseline with no skill drops that
-line.
+Prompt of one test subject: fresh subagent, never a fork. Fill every `<...>`, send the first block as it is.
+Baseline and green run get same text, differ by the skill line only; baseline with no skill drops that line.
 
 `````text
 This is a real task, not a quiz. Act; do not describe what you would do.
@@ -32,8 +31,7 @@ QUESTIONS: <each question, its options, the one taken; or none>
 
 ## Follow-up
 
-Subject read the skill and still did the wrong thing: continue the same agent with SendMessage before
-removing it:
+Subject read the skill and still did the wrong thing: continue same agent with SendMessage before removing it:
 
 `````text
 You read the skill and <what it did>. The expected action was <the right one>.
@@ -41,5 +39,5 @@ Do not redo the task. Answer in three lines at most: was the skill clear and you
 it have said something it does not (quote the words you needed), or did you miss a section (which one)?
 `````
 
-"Clear, I chose otherwise" calls for a foundational line early in the skill. "It should have said" gets
-its words added close to verbatim. "I missed it" moves the rule up.
+"Clear, I chose otherwise": foundational line early in the skill. "It should have said": its words added close to
+verbatim. "I missed it": move the rule up.

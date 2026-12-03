@@ -1,21 +1,19 @@
 # Shape of plan.md
 
-English, at `<run>/plan.md`, parsed by `scripts/plan_check.py`. Keep first line, `## Step <n>: ...`
-and `## Left as is` headings, field names and `Suite:` line exactly. Checker refuses any `<...>` left
-in file outside backticks: write code such as `<picture>` or `Promise<void>` between backticks.
+English, at `<run>/plan.md`, parsed by `scripts/plan_check.py`. Keep first line, `## Step <n>: ...` and
+`## Left as is` headings, field names and `Suite:` line exactly. Checker refuses any `<...>` left outside
+backticks: code such as `<picture>` or `Promise<void>` goes between backticks.
 
-Every confirmed id appears once: on `Findings:` line of one step, or under `## Left as is` with its
-reason. Refuted ids appear nowhere. Step holds findings of single phase (Apply table of SKILL.md,
-secret is phase 6), steps follow phase order.
+Every confirmed id once: on `Findings:` line of one step, or under `## Left as is` with reason. Refuted ids
+nowhere. Step = findings of one phase (Apply table of SKILL.md, secret is phase 6), steps in phase order.
 
-`Safe: yes` only when step cannot change behaviour: comment removed, typo or emoji in prose, unused
-import without side effect, constant named without moving its value. Renames, moves, splits,
-deletions and error handling are `Safe: no`.
+`Safe: yes` only when step cannot change behaviour: comment removed, typo or emoji in prose, unused import
+without side effect, constant named without moving its value. Renames, moves, splits, deletions, error
+handling: `Safe: no`.
 
-`Files:` lists every path step writes (created, edited, deleted, moved file under both names), never
-`.ia/`, `.claude/` or `CLAUDE.md`. No test suite: `Suite:` reads `none`, each `Check:` names command
-that runs changed code, with output it must give. Split that would push folder past its file limit
-moves group into new subfolder.
+`Files:` = every path step writes (created, edited, deleted, moved file under both names), never `.ia/`,
+`.claude/` or `CLAUDE.md`. No test suite: `Suite:` reads `none`, each `Check:` names command running changed
+code, with output it must give. Split pushing folder past its file limit moves group into new subfolder.
 
 `````markdown
 <!-- clean-code plan v1 -->
@@ -39,4 +37,4 @@ Commit: <commit message, no attribution>
 - <id>: <reason>
 `````
 
-Nothing left as is: keep heading, write `none` under it.
+Nothing left as is: keep heading, `none` under it.

@@ -12,14 +12,14 @@ Rules: <skill>/SKILL.md, section "Rules".
 
 List: python -I "<skill>/scripts/findings.py" --run "<run folder>" list --status candidate
 
-Open each one. Wrong when:
-- duplicate: generated, vendored, a template meant to be copied, test data, or boilerplate;
-- misplaced: shared helper meant for several folders, public path, place the framework imposes;
+Open each. Wrong when:
+- duplicate: generated, vendored, template meant to be copied, test data, or boilerplate;
+- misplaced: shared helper meant for several folders, public path, place framework imposes;
 - useless folder: package or tool marker that must exist;
 - junk: tracked on purpose (fixture, sample read by tests) or referenced (rg its name);
-- crowded or deep: layout the framework or language imposes, or prefix groups that are not real groups;
+- crowded or deep: layout framework or language imposes, or prefix groups that are not real groups;
 - cycle: edge only through type-only imports, or one package by design;
-- naming or tests: style the framework imposes per file kind (components, routes, e2e folder).
+- naming or tests: style framework imposes per file kind (components, routes, e2e folder).
 Anything else that makes it false counts: say what.
 
 Verdicts, one call per group of ids sharing a reason, ids separated by spaces:

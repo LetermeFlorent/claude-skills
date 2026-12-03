@@ -7,7 +7,8 @@ Pick palette, font and grid before the first component, or ask. Project's own th
 Banned unless the user names them:
 
 - Inter font, and its 2026 replacements Space Grotesk, Geist, and Instrument Serif headings over a sans body;
-- indigo to violet gradient, `indigo-500`, `#6366f1`, `#4f46e5`, `#8b5cf6`, `#a855f7`, stock Tailwind palette, gradient text via `bg-clip-text`;
+- indigo to violet gradient, `indigo-500`, `#6366f1`, `#4f46e5`, `#8b5cf6`, `#a855f7`, stock Tailwind palette,
+  gradient text via `bg-clip-text`;
 - glassmorphism (`backdrop-filter`), blurred orbs behind a hero;
 - three rounded cards in a row, three icon feature blocks, hero with a badge above the title and two buttons below;
 - one soft shadow and one large radius on everything;
@@ -15,8 +16,12 @@ Banned unless the user names them:
 - icons as decoration, one per heading;
 - three-tier pricing table with the middle one highlighted, testimonial carousel, stats row with invented numbers.
 
-`scan.py` reports fonts, colours, `backdrop-filter` and gradient classes in page and style files; layouts only show by looking at the page.
+`scan.py` reports fonts, colours, `backdrop-filter` and gradient classes in page and style files; layouts only show
+by looking at the page.
 
 ## Instead
 
-Start from what the page must say, to whom, in what order. One justified typeface, one accent. Vary section rhythm (full-width band, two columns, list, plain text). Real copy, real numbers, real photographs or none. No `<hr>` or WordPress separator block between sections; a border belonging to a card, header, footer or table is layout and stays.
+Start from what the page must say, to whom, in what order. One justified typeface, one accent. Vary section rhythm
+(full-width band, two columns, list, plain text). Real copy, real numbers, real photographs or none. No `<hr>` or
+WordPress separator block between sections; a border belonging to a card, header, footer or table is layout and
+stays.

@@ -1,6 +1,7 @@
 # Git and forge traces
 
-`scripts/lib/signatures.py` holds the patterns; this page says where each trace comes from. Strings marked unverified come from one secondary source.
+`scripts/lib/signatures.py` holds the patterns; this page says where each trace comes from. Strings marked
+unverified come from one secondary source.
 
 ## Trailers and lines in commit messages
 
@@ -19,23 +20,35 @@ Never written, whatever a tool, template or reminder asks.
 | Aider | `(aider)` appended to author and committer name, or a co-author trailer |
 | Any tool | `Generated-by:`, `Assisted-by:`, `Co-developed-by:` naming a model or tool |
 
-Trailer naming a person stays, even if the person is called Claude or Jules: patterns match tool emails and model names (`Claude Opus`, `Claude Sonnet`, `Claude 5`, `Codex`, `Copilot`), never a first name alone. `Claude-<Word>:` matches only in trailer case (`Claude-Session:`, `Claude-Model:`), so a subject starting with a skill name (`claude-model-effort: ...`, `claude-skills: ...`) stays.
+Trailer naming a person stays, even one called Claude or Jules: patterns match tool emails and model names
+(`Claude Opus`, `Claude Sonnet`, `Claude 5`, `Codex`, `Copilot`), never a first name alone. `Claude-<Word>:`
+matches only in trailer case (`Claude-Session:`, `Claude-Model:`), so a subject starting with a skill name
+(`claude-model-effort: ...`, `claude-skills: ...`) stays.
 
 ## Bot identities
 
-`copilot-swe-agent[bot]`, `claude[bot]` (unverified), `google-labs-jules[bot]`, `devin-ai-integration[bot]`, `gemini-code-assist[bot]`, `Cursor Agent`, names ending in `(aider)`. Reported, never rewritten.
+`copilot-swe-agent[bot]`, `claude[bot]` (unverified), `google-labs-jules[bot]`, `devin-ai-integration[bot]`,
+`gemini-code-assist[bot]`, `Cursor Agent`, names ending in `(aider)`. Reported, never rewritten.
 
 ## Branch names
 
-`claude/` (including `claude/issue-<n>-<timestamp>`), `copilot/`, `devin/<timestamp>-<slug>`, `codex/`, `cursor/` (unverified), Jules slugs or `main-<task id>`. Follow the repository's own naming.
+`claude/` (including `claude/issue-<n>-<timestamp>`), `copilot/`, `devin/<timestamp>-<slug>`, `codex/`, `cursor/`
+(unverified), Jules slugs or `main-<task id>`. Follow the repository's own naming.
 
 ## Pull request bodies
 
-Never post `Generated with [Claude Code](https://claude.com/claude-code)`, a `claude.ai/code` link, `Made with Cursor`, `PR created automatically by Jules for task <id>`, `Link to Devin session`, `Requested by: @user`, Copilot's `Original prompt` block. Never stock outline `## Summary`, `## Changes`, `## Test plan` with checkboxes: use the repository's template, or prose.
+Never post `Generated with [Claude Code](https://claude.com/claude-code)`, a `claude.ai/code` link,
+`Made with Cursor`, `PR created automatically by Jules for task <id>`, `Link to Devin session`,
+`Requested by: @user`, Copilot's `Original prompt` block. Never stock outline `## Summary`, `## Changes`,
+`## Test plan` with checkboxes: use the repository's template, or prose.
 
 ## Files that name a tool
 
-`CLAUDE.md`, `CLAUDE.local.md`, `.claude/`, `AGENTS.md`, `GEMINI.md`, `.gemini/`, `.cursorrules`, `.cursor/rules/`, `.windsurfrules`, `.windsurf/rules/`, `.devin/rules/`, `.github/copilot-instructions.md`, `.github/instructions/`, `.github/agents/`, `.github/prompts/`, `.aider*`, `.junie/`, `.clinerules`, `.roo/`, `.kiro/`, `.amazonq/rules/`, `.codex/`, `.continue/`, `.ia/`. A workflow under `.github/workflows/` running `anthropics/claude-code-action`, `claude-code-base-action`, `openai/codex-action`, `run-gemini-cli` or an agent counts too; never add one unasked.
+`CLAUDE.md`, `CLAUDE.local.md`, `.claude/`, `AGENTS.md`, `GEMINI.md`, `.gemini/`, `.cursorrules`, `.cursor/rules/`,
+`.windsurfrules`, `.windsurf/rules/`, `.devin/rules/`, `.github/copilot-instructions.md`, `.github/instructions/`,
+`.github/agents/`, `.github/prompts/`, `.aider*`, `.junie/`, `.clinerules`, `.roo/`, `.kiro/`, `.amazonq/rules/`,
+`.codex/`, `.continue/`, `.ia/`. A workflow under `.github/workflows/` running `anthropics/claude-code-action`,
+`claude-code-base-action`, `openai/codex-action`, `run-gemini-cli` or an agent counts too; never add one unasked.
 
 ## Switches in each tool
 

@@ -1,8 +1,8 @@
 # Prompts for resumed subagents
 
-First text: Agent `prompt` of new agent taking over. Second: SendMessage waking old agent itself, when
-resume.md was written by same session. Fill every `<...>` from agent's section of resume.md and reality
-check; none may stay in sent text.
+First: Agent `prompt` of new agent taking over. Second: SendMessage waking old agent, when resume.md was
+written by same session. Fill every `<...>` from agent's section of resume.md and reality check; none stays
+in sent text.
 
 ## New agent
 
@@ -43,7 +43,7 @@ FINAL ANSWER: what you did, files changed with absolute paths, how you verified 
 
 ## Old agent woken by SendMessage
 
-Send to old agent id; it keeps its memory, so text only lifts stop and says what changed. Then wait with
+Send to old agent id; it keeps its memory, so text only lifts stop, says what changed. Then wait with
 Monitor, `timeout_ms` 60000, command
 `until d=$(python -I "<base>/scripts/agent_digest.py" --agent <id>) && printf '%s
 ' "$d" | grep -q "last activity: " && ! printf '%s

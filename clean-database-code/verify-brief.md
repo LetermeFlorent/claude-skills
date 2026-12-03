@@ -13,14 +13,14 @@ Rules: <skill>/SKILL.md, section "Rules".
 
 List: python -I "<skill>/scripts/findings.py" --run "<run folder>" list --status candidate
 
-Open each one at its line. Wrong when:
-- built query: every pasted piece is a constant of the code or a placeholder list, and no value from a
-  caller, request, file or database reaches it; a `+` or `%` outside the query text (in its parameters);
-- loop: loop runs over a fixed handful of items, migrations or setup run once, or a batch API already;
-- transaction: commits are meant to be separate (log, progress, independent rows);
+Open each at its line. Wrong when:
+- built query: every pasted piece is a code constant or a placeholder list, and no value from a caller,
+  request, file or database reaches it; a `+` or `%` outside the query text (in its parameters);
+- loop: runs over a fixed handful of items, migrations or setup run once, or already a batch API;
+- transaction: commits meant to be separate (log, progress, independent rows);
 - connection: returned to the caller, pooled, or closed by the language when it goes out of scope;
 - SELECT *: reads a view, a pragma or a table function whose columns are all used;
-- unbounded: table holds a small fixed set (settings, kinds, ranks), or the result is streamed;
+- unbounded: table holds a small fixed set (settings, kinds, ranks), or result is streamed;
 - swallowed: error logged, re-raised or turned into an answer the caller checks;
 - setting: default for local tests next to an environment lookup, or a sample in an example file.
 Anything else that makes it false counts: say what.

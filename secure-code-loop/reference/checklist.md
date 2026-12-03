@@ -1,60 +1,59 @@
 # Security checklist
 
-Read when writing new code in scope, or when `scan.py` prints `not covered: code` and scope files get reviewed by
-hand. Each flaw seen by hand goes into `advisories.txt` as `open <level> review-<n> <file> : <flaw>`. Scanners
-catch only part of this list; SonarQube Community Build has no taint analysis, so injections through several
-functions slip past it.
+Read when writing new code in scope, or when `scan.py` prints `not covered: code` and scope files get reviewed
+by hand. Each flaw seen -> `advisories.txt` as `open <level> review-<n> <file> : <flaw>`. Scanners catch only
+part of this list; SonarQube Community Build has no taint analysis: injections through several functions slip
+past it.
 
 ## Injection
 
 Input from users, files, network or environment is hostile until checked.
 
-- SQL: bound parameters or ORM only. No string building into a query, `ORDER BY` and column names included: pick
-  them from an allowlist.
+- SQL: bound parameters or ORM only. No string building into query, `ORDER BY` and column names included: pick
+  them from allowlist.
 - Commands: no shell. Argument list (`subprocess.run([...])`, `execFile`, `ProcessBuilder(list)`,
-  `Command::new(..).arg(..)`). On Windows a `.bat` or `.cmd` target goes through `cmd.exe` even then: avoid batch
+  `Command::new(..).arg(..)`). On Windows `.bat` or `.cmd` target goes through `cmd.exe` even then: avoid batch
   files or allowlist their arguments.
 - LDAP, XPath, NoSQL operators, expression languages (SpEL, OGNL, EL), server templates: no input interpreted.
-  A template is never built from input.
+  Template never built from input.
 - No `eval`, `exec`, `new Function`, `vm` (not a sandbox) or `loadstring` on input.
 - Logs: strip `\r` and `\n` from logged input.
 
 ## Files and paths
 
-Resolve first, then check the result stays under the allowed folder.
+Resolve first, then check result stays under allowed folder.
 
 - Python `Path(base, name).resolve()` then `is_relative_to(base)`; Java `toRealPath()` then `Path.startsWith`;
-  Node `path.resolve` then compare with `base + path.sep`. A string prefix check lets `/base-evil` through.
-- Absolute input replaces the base in `os.path.join`, `pathlib`, Rust `Path::join` and Java `resolve`.
+  Node `path.resolve` then compare with `base + path.sep`. String prefix check lets `/base-evil` through.
+- Absolute input replaces base in `os.path.join`, `pathlib`, Rust `Path::join` and Java `resolve`.
 - Temporary files: `tempfile.mkstemp`, `NamedTemporaryFile` or `TemporaryDirectory`, `Files.createTempFile`,
   `fs.mkdtemp`. Never a fixed path under `/tmp`, never `tempfile.mktemp`.
 - Sensitive files 600, folders 700.
 - Archives: check each entry against `../` and absolute names (zip slip), cap total unpacked size. Python
   `tarfile`: `extractall(filter="data")`.
-- Uploads: allowlist of types checked on content, random stored name, outside the web root, size cap.
+- Uploads: allowlist of types checked on content, random stored name, outside web root, size cap.
 
 ## Deserialisation and parsing
 
 Data from outside is parsed as data, never as objects.
 
 - Never native deserialisation of untrusted bytes: `pickle`, `marshal`, `shelve`, `yaml.load` without
-  `SafeLoader`, `ObjectInputStream`, PHP `unserialize`, .NET `BinaryFormatter`. JSON with a schema,
-  `yaml.safe_load`.
+  `SafeLoader`, `ObjectInputStream`, PHP `unserialize`, .NET `BinaryFormatter`. JSON with schema, `yaml.safe_load`.
 - XML: DTD and external entities off (XXE); Python `defusedxml`.
 - Regex on input: no nested quantifiers that backtrack (ReDoS), or a length cap before matching.
 
 ## Access and web
 
-Every request is checked on the server, whatever the client shows.
+Every request checked on server, whatever client shows.
 
 - Authorisation on each action and each object id (no access by guessing an id).
 - SSRF: allowlist of hosts and schemes for any URL from input; refuse loopback, private, link-local
-  (`169.254.169.254`) and IPv6 equivalents after DNS resolution, connect to the address checked, no redirect to
+  (`169.254.169.254`) and IPv6 equivalents after DNS resolution, connect to address checked, no redirect to
   another host.
 - No open redirect to a URL from input.
-- CORS: never reflect the request's `Origin` with credentials; allowlist origins.
+- CORS: never reflect request's `Origin` with credentials; allowlist origins.
 - Session cookies `HttpOnly`, `Secure`, `SameSite`; CSRF token on every state change with cookie auth.
-- HTML output escaped by the template engine for its context; raw HTML only after a sanitiser.
+- HTML output escaped by template engine for its context; raw HTML only after sanitiser.
 - JWT: signature verified, algorithm pinned, `none` refused, expiry checked.
 
 ## Cryptography
@@ -81,7 +80,7 @@ Nothing secret lives in the code.
 - Debug off by default, no stack trace sent to the client.
 - No password, token or personal data in logs.
 
-Secret search when no secret scanner ran, from the project root:
+Secret search when no secret scanner ran, from project root:
 
 ```
 rg -n -i --hidden -g '!.git/' -g '!node_modules/' -e '(api[_-]?key|secret|token|passw(or)?d)[\x22\x27]?\s*[:=]\s*[\x22\x27][^\x22\x27\s]{8,}' -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -e '(?-i)AKIA[0-9A-Z]{16}' -e 'gh[pousr]_[A-Za-z0-9]{36}' -e 'xox[abprs]-[A-Za-z0-9-]{10,}' .
@@ -89,7 +88,7 @@ rg -n -i --hidden -g '!.git/' -g '!node_modules/' -e '(api[_-]?key|secret|token|
 
 ## Concurrency
 
-Shared state is guarded, and the guard stays short.
+Shared state guarded, guard stays short.
 
 - Java double-checked locking only with `volatile`.
 - Never lock on a shared or value object (`Boolean`, `Integer`, string literal).
@@ -99,7 +98,7 @@ Shared state is guarded, and the guard stays short.
 
 ## Resources and errors
 
-Failures end cleanly and inputs have limits.
+Failures end cleanly, inputs have limits.
 
 - Resources closed on every path: `with`, try-with-resources, `defer`, `using`.
 - No swallowed exception, no catch-all without reason.
@@ -129,11 +128,11 @@ Items scanners often miss in each stack.
 
 ## Advisory sources
 
-Machine sources run in `scan.py`; the web step of the procedure reads the others.
+Machine sources run in `scan.py`; procedure's web step reads the others.
 
 - OSV (`api.osv.dev`): every ecosystem, used by `scan.py` for packages pinned from public registries.
 - GitHub Advisory Database (`github.com/advisories`) and NVD (`nvd.nist.gov`): CVE details and fixed versions.
 - RustSec, the Go vulnerability database (`vuln.go.dev`), FriendsOfPHP security advisories for Packagist.
 - WordPress core and plugins: WPScan, Wordfence Intelligence, Patchstack.
-- Runtimes and frameworks: the vendor's security release page (Node.js, Python, PHP, Django, Spring).
-- Wally packages and the Roblox engine: no advisory database; read the package's releases and issues.
+- Runtimes and frameworks: vendor's security release page (Node.js, Python, PHP, Django, Spring).
+- Wally packages and Roblox engine: no advisory database; read package's releases and issues.
