@@ -8,6 +8,7 @@ description: Use when the user types /clean-arch, asks to audit or reorganise a 
 Audit scope's folder layout: misplaced, duplicated, useless files and folders, missing groups, folder cycles.
 Note /20 from script on verified findings, then plan, then apply. Same machine as the clean-code skill: its
 "Rules that never bend", Apply and Report hold here. Needs clean-code installed next to this folder.
+Database tables, keys and migrations: the clean-database-architecture skill.
 
 `<skill>` = this folder. Scripts from project root: `python -I "<skill>/scripts/<tool>.py"`. Run goes to
 `.ia/clean-architecture/<run>/`, thresholds in `.ia/clean-architecture/config.json`.

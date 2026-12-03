@@ -73,6 +73,8 @@ skipped: <what you did not do or check, and the risk; or none>
   `xvfb-run`, an off-screen desktop). No hidden way for that program: `skipped:` names the test and why,
   never run it in the open.
 - Code written follows clean-code's Writing code rules (`<repo>/clean-code/SKILL.md`): Read that part once.
+  Box touching queries, schema, migrations or models: also Read "Rules that never bend for a database" of
+  `<repo>/clean-database-code/SKILL.md` and `<repo>/clean-database-architecture/SKILL.md` once.
 - Check failing only on a file of Running beside: once more; still only there, `done: no` with `neighbour:`
   and failing lines under check.
 - Chain too big for one worker: do what fits, `done: no`, one `split: <task>` line per part left.

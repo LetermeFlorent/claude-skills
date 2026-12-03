@@ -88,6 +88,7 @@ user's language.
 | Page or layout seen | browser-bidi |
 | Failure then fix that worked | project skill (Project skills) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
+| Run changed queries, schema, migrations or models | clean-database-code, clean-database-architecture (clean box) |
 | Push, close box | github-access: no AI file pushed to a public repository, what is left becomes issues there |
 | Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (scout and optimise boxes) |
 
@@ -185,12 +186,17 @@ One pass, in order.
       when no box changed a file after `final`. Verifier only at reflection *beaucoup* and *max*, row Code
       review; else worker checks each finding itself. Never deletes a whole file run did not create. After
       last step: `measure.py` on same files once, no second verifier, no `score.py`.
-   3. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one
+   3. Database: `python -I <repo>/clean-database-code/scripts/measure.py <file> ...` and
+      `python -I <repo>/clean-database-architecture/scripts/measure.py <file> ...`, once each, on files
+      still existing. Candidates on those files become steps of that skill in caller mode under limits of
+      sub-step 2, which replace its rule 1 (no `score.py`); its other "Rules that never bend for a
+      database" hold, data deletion goes under `Left as is`. No candidate: nothing more.
+   4. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one
       shell call; fixes every `by hand` row; passes at `0 to fix by hand`.
-   Proof: last `measure.py` output, `plan ok` line when a plan was written, last suite output, each scan
-   summary line, `git log --oneline -3`. Clean-code would send a subagent and worker cannot: Audit steps 1 to
-   5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
-   `<repo>/clean-code/verify-brief.md`) then a fresh clean worker going on from Audit step 7.
+   Proof: last `measure.py` output of each skill run, `plan ok` line when a plan was written, last suite
+   output, each scan summary line, `git log --oneline -3`. Skill would send a subagent and worker cannot:
+   Audit steps 1 to 5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
+   `verify-brief.md` of that skill) then a fresh clean worker going on from Audit step 7.
 7. `close` worker: clean-commits as caller on run's paths still uncommitted (tooling paths left out),
    pushes through `push.py`; no remote = commits stay local. Push done: issues per github-access, one per
    `## Seen, not done` line and per `skipped` line under `## Choices` (lead pastes them in `Answers:` with

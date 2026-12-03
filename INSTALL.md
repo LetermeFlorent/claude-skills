@@ -5,7 +5,7 @@ output, and tell the user what happened.
 
 ## What gets installed
 
-The repository holds 18 skills, one folder each with a `SKILL.md`, and the slash commands that start
+The repository holds 21 skills, one folder each with a `SKILL.md`, and the slash commands that start
 them, in each skill's `commands/` folder. Installing clones the repository into the Claude Code
 configuration folder, links every skill folder into its `skills/` folder and copies every command
 into its `commands/` folder. When OpenCode is installed (`~/.config/opencode` exists), the commands are
@@ -28,7 +28,7 @@ Check git and Python before cloning.
   use the one that works in every command below.
 
 Skills are linked through directory junctions on Windows, which need no administrator rights, and
-through symbolic links on macOS and Linux. `browser-bidi` drives Chrome or Firefox on Windows only; the other sixteen
+through symbolic links on macOS and Linux. `browser-bidi` drives Chrome or Firefox on Windows only; the other twenty
 run on any of the three.
 
 ## Install
@@ -86,6 +86,8 @@ Each command starts one skill.
 | `/browser-bidi` | browser-bidi |
 | `/clean-code` | clean-code |
 | `/clean-arch` | clean-architecture |
+| `/clean-db-code` | clean-database-code |
+| `/clean-db-arch` | clean-database-architecture |
 | `/commit` | clean-commits |
 | `/drive` | drive-project |
 | `/stop-all`, `/resume-all` | stop-resume-agents |

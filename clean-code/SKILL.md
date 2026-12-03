@@ -7,7 +7,8 @@ description: Use when the user types /clean-code, asks to audit or tidy a projec
 
 Audit measures scope against rules 0 to 19, keeps findings a fresh agent confirmed, turns them into
 note out of 100, no floor: many findings take it below 0. Below 100: write plan, `plan_check.py` approves it, apply whole plan without asking,
-one commit per step.
+one commit per step. Scope holding database queries: also the clean-database-code skill; schema,
+migrations or models: the clean-database-architecture skill.
 
 `<skill>` = this skill's base directory. Scripts by absolute path with `python -I`, from project
 root: `python -I "<skill>/scripts/measure.py" src`. Never crash: on failure they print what to do by
