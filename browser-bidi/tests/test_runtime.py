@@ -93,7 +93,7 @@ class FreePortTest(unittest.TestCase):
                 mock.patch.object(common, "WORK_DIR", Path(folder)), \
                 mock.patch.object(common, "port_free", return_value=True), \
                 mock.patch.object(common.random, "randrange", return_value=0):
-            self.assertEqual((common.free_port(), common.free_port("firefox")), (9300, 9301))
+            self.assertEqual((common.free_port("chrome"), common.free_port("firefox")), (9300, 9301))
             self.assertTrue((Path(folder) / "chrome-9300").is_dir())
             self.assertTrue((Path(folder) / "firefox-9301").is_dir())
 

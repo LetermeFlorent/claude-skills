@@ -9,6 +9,7 @@ from actions import capture, emulation, forms, inputs, reading, tabs
 from core.common import guard, port_free
 from actions.page import Page, flatten, index_of
 from core.browser import stop
+from linux.hostrelay import forward, on_host
 from core.session import open_session, read_state
 
 ACTIONS = {name: action for module in (tabs, reading, inputs, forms, capture, emulation)
@@ -39,6 +40,8 @@ def main():
     parser.add_argument("--timeout", type=float, default=10, help="seconds for wait <selector>")
     options = parser.parse_args()
     options.value = " ".join(options.value)
+    if on_host(options.port):
+        return forward("bidi", options.port, options.action == "close")
     if options.action == "close":
         print(stop(options.port))
         return

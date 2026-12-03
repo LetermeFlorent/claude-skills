@@ -1,4 +1,6 @@
 import base64
+import shutil
+import subprocess
 import struct
 import sys
 import tempfile
@@ -8,7 +10,7 @@ sys.dont_write_bytecode = True
 
 from core.common import WORK_DIR, split_value
 from actions.page import shared_id_of
-from core.processes import powershell
+from core.processes import WINDOWS, powershell
 
 
 RESIZE = ("Add-Type -AssemblyName System.Drawing; $source = [Drawing.Image]::FromFile('{source}'); "
@@ -36,6 +38,14 @@ def save_screenshot(data, target, max_height=MAX_SHOT_HEIGHT):
     with tempfile.TemporaryDirectory(dir=WORK_DIR) as scratch:
         source = Path(scratch) / "full.png"
         source.write_bytes(data)
+        if not WINDOWS:
+            size = round(width / factor), round(height / factor)
+            command = (["convert", str(source), "-resize", f"{size[0]}x{size[1]}!", str(target)]
+                       if shutil.which("convert") else
+                       ["ffmpeg", "-loglevel", "error", "-y", "-i", str(source), "-vf",
+                        f"scale={size[0]}:{size[1]}:flags=bicubic", str(target)])
+            subprocess.run(command, check=True, capture_output=True, timeout=60)
+            return factor
         quote = lambda path: str(path).replace("'", "''")
         powershell(RESIZE.format(source=quote(source), target=quote(target), width=round(width / factor),
                                  height=round(height / factor)))

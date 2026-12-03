@@ -11,6 +11,10 @@ The AI decides on its own, without asking you: a visible window when someone has
 
 Firefox is found through its App Paths registry key, else under Program Files or LOCALAPPDATA, and starts with `-marionette --remote-debugging-port=<port> -no-remote -profile <dir>`. `bin\geckodriver.exe` attaches to it on port + 1000 with `--connect-existing`.
 
+On Linux, Firefox is the default browser. With `--desktop <n>` (0 = first) the window goes to that GNOME workspace, Firefox then running through XWayland so the window can be moved.
+
+Inside the `clm-box` container, a visible browser opens on the host screen instead: `launch.py --visible` and every later `bidi.py` call on that port are handed to a host service (`host/clm-bidi-serve`, started by `clm-bidi.path`) that runs a root-owned copy of the scripts in `/usr/local/lib/clm-box/browser-bidi`. Headless runs stay in the box. Install or refresh the host side with `host/install.sh`, run on the host (from the box: `clm-host bash host/install.sh`), after every change to `scripts/`.
+
 Images are measured at a pixel density of 3 up to 480 px wide (a phone) and 2 above, so a file made only for a plain screen shows up as blurry.
 
 ## Not tested yet

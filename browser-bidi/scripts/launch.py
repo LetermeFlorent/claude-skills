@@ -6,6 +6,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from core.browser import Launch, start
+from linux.hostrelay import IN_BOX, forward, marker
 from core.common import (BROWSERS, DEFAULT_PROMPT, DEFAULT_SIZE, downloads_dir, driver_port, free_port, guard,
                          profile_dir)
 from core.processes import own_browser
@@ -33,7 +34,10 @@ def main():
     options = parser.parse_args()
     if options.login and not options.visible:
         raise ValueError("--login opens a window for a human sign-in, so it needs --visible as well")
+    if IN_BOX and options.visible:
+        return forward("launch")
     port = options.port or free_port(options.browser)
+    marker(port).unlink(missing_ok=True)
     running = own_browser(port)
     if running:
         print(f"already running, pid {running[0]['ProcessId']}, port {port}")

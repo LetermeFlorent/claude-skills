@@ -10,8 +10,10 @@ sys.dont_write_bytecode = True
 from core.processes import as_list, powershell, process_table
 
 LOAD = "Import-Module VirtualDesktop -WarningAction SilentlyContinue; "
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-ENUM_PROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+WINDOWS = sys.platform == "win32"
+if WINDOWS:
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    ENUM_PROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 
 
 def windows_of(pid):
@@ -72,6 +74,11 @@ def host_desktop(work_folder):
 
 
 def pick_desktop(choice):
+    if not WINDOWS:
+        if choice in (None, "current"):
+            return None
+        os.environ["MOZ_ENABLE_WAYLAND"] = "0"
+        return int(choice)
     if choice == "current" or powershell("[bool](Get-Module -ListAvailable VirtualDesktop)") != "True":
         return None
     if choice is not None:
@@ -80,6 +87,9 @@ def pick_desktop(choice):
 
 
 def show(pid, desktop):
+    if not WINDOWS:
+        from linux.xwindow import move_to_desktop
+        return move_to_desktop(pid, desktop) if desktop is not None else "window left on the workspace shown now"
     handle = maximize(pid)
     if handle is None:
         return "window not found within the wait, left where Chrome opened it"

@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 
-from core.driver import chrome_version
+from drivers.driver import chrome_version
 from actions.page import url_of
 
 

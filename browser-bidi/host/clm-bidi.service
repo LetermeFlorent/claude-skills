@@ -1,0 +1,7 @@
+[Unit]
+Description=clm-box browser action on the host screen
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/clm-box/clm-bidi-serve

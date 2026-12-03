@@ -1,4 +1,5 @@
 import contextlib
+import os
 import subprocess
 import sys
 import time
@@ -9,14 +10,18 @@ sys.dont_write_bytecode = True
 
 from core.common import (BLANK, BROWSERS, DEFAULT_PROMPT, DEFAULT_SIZE, LOCAL, NAV_TIMEOUT, BidiError,
                     driver_port, local_url, state_file)
-from core.driver import CHROME, ensure_driver, find_firefox, write_prefs
-from core.processes import kill, own_browser, own_driver, wait_gone
+from drivers.driver import CHROME, ensure_driver, find_firefox
+from drivers.prefs import write_prefs
+from core.processes import WINDOWS, kill, own_browser, own_driver, wait_gone
 from core.session import create_session, first_context, open_session
 from core.wsclient import WebSocketError
 
 
-DETACHED = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-QUIET = DETACHED | subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+if WINDOWS:
+    DETACHED = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    QUIET = DETACHED | subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+else:
+    DETACHED, QUIET = 0, 1
 MARIONETTE_FILE = "MarionetteActivePort"
 READY_SECONDS = 20
 
@@ -36,6 +41,9 @@ def wait_http(url, seconds):
 
 def spawn(arguments, flags):
     streams = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    if not WINDOWS:
+        return subprocess.Popen(arguments, start_new_session=True, preexec_fn=(lambda: os.nice(10)) if flags else None,
+                                **streams)
     try:
         return subprocess.Popen(arguments, creationflags=flags | subprocess.CREATE_BREAKAWAY_FROM_JOB, **streams)
     except OSError:
@@ -78,7 +86,7 @@ def browser_arguments(profile, size, headless, firefox):
                 "-height", str(size[1])] + (["-headless"] if headless else [])
     return [str(CHROME), "--no-first-run", "--no-default-browser-check", "--disable-features=Translate",
             "--mute-audio", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}"] + (
-        ["--headless=new", "--hide-scrollbars"] if headless else [])
+        ["--headless=new", "--hide-scrollbars"] if headless else []) + ([] if WINDOWS else ["--disable-dev-shm-usage"])
 
 
 def start(port, profile, launch=Launch()):

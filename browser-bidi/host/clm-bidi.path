@@ -1,0 +1,10 @@
+[Unit]
+Description=clm-box browser actions to run on the host screen
+StartLimitIntervalSec=0
+
+[Path]
+DirectoryNotEmpty=%h/.local/share/clm-box-queue/bidi
+MakeDirectory=yes
+
+[Install]
+WantedBy=default.target

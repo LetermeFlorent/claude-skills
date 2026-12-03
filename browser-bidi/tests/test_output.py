@@ -15,7 +15,7 @@ import measure_images
 import visual_test
 from actions import capture, reading
 from core import target
-from core.driver import unzip_to
+from drivers.driver import unzip_to
 
 
 class ImageVerdictTest(unittest.TestCase):

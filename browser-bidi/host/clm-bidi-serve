@@ -1,0 +1,27 @@
+#!/bin/bash
+set -uo pipefail
+q=$HOME/.local/share/clm-box-queue
+s=/usr/local/lib/clm-box/browser-bidi/scripts
+for f in "$q"/bidi/*.req; do
+  [ -e "$f" ] || continue
+  id=$(basename "$f" .req)
+  mapfile -d '' a < "$f"
+  rm -f "$f"
+  : > "$q/results/$id.run"
+  log=$q/results/$id.log
+  w=${a[0]:-}
+  script=${a[1]:-}
+  args=("${a[@]:2}")
+  case $w in "$HOME"|"$HOME"/*|/run/media/*|/mnt/*) ;; *) w=$HOME ;; esac
+  [ -d "$w" ] || w=$HOME
+  if [ "$script" = bidi ] || { [ "$script" = launch ] && printf '%s\n' "${args[@]}" | grep -qx -- --visible; }; then
+    systemd-run --user --scope --collect -q -p MemoryMax=3G -p CPUQuota=200% \
+      env -C "$w" python3 -I "$s/$script.py" "${args[@]}" < /dev/null > "$log" 2>&1
+    rc=$?
+  else
+    echo "rejected: only bidi.py actions and launch.py --visible run on the host" > "$log"
+    rc=2
+  fi
+  echo "$rc" > "$q/results/$id.tmp"
+  mv "$q/results/$id.tmp" "$q/results/$id.done"
+done

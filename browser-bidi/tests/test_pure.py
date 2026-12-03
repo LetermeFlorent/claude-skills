@@ -10,8 +10,10 @@ import launch
 import measure_images
 from actions import inputs, reading
 from core.common import driver_port, profile_dir, split_value
+from linux.hostrelay import host_folder
 from core.browser import browser_arguments
-from core.driver import build_of, write_firefox_prefs
+from drivers.driver import build_of
+from drivers.prefs import write_firefox_prefs
 from actions.forms import literal
 from actions.page import flatten, index_of, locator, plain
 from core.wsclient import apply_mask
@@ -24,6 +26,12 @@ class CommonTest(unittest.TestCase):
     def test_split_value_keeps_the_rest_in_the_last_part(self):
         self.assertEqual(split_value("a|b|c", 2), ["a", "b|c"])
 
+    def test_host_folder_maps_box_paths_to_host_ones(self):
+        home = "/home/u"
+        places = ("/host/srv/a", "/home/u/p", "/run/media/x", "/tmp/a", "/home/uv")
+        self.assertEqual([host_folder(here, home) for here in places],
+                         ["/srv/a", "/home/u/p", "/run/media/x", home, home])
+
     def test_driver_port_adds_the_offset(self):
         self.assertEqual(driver_port(9300), 10300)
 
@@ -31,7 +39,8 @@ class CommonTest(unittest.TestCase):
         self.assertEqual(build_of("120.0.6099.109"), "120.0.6099")
 
     def test_profile_name_carries_the_browser(self):
-        self.assertEqual((profile_dir(9300).name, profile_dir(9300, "firefox").name), ("chrome-9300", "firefox-9300"))
+        names = (profile_dir(9300, "chrome").name, profile_dir(9300, "firefox").name)
+        self.assertEqual(names, ("chrome-9300", "firefox-9300"))
 
     def test_firefox_prefs_are_user_pref_lines(self):
         with tempfile.TemporaryDirectory() as folder:

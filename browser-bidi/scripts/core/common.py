@@ -16,7 +16,7 @@ NAV_TIMEOUT = 120
 BLANK = "about:blank"
 DEFAULT_SIZE = (1280, 720)
 DEFAULT_PROMPT = "dismiss"
-BROWSERS = ("chrome", "firefox")
+BROWSERS = ("chrome", "firefox") if sys.platform == "win32" else ("firefox", "chrome")
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 

@@ -7,8 +7,10 @@ description: Use when a page must be opened, read, clicked, filled, screenshotte
 
 Scripts start Chrome with debugging port and throwaway profile, plus chromedriver of same version on
 port + 1000 (kept in `bin/`, downloaded from Chrome for Testing when build differs), and talk BiDi over
-websocket. Chrome by default; Firefox only when user asks, with `--browser firefox` on `launch.py`,
-`measure_images.py` or `visual_test.py`. `bidi.py` reads browser from session file, so its calls stay same.
+websocket. Windows: Chrome by default, Firefox only when user asks. Linux: Firefox (`firefox` or
+`firefox-esr`) by default, Chrome or Chromium only when user asks; `chromedriver` or `geckodriver` on PATH
+used first. Other browser with `--browser firefox|chrome` on `launch.py`, `measure_images.py` or
+`visual_test.py`. `bidi.py` reads browser from session file, so its calls stay same.
 
 Call every script as `python -I "<skill dir>/scripts/<name>.py"` with forward slashes. Stdlib only.
 Failure prints `browser-bidi: <Type>: <message>` and `by hand:` line, exit 1. `PermissionError` while
@@ -56,7 +58,7 @@ Five steps, from launch to leftover check.
 3. Read result of `shot` rather than guessing from DOM.
 4. `python -I "$S/bidi.py" close --port P`. Works even when browser or driver already died.
 5. Check: `close` line must end with `nothing left`. On `pids [...] still running`:
-   `MSYS_NO_PATHCONV=1 taskkill /PID <pid> /T /F` on those pids only.
+   `MSYS_NO_PATHCONV=1 taskkill /PID <pid> /T /F` on those pids only (Linux: `kill -9 <pid>`).
 
 ### /browser-bidi
 
@@ -92,9 +94,34 @@ profile keeps session.
 
 ### Window mode (--visible)
 
-Browser opens maximized on virtual desktop of host window when `VirtualDesktop` PowerShell module is
-there and that desktop can be found, else on desktop shown now. Nothing to ask. `--desktop <n>` forces
-one. Never call `viewport` or `mobile` in this mode.
+Windows: browser opens maximized on virtual desktop of host window when `VirtualDesktop` PowerShell
+module is there and that desktop can be found, else on desktop shown now. Nothing to ask. `--desktop <n>`
+forces one. Never call `viewport` or `mobile` in this mode.
+
+Linux (GNOME): window opens on workspace shown now. `--desktop <n>` (0 = first) runs Firefox through
+XWayland and moves its window to workspace n; view stays on user's workspace. Use it when user names a
+workspace or wants window out of his way.
+
+### clm-box: visible goes to the host screen
+
+Inside `clm-box` (file `/run/.containerenv` and folder `~/.local/share/clm-box-queue/bidi` present),
+headless runs in the box as everywhere else. `launch.py --visible` (with `--desktop`, `--login` too) is
+handed to the host: Firefox opens on user's screen, own profile, never his. Every later `bidi.py` call on
+that port, `close` included, goes to the host by itself (marker `<temp>/claude-skills/host-<port>`).
+
+- Paths given to `shot`, `pdf`, `upload` etc. are read on the host: use paths under home or relative to a
+  folder under home, never `/tmp`.
+- `measure_images.py` and `visual_test.py` stay in the box, headless only.
+- `the host did not answer` = host service missing: run `clm-host bash <skill dir>/host/install.sh`
+  from home (password window on user's screen).
+- Host runs its own root-owned copy in `/usr/local/lib/clm-box/browser-bidi` that the box cannot change.
+  After any change to `scripts/` or `bin/geckodriver`, run `host/install.sh` again on the host, else the
+  host keeps old code.
+- Host accepts only `bidi.py` actions and `launch.py --visible`, capped at 3 GB and 2 cores.
+- `the host did not answer` after a burst of calls, with `start-limit-hit` in `systemctl --user status
+  clm-bidi.path`: host units predate `StartLimitIntervalSec=0`. Copy `host/clm-bidi.path` and
+  `host/clm-bidi.service` to `~/.config/systemd/user/`, then `daemon-reload`, `reset-failed` and `restart
+  clm-bidi.path`, all through `clm-host`.
 
 ## Actions
 
