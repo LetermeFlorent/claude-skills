@@ -186,11 +186,13 @@ One pass, in order.
       when no box changed a file after `final`. Verifier only at reflection *beaucoup* and *max*, row Code
       review; else worker checks each finding itself. Never deletes a whole file run did not create. After
       last step: `measure.py` on same files once, no second verifier, no `score.py`.
-   3. Database: `python -I <repo>/clean-database-code/scripts/measure.py <file> ...` and
+   3. Database, skipped when no file of the run holds SQL, a schema, a migration or a database model:
+      `python -I <repo>/clean-database-code/scripts/measure.py <file> ...` and
       `python -I <repo>/clean-database-architecture/scripts/measure.py <file> ...`, once each, on files
       still existing. Candidates on those files become steps of that skill in caller mode under limits of
       sub-step 2, which replace its rule 1 (no `score.py`); its other "Rules that never bend for a
-      database" hold, data deletion goes under `Left as is`. No candidate: nothing more.
+      database" hold, data deletion goes under `Left as is`. No candidate: nothing more. Project with no
+      database: nothing of this sub-step runs, nothing about it in the report.
    4. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one
       shell call; fixes every `by hand` row; passes at `0 to fix by hand`.
    Proof: last `measure.py` output of each skill run, `plan ok` line when a plan was written, last suite
