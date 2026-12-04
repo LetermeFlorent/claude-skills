@@ -85,6 +85,7 @@ What map cannot tell:
 
 ## Storage
 
-Map in `<root>/.ia/code-map/` (`map.json`, `report.md`), notes in `notes.json` next to it. Never committed.
+Map in `<root>/.ia/code-map/` (`map.json`, `report.md`), notes in `notes.json` next to it. Committed
+with rest of `.ia/` in private repository only (github-access), never in public one.
 Rebuilds never touch `notes.json`: delete `map.json` to force full rebuild, keeping notes. Note id never reused
 after `--drop`.

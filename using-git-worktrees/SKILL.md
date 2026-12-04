@@ -46,7 +46,8 @@ In order; script named in step does its work.
    `name`: creates inside `.claude/worktrees/` on branch it names itself. Subagent, or shell whose folder resets
    between calls, gets absolute path, uses `git -C`.
 5. Plans and specs under main checkout's `.ia/` are untracked, worktree lacks them: read from main checkout by
-   absolute path, write new ones in worktree's own `.ia/<tool>/`. Never commit them.
+   absolute path, write new ones in worktree's own `.ia/<tool>/`. Committed only in private repository,
+   with rest of `.ia/` (github-access); never in public one.
 6. `baseline.py "<worktree>"`, in background with wait for exit when suite slow. Measures RAM, CPU, disk (under
    1500 MB free: refusal, wait, never stack), installs dependencies, prints `runner check:` line, runs
    project's tests at low priority, 2 workers max. Ends on `BASELINE DONE exit=0`, `BASELINE FAILED exit=<n>`,

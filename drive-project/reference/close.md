@@ -2,9 +2,9 @@
 
 Read by the `close` worker: its box action names this file. Run tag and `Answers:` come from its brief.
 
-1. clean-commits as caller on run's paths still uncommitted (tooling paths left out: `.ia/`, `.claude/`,
-   `.cursor/`, `.aider*`, `CLAUDE.md`, `CLAUDE.local.md`, any depth), pushes through `push.py`; no remote =
-   commits stay local.
+1. clean-commits as caller on run's paths still uncommitted (tooling paths left out: `.claude/`, `.cursor/`,
+   `.aider*`, `CLAUDE.md`, `CLAUDE.local.md`, any depth). Private repository: then `commit.py --all-ia`, all of
+   `.ia/` (plan, progress, lessons). Pushes through `push.py`; no remote = commits stay local.
 2. Push done: issues per github-access, one per `Seen, not done` line and per `skipped` line in `Answers:`,
    then each number of its `Issues:` line that run solved closed.
 3. Then, even when push failed: `python -I <repo>/limited-run/scripts/run.py list`, `run.py stop <name>` for
