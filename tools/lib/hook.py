@@ -9,10 +9,13 @@ Hook = namedtuple("Hook", "label event matcher script argument timeout")
 SHORT_TIMEOUT = 15
 START_EVENTS = "startup|resume|clear|compact"
 INJECT = "claude-skills/tools/inject.py"
+AWAY = "claude-skills/away-mode/scripts/away.py"
 HOOKS = (Hook("update hook", "SessionStart", "startup", "claude-skills/tools/update.py", "", 30),
          Hook("resource hook", "PreToolUse", "Bash", "claude-skills/resource-guard/scripts/guard.py", " hook", 330),
          Hook("speech and code start hook", "SessionStart", START_EVENTS, INJECT, " SessionStart", SHORT_TIMEOUT),
-         Hook("speech and code subagent hook", "SubagentStart", "", INJECT, " SubagentStart", SHORT_TIMEOUT))
+         Hook("speech and code subagent hook", "SubagentStart", "", INJECT, " SubagentStart", SHORT_TIMEOUT),
+         Hook("away question hook", "PreToolUse", "AskUserQuestion", AWAY, " hook", SHORT_TIMEOUT),
+         Hook("away stop hook", "Stop", "", AWAY, " hook", SHORT_TIMEOUT))
 
 
 def hook_command(repo, hook):

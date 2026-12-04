@@ -7,6 +7,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 SKILLS = ("terse-speech", "least-code")
+AWAY_SKILL = "away-mode"
+AWAY_FILE = Path(".ia") / "away.md"
 SKILL_FILE = "SKILL.md"
 FENCE = "---"
 BOM = "\ufeff"
@@ -29,7 +31,8 @@ def strip_front_matter(text):
 
 def read_bodies(repo):
     bodies = []
-    for name in SKILLS:
+    away = (AWAY_SKILL,) if (Path.home() / AWAY_FILE).is_file() else ()
+    for name in SKILLS + away:
         try:
             text = (Path(repo) / name / SKILL_FILE).read_text(encoding=ENCODING)
         except OSError:

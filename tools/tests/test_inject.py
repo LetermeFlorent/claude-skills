@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
 TOOLS = Path(__file__).resolve().parents[1]
@@ -47,6 +48,16 @@ class InjectTest(unittest.TestCase):
         self.skill("least-code", CODE)
         found = inject.payload(self.repo, "SubagentStart")
         self.assertEqual(found["hookSpecificOutput"]["additionalContext"], "# Code\n\nLess.")
+
+    def test_away_skill_joins_only_while_away(self):
+        self.skill("least-code", CODE)
+        self.skill("away-mode", "---\nname: away-mode\n---\n\n# Away\n")
+        with mock.patch.object(Path, "home", return_value=self.repo):
+            self.assertNotIn("# Away", inject.payload(self.repo, "SessionStart")["hookSpecificOutput"]["additionalContext"])
+            (self.repo / ".ia").mkdir()
+            (self.repo / ".ia" / "away.md").write_text("away", encoding=ENCODING)
+            found = inject.payload(self.repo, "SubagentStart")["hookSpecificOutput"]["additionalContext"]
+        self.assertEqual(found, "# Code\n\nLess.\n\n# Away")
 
     def test_nothing_found_gives_an_empty_object(self):
         self.assertEqual(inject.payload(self.repo, "SessionStart"), {})
