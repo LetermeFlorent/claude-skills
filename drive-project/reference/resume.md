@@ -21,6 +21,8 @@ no start question about it.
 Sync worker, row Run upkeep, before any other chain (GitHub may hold commits made elsewhere since plan stopped).
 Through github-access, in `<repo>` then in `<project>`, each with a remote: `git fetch`, then
 `git pull --rebase --autostash` on its branch. Conflict in rebase: `git rebase --abort`; in stash pop: stash left
-as is. In `<repo>` run goes on with local skills, in `<project>` it ends per lead rule 4 (blocked). Proof per
+as is. In `<repo>` run goes on with local skills. In `<project>` never a blocked end: conflict = fix box for a
+worker (newest upstream work kept, only missing local work re-applied, stash dropped once applied), run goes on;
+ends only on what needs user (password, money, deleting their files). Proof per
 folder: `git log --oneline -1`, `git status -sb` without `behind`. Pull changed `drive-project/`: lead reads
 `SKILL.md` again before step 5.
