@@ -32,6 +32,8 @@ LIGHT_SCRIPTS = (
     r"clean-commits[/\\]scripts[/\\]state",
     r"progress-board[/\\]server",
     r"stop-resume-agents[/\\]scripts[/\\](?:agent_digest|resume_file|resume_check)",
+    r"away-mode[/\\]scripts[/\\]away",
+    r"watch-subagents[/\\]scripts[/\\]watch",
 )
 LIGHT_SCRIPT = re.compile(
     rf"\bpy(?:thon[\d.]*)?(?:\.exe)?[\"']?(?:\s+-\w+)*\s+[\"']?[^\s\"';&|]*?"

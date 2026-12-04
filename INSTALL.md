@@ -5,7 +5,7 @@ output, and tell the user what happened.
 
 ## What gets installed
 
-The repository holds 21 skills, one folder each with a `SKILL.md`, and the slash commands that start
+The repository holds 23 skills, one folder each with a `SKILL.md`, and the slash commands that start
 them, in each skill's `commands/` folder. Installing clones the repository into the Claude Code
 configuration folder, links every skill folder into its `skills/` folder and copies every command
 into its `commands/` folder. When OpenCode is installed (`~/.config/opencode` exists), the commands are
@@ -28,7 +28,7 @@ Check git and Python before cloning.
   use the one that works in every command below.
 
 Skills are linked through directory junctions on Windows, which need no administrator rights, and
-through symbolic links on macOS and Linux. `browser-bidi` drives Chrome or Firefox on Windows only; the other twenty
+through symbolic links on macOS and Linux. `browser-bidi` drives Chrome or Firefox on Windows only; the other twenty-two
 run on any of the three.
 
 ## Install
@@ -51,11 +51,13 @@ Five steps, in this order.
 
    It prints one line per skill and per command: `linked`, `copied`, `already there`, `removed`, or
    `skipped` with the reason, then one line for each hook it adds
-   to `<config>/settings.json` (update, resource, and the two speech and code hooks), then the progress-board line:
+   to `<config>/settings.json` (update, resource, the two speech and code hooks and the two away hooks), then the progress-board line:
    the local progress page at http://127.0.0.1:8790 is started and set to start at every login
    (Windows: the `Run` key of the current user; macOS: a LaunchAgent; Linux: `~/.config/autostart`).
    Exit code 0 means everything is in place, 1 that at least one line was skipped or failed, 2 that
-   the clone is not in `<config>/claude-skills`.
+   the clone folder is not named `claude-skills`. The clone may sit in another account's folder, for
+   example one `~/.claude/claude-skills` shared by several `CLAUDE_CONFIG_DIR` accounts: each account
+   runs the installer once with its own `CLAUDE_CONFIG_DIR`.
 3. A `skipped` line means the user already has a skill or a command with that name. Never move or
    delete it yourself: show the line to the user and ask. If they want the version from this
    repository, they move theirs away and you run step 2 again.

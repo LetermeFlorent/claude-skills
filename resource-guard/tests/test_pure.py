@@ -38,6 +38,8 @@ LIGHT = (
     'python -I "C:/x/clean-code/scripts/findings.py" --run "C:/p/.ia/clean-code/r1" list',
     r"py -3 C:\x\strip-ai-traces\scripts\scan.py a.md --no-git",
     'python -I "C:/x/stop-resume-agents/scripts/agent_digest.py" --since 2h',
+    'python -I "C:/x/away-mode/scripts/away.py" log "shop | port | 8080"',
+    'python3 -I "/home/x/watch-subagents/scripts/watch.py" --wait 300',
     'python -I "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/claude-skills/progress-board/server.py" start',
     "python -I C:/x/resource-guard/scripts/guard.py wait && npm run build",
     'git commit -m "$(cat <<EOF\nfix hook\n\nMake the guard lighter\nEOF\n)"',
