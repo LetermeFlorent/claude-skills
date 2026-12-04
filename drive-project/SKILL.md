@@ -36,7 +36,9 @@ costs more" = excuses this rule exists for.
 5. Failure only on `neighbour:` file, heavy lock refusal, `check: resource-guard timeout`, or commit refused by
    `checks.py` or a hook: read reference/failed-box.md, rule 5.
 6. Report with `split:` lines: not failed; each line becomes new chain or box in its place.
-7. Text lead sends a worker = strict minimum per terse-speech, Agent to agent. `worker-brief.md` block stays as
+7. Workers out: lead never waits blind. Watch per watch-subagents skill, started in same message as first
+   chain, again after each watch ends while a worker runs. Worker it stops = failed box, rule 4.
+8. Text lead sends a worker = strict minimum per terse-speech, Agent to agent. `worker-brief.md` block stays as
    is, nothing added around it. Code, commands, paths, error text quoted exact.
 
 ## Speaking
@@ -47,14 +49,8 @@ language.
 1. Questions only at start, `AskUserQuestion` boxes, as many as needed, recommended option first: scope and
    what done means, stack when not set, every decision only user can make (public name or id, licence, URL
    user owns, money, anything deleted, anything published beyond push of run's branch and github-access
-   issues), edge cases mapping found. *complet*: two boxes always asked, options *peu*, *moyen*, *beaucoup*,
-   *max* (Other open), each stating mapping worker's task count; *moyen* recommended for reflection, *peu* for
-   completion:
-   - Reflection (depth per task). *peu*: smallest change + its check. *moyen*: + edge cases and a test.
-     *beaucoup*: + design thought through, several tests, one review of whole run. *max*: + review per chain,
-     logic and any AI or algorithm tested in many cases, seen running.
-   - Completion (breadth around goal). *peu*: goal alone. *moyen*: direct neighbours. *beaucoup*: mechanics
-     clearly tied to it. *max*: every connected mechanic mapping found, each wired in.
+   issues), edge cases mapping found. *complet*: reflection and completion levels, read
+   reference/level-questions.md: asked only for a big task, else lead picks them.
 2. After last answer: no question, no waiting, ever. New choice takes safest option: nothing deleted run did
    not create, nothing published but push and github-access issues, called skill's recommended option, else
    one changing least.
@@ -74,7 +70,9 @@ language.
 |---|---|
 | Whole run | terse-speech, least-code, loaded by their hooks |
 | Each percentage | progress-board, lead only |
-| Finding code, project over 50 code files | code-map, built by mapping worker, used through `Graph:` |
+| Workers running | watch-subagents, lead only |
+| `~/.ia/away.md` exists (user typed `/away`) | away-mode: start questions take recommended option, logged |
+| Finding code, when mapping worker judges a code map pays off | code-map, built by mapping worker, used through `Graph:` |
 | Each worker's model and effort | claude-model-effort; other-model-effort for model not Claude |
 | Heavy command | resource-guard hook; limited-run for build, test, install, server, container |
 | Page or layout seen | browser-bidi |
@@ -97,9 +95,9 @@ One pass, in order.
    block per Run kit part, at minimum of "Running tests, reading the failure, fixing" row. No chain out before
    run kit report.
 3. Ask per Speaking rule 1, then never again. Also asked, when they apply:
-   - Optimise, always (not in *rapide*): `yes` or `no`; recommended `yes` when goal is about speed, size or
-     memory, or reflection is *max*, else `no`. Only on `yes`: technologies to use or avoid (recommended
-     `none given, AI picks`); graphics card (recommended `use it only when measured gain`, or `never`).
+   - Optimise (not in *rapide*), only when lead judges goal or mapping has a speed, size or memory stake:
+     `yes` or `no`, lead's recommendation first. Not asked: `no` written in answers. Answer `yes`: read
+     reference/optimise-chains.md.
    - New project (goal asks one, or `Branch:` says `no repository`), `Uncommitted:` lists goal's files,
      `Branch:` = default branch, or `Edges:` names a sign-in only a human can type: read
      reference/start-questions.md.
@@ -135,9 +133,9 @@ One pass, in order.
      - `final`: clean-code's audit step 4 commands as worded there, outputs to `<plan>.checks.txt` (failure run
        kit lists as already failing stays), then proof of start answer on what done means, end to end. Row
        Running tests at minimum. New failure: fix box added to chain owning the file, `final` resent after.
-     - `scout` then `optimise`, only on start answer optimise `yes`: read reference/optimise-chains.md.
+     - `scout` then `optimise`, only on start answer optimise `yes`: reference/optimise-chains.md, Chains.
      - `clean`: step 6.
-     - `close`: step 7, row Run upkeep.
+     - `close`: step 7.
    Nothing to do lives outside this file.
 5. Start every ready chain (all `after:` chains ticked, no shared file with a running one). Report in: tick,
    copy `choices made` and `skipped` lines not `none` under `## Choices` after chain, then start every chain
@@ -145,49 +143,22 @@ One pass, in order.
    completion level covers it; else under `## Seen, not done`. Ticked box never unticked: repair = new box.
    `lesson written:` path joins `lessons:` of chains not yet out that it names; `deleted` path comes off.
    Report changes a command: lead edits run kit before next chain.
-6. `clean` worker, row Rewriting for readability, structure or speed, minimum. `files:` = union of every
-   report's `files changed`, tooling paths left out (`.ia/`, `.claude/`, `.cursor/`, `.aider*`, `CLAUDE.md`,
-   `CLAUDE.local.md`, any depth). In order:
-   1. clean-commits as caller on `files:`, no push: run's work committed before tidying.
-   2. clean-code on `files:`, step commits allowed in caller mode, no push. Sets `"readers": 2` in
-      `<project>/.ia/clean-code/config.json` (other keys kept, old value put back before report). Runs
-      `python -I <repo>/clean-code/scripts/measure.py <file> ...` once on files still existing; only findings on
-      those files become steps, rest under `Left as is`. Audit step 4 results come from `<plan>.checks.txt`
-      when no box changed a file after `final`. Verifier only at reflection *beaucoup* and *max*, row Code
-      review; else worker checks each finding itself. Never deletes a whole file run did not create. After last
-      step: `measure.py` on same files once, no second verifier, no `score.py`.
-   3. Database: file of run holds SQL, a schema, a migration or a database model: read
-      `<repo>/drive-project/reference/clean.md`, Database. Else skipped, nothing about it in report.
-   4. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one
-      shell call; fixes every `by hand` row; passes at `0 to fix by hand`.
-   Proof: last `measure.py` output of each skill run, `plan ok` line when a plan was written, last suite
-   output, each scan summary line, `git log --oneline -3`. Skill would send a subagent and worker cannot:
-   Audit steps 1 to 5 alone, run folder under findings, not a failed check; lead adds verifier box (prompt
-   `verify-brief.md` of that skill) then fresh clean worker going on from Audit step 7.
-7. `close` worker: clean-commits as caller on run's paths still uncommitted (tooling paths left out), pushes
-   through `push.py`; no remote = commits stay local. Push done: issues per github-access, one per
-   `## Seen, not done` line and per `skipped` line under `## Choices` (lead pastes them in `Answers:` with
-   plan's `Issues:` line), then each `Issues:` number run solved closed. Then, even when push failed:
-   `python -I <repo>/limited-run/scripts/run.py list`, `run.py stop <name>` for each name starting
-   `<run tag>-` (never `stop --all`), each item reports listed under `processes still running`, browser-bidi
-   `bidi.py close --port <port>` + its Procedure step 5 check per port. Then tidies `<project>/.ia/skills/`
-   (`<repo>/drive-project/reference/project-skills.md`). Proof: `push.py` output, `git status -sb` without `ahead` (or
-   `no remote: the commits stay local`), issue URLs (or `no issue: <visibility>`), last `run.py list`,
-   `stopped ...` and `browser closed ...` lines, `ls <project>/.ia/skills` before and after. `100%` only once
-   every box ticked; lead removes `lead: running` just before last message.
+6. `clean` worker, row Rewriting for readability, structure or speed, minimum. Box action
+   `Clean per <repo>/drive-project/reference/clean.md, plan <plan>`; `files:` = union of every report's
+   `files changed`, tooling paths left out (`.ia/`, `.claude/`, `.cursor/`, `.aider*`, `CLAUDE.md`,
+   `CLAUDE.local.md`, any depth). Report says a skill would send a subagent and worker could not: lead adds
+   verifier box (prompt `verify-brief.md` of that skill) then fresh clean worker going on from Audit step 7.
+7. `close` worker, row Run upkeep. Box action `Close per <repo>/drive-project/reference/close.md`; lead
+   pastes in its `Answers:` each `## Seen, not done` line, each `skipped` line under `## Choices` and plan's
+   `Issues:` line. `100%` only once every box ticked; lead removes `lead: running` just before last message.
 
 ## Fast mode
 
-Box `Mode`, options *rapide* and *complet*, each stating what it skips or runs. Recommended: *rapide* when goal
-reads as one small change (one feature, a few files, no new project), else *complet*. *complet* = Procedure
+Box `Mode`, options *rapide* and *complet*, each stating what it skips or runs. Recommended: lead's judgment from
+goal's size and risk, *rapide* for a small low-risk change, else *complet*. *complet* = Procedure
 from step 2 as written.
 
 *rapide*: no mapping, run kit, other question (but step 3), review, `final`, `scout`, `optimise` or `clean`
 chain.
 
 Answer *rapide*: read reference/fast-mode.md.
-
-## Project skills
-
-Worker writing a project skill, or `close` worker tidying `<project>/.ia/skills/`: read
-`<repo>/drive-project/reference/project-skills.md`.

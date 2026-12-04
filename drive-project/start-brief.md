@@ -8,8 +8,10 @@ Read only by `map:`, `kit:` and `quick:` workers of a `/drive` run, besides Rule
 Mapping worker gets block with `Chain: map: <the goal>`, `none` in every other field. Reads project for goal,
 changes nothing.
 
-1. Count code files (`git ls-files | wc -l`, or `rg --files | wc -l` without git). Over 50: build code map
-   before reading files one by one, then find goal's code with its `find`, `explain` and `report` commands.
+1. Judge whether a code map pays off for this goal: how much code it crosses, how tangled the calls are
+   (`git ls-files | wc -l`, or `rg --files | wc -l` without git, is one hint, not the rule). Worth it: build
+   code map before reading files one by one, then find goal's code with its `find`, `explain` and `report`
+   commands.
    From project root, keep `.ia/` out of git first:
 
    ```bash
@@ -17,7 +19,7 @@ changes nothing.
    python -I "<repo>/code-map/scripts/code_map.py" build --root "$PWD"
    ```
 
-   50 or fewer, or build fails (say so under `Edges:`): search with `rg`.
+   Not worth it, or build fails (say so under `Edges:`): search with `rg`.
 2. Lessons of earlier runs: `rg -H '^description:' <project>/.ia/skills/*/SKILL.md`, one call; read a whole
    skill only when its line names a command, file or error of the goal.
 3. New project with nothing to build on: name under `Files:` the folder it would go in, no build or test.
@@ -60,9 +62,9 @@ Quick worker does the whole goal alone, box `b1`: no mapping, run kit or closing
 
 1. Find goal's code with `rg`; Graph none, no code map built. Lessons: Mapping step 2.
 2. Stop before changing anything, `done: no`, one `split:` line per feature or per decision only user can
-   make, Mapping headings under findings, when goal needs any of: more than one feature, more than 5 files,
-   a new project, a sign-in only a human can type, a decision only user can make, a file `git status --short`
-   already lists as changed.
+   make, Mapping headings under findings, when goal needs any of: more work or risk than one worker carries
+   well in one go (your judgment from features, files and risk), a sign-in only a human can type, a decision
+   only user can make, a file `git status --short` already lists as changed.
 3. Change; check = narrowest command proving it (test it adds or touches, typecheck of own package; file
    with no test: `rg` or `git diff` showing the change), new logic leaves one small test. Proof per worker
    Rules, once. Under `check:` write the command run.
