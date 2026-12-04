@@ -10,5 +10,5 @@ Step, lead rule and Speaking rule numbers = those of `SKILL.md`.
    Speaking rule 5.
 3. Report `done: no` with `split:` lines, nothing changed: goal too big for *rapide*. Lead deletes chain q1
    from plan; split lines become chains `c<n>`. Findings hold Mapping headings: no mapping worker, go on from
-   step 2's run kit worker, then step 3 questions (Mode box not asked again). These questions are the one
+   step 2's run kit worker, then step 3 questions (no Mode box). These questions are the one
    exception to Speaking rule 2.

@@ -90,7 +90,7 @@ One pass, in order.
 1. Plan in `<project>/.ia/drive/` with unticked boxes, and `/drive` came with no goal or same goal, or user typed
    `reprend`, `resume` or `continue` after a `/drive`: read reference/resume.md. Other goal: own plan, old one
    left as is.
-   No plan resumed: first question, alone, box `Mode` (Fast mode), before any worker starts.
+   No plan resumed: lead picks mode per Fast mode before any worker starts; box `Mode` only when it cannot tell.
 2. Mapping worker, block per Mapping part of `start-brief.md`, at minimum of claude-model-effort's
    Understanding an unknown codebase row. With its report, before asking, run kit worker starts in background,
    block per Run kit part, at minimum of "Running tests, reading the failure, fixing" row. No chain out before
@@ -155,9 +155,10 @@ One pass, in order.
 
 ## Fast mode
 
-Box `Mode`, options *rapide* and *complet*, each stating what it skips or runs. Recommended: lead's judgment from
-goal's size and risk, *rapide* for a small low-risk change, else *complet*. *complet* = Procedure
-from step 2 as written.
+Mode picked by lead, never asked when goal tells: goal or user naming *rapide* or *complet* wins; else small
+low-risk change -> *rapide*, big or risky one -> *complet*; `Mode:` line in plan, `picked by lead`. Truly unsure
+(goal reads both ways, wrong pick costly): box `Mode`, alone, first question, options *rapide* and *complet* each
+stating what it skips or runs, lead's pick first. *complet* = Procedure from step 2 as written.
 
 *rapide*: no mapping, run kit, other question (but step 3), review, `final`, `scout`, `optimise` or `clean`
 chain.
