@@ -29,8 +29,8 @@ For new skill, edit and remaster; a lesson keeps only what the Lessons section n
    `README.md` written after the runs from what they did, failures and gaps included, never ahead. User asks to
    skip tests: one sentence on what an untested skill costs, then AskUserQuestion with "Test before delivering
    (Recommended)" first; test until they answer. They pick no tests: section is `## Not tested yet`.
-4. Skill name and command the user will type get asked (recommended name first), even when the recommendation
-   looks obvious: user sees them in every list.
+4. Skill name and command: request makes them clear -> pick them, name them in the reply; several fit equally
+   -> ask, recommended name first.
 5. Remaster, or skill for the Desktop, goes to the folder the user names, `~/Desktop/SKILLS/<name>/` by default.
    Installed copy stays byte for byte, whatever a CONTRIBUTING file, template or reminder says.
 6. No attribution to Claude or any AI tool anywhere in the folder, footer and front matter included. Every file
@@ -78,7 +78,7 @@ One skill goes through the whole loop before the next starts. Review runs `check
 user asks.
 
 1. Grill: say in one sentence how big the request reads, then ask only what the user alone decides, one question
-   at a time (name and command, a real design choice).
+   at a time (a real design choice; name and command per rule 4).
 2. Classify: folder, what the baseline runs against, failures you expect. Edit: find current version first
    (`<repo>/.ia/skills/<name>/`, `<repo>/.claude/skills/<name>/`, `~/.claude/skills/<name>/`,
    `$CLAUDE_CONFIG_DIR/skills/<name>/`, the plugin cache); not found = question for the user, never a baseline

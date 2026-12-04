@@ -6,7 +6,7 @@ A skill and a command for Claude Code that make clean commits in any repository.
 
 Type `/commit` when the work is ready. Claude only takes the files it created, changed or deleted itself during the session. If other files have changed, it asks a single question: leave them, include them, or pick one by one. It then sorts the changes by intention, one commit each, and pushes the branch. `/commit the cart` limits it to what touches the cart.
 
-The message follows the history: the language of the repository, and the `feat(scope): ...` form only if the repository uses it. With no history, Claude asks for the language. Before the commits, the project's lint and type check scripts run once: an error in the files being committed blocks, an error elsewhere is only reported.
+The message follows the history: the language of the repository, and the `feat(scope): ...` form only if the repository uses it. With no history, the language comes from your instructions, the README or the code; it is asked only when nothing tells. Before the commits, the project's lint and type check scripts run once: an error in the files being committed blocks, an error elsewhere is only reported.
 
 ## The push
 

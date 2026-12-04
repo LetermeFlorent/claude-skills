@@ -51,8 +51,9 @@ In order; script named in step does its work.
    1500 MB free: refusal, wait, never stack), installs dependencies, prints `runner check:` line, runs
    project's tests at low priority, 2 workers max. Ends on `BASELINE DONE exit=0`, `BASELINE FAILED exit=<n>`,
    `BASELINE INSTALL FAILED exit=<n>`, `BASELINE TIMED OUT after 540 s (<step>)` or `BASELINE SKIPPED` (no test
-   command), log path on all but last. Skip only on own refusal, say so. `BASELINE FAILED`: AskUserQuestion
-   (continue, Recommended when failures look unrelated; investigate first; stop), no code edit before answer.
+   command), log path on all but last. Skip only on own refusal, say so. `BASELINE FAILED`: you judge from
+   failing tests: clearly unrelated to planned work -> continue, name them in reply; may touch it -> investigate
+   first; cannot tell -> AskUserQuestion (continue; investigate first; stop), no code edit before answer.
    Install failed or timed out: report it, no test question.
 7. Runner hints are guesses (vitest, jest, tsc, eslint or pytest may read worktree folder a second time).
    `runner check:` from `baseline.py` runs main checkout's test runner in list mode only
