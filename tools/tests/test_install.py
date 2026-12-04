@@ -102,10 +102,16 @@ class InstallTest(unittest.TestCase):
         self.assertIn("claude-skills/tools/update.py", entries[0]["hooks"][0]["command"])
         self.assertIn("speech and code start hook: already there", done.stdout)
         guard = data["hooks"]["PreToolUse"]
-        self.assertEqual(len(guard), 1)
+        self.assertEqual(len(guard), 2)
         self.assertEqual(guard[0]["matcher"], "Bash")
         self.assertTrue(guard[0]["hooks"][0]["command"].endswith('resource-guard/scripts/guard.py" hook'))
         self.assertIn("resource hook: already there", done.stdout)
+        self.assertEqual(guard[1]["matcher"], "AskUserQuestion")
+        self.assertTrue(guard[1]["hooks"][0]["command"].endswith('away-mode/scripts/away.py" hook'))
+        stop = data["hooks"]["Stop"]
+        self.assertEqual(len(stop), 1)
+        self.assertNotIn("matcher", stop[0])
+        self.assertIn("away stop hook: already there", done.stdout)
         subagent = data["hooks"]["SubagentStart"]
         self.assertEqual(len(subagent), 1)
         self.assertNotIn("matcher", subagent[0])
@@ -120,7 +126,9 @@ class InstallTest(unittest.TestCase):
         done = self.world.run("install.py", "--uninstall")
         self.assertIn("update hook: removed", done.stdout)
         self.assertIn("resource hook: removed", done.stdout)
+        self.assertIn("away stop hook: removed", done.stdout)
         self.assertNotIn("PreToolUse", self.settings()["hooks"])
+        self.assertNotIn("Stop", self.settings()["hooks"])
         mine = [{"hooks": [{"type": "command", "command": "mine"}]}]
         self.assertEqual(self.settings()["hooks"]["SessionStart"], mine)
 
@@ -135,7 +143,7 @@ class InstallTest(unittest.TestCase):
     def test_repository_in_the_wrong_place_is_refused(self):
         done = self.world.run("install.py", tools=self.world.source / "tools")
         self.assertEqual(done.returncode, 2, done.stdout)
-        self.assertIn("clone it into", done.stdout)
+        self.assertIn("must be named claude-skills", done.stdout)
 
 
 if __name__ == "__main__":

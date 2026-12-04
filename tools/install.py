@@ -8,7 +8,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 from board import sync_board, unsync_board
 from guard import run_guarded
 from hook import add_hooks, remove_hooks
-from links import same_path
 from legacy import clean
 from paths import INSTALLED_FILE, REPO_NAME, config_dir, repo_dir, state_file
 from registry import read_json, write_json
@@ -25,8 +24,9 @@ def main(argv):
         print(f"{TOOL}: no argument to install, {UNINSTALL} to remove")
         return REFUSED
     repo, config = repo_dir(), config_dir()
-    if not same_path(repo, config / REPO_NAME):
-        print(f"{TOOL}: the repository is in {repo}, clone it into {config / REPO_NAME}")
+    if repo.name != REPO_NAME:
+        print(f"{TOOL}: the repository is in {repo}, its folder must be named {REPO_NAME}: "
+              f"rename it or clone it into {config / REPO_NAME}")
         return REFUSED
     registry_path = state_file(repo, INSTALLED_FILE)
     registry = read_json(registry_path)
