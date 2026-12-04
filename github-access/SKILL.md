@@ -34,12 +34,15 @@ fails: `git ls-files` and every unpushed commit (`git diff --name-only @{u}..HEA
 paths. One found: no push; untrack it (`git rm --cached`, add to `.git/info/exclude`), tell user. Already in
 pushed history: tell user, never rewrite it alone.
 
-`PRIVATE` or `INTERNAL`: `.ia/` may be committed and pushed, via clean-commits' `commit.py --allow-ia`. Other AI
-files stay out there too.
+`PRIVATE` or `INTERNAL`: `.ia/` (plans, progress, lessons, notes) always committed and pushed with the work, never
+left local: clean-commits' `commit.py --all-ia` before every push, even when `.ia/` sits in `.git/info/exclude`.
+`push.py` refuses while `.ia/` holds uncommitted files. Other AI files stay out there too.
 
 ## What is left to do goes to issues on a public repository
 
-`PUBLIC` repository: work left undone becomes GitHub issues, created without asking (user's standing choice).
+`PUBLIC` repository (or visibility unknown): after every push, work left undone becomes GitHub issues, created
+without asking (user's standing choice); `push.py` prints the reminder. Report lists issue URLs, or `issues: none
+left`. Never "noted for later" instead of an issue.
 `PRIVATE`, `INTERNAL`, failed visibility check or no GitHub remote: no issue, what is left stays local.
 
 Each issue reads as a developer wrote it:

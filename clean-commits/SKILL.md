@@ -54,8 +54,9 @@ One pass, this order.
 4. Kinds. `state.py` marks each path `tooling` (`.ia/`, `.claude/`, `.cursor/`, `.aider*`, `CLAUDE.md`,
    `CLAUDE.local.md`), `secret`, `artifact` (build output, dependencies, logs), `large` (new file over 5 MB)
    or `ok`; `commit.py` refuses first three. Name secret's path to user, never content. Large file needs
-   user's yes, then `--allow-large`. `.ia/` path in private repository (github-access visibility check):
-   `--allow-ia`, secrets still refused. Suggest `.gitignore` line for artifact, write only if asked.
+   user's yes, then `--allow-large`. Private repository (github-access visibility check): `.ia/` always committed,
+   `commit.py --all-ia` (adds every pending `.ia/` file, hidden by `info/exclude` or not, `.ia/worktrees/` never,
+   secrets and large files left out with a line); `--allow-ia` for named `.ia/` paths. Suggest `.gitignore` line for artifact, write only if asked.
 5. One commit per reason to change. Feature travels with tests; rename, move or reformat apart from behaviour
    change. Calling skill's step = one commit unless paths hold two unrelated changes, which you tell caller.
 6. Message. Follow `history:` lines of `state.py`: language and form (`type(scope): subject` only when history
@@ -79,10 +80,12 @@ One pass, this order.
    commits: `scrub.py` first, rewrites unpushed range only, checks again. Refuses while tracked files still
    changed (another session's work): never stash, report commit hashes, skip push. Then `push.py`. Refuses
    leftover attribution in unpushed range, detached HEAD, operation in progress, `CLAUDE_SKILLS_ACCOUNTS`
-   naming missing file. No remote: commits stay local, say so. Remote neither GitHub nor local or ssh: push by
+   naming missing file, private repository with uncommitted `.ia/` files (run `commit.py --all-ia` with message
+   `Update .ia notes`, push again), public or unknown one with AI files in unpushed commits. Accounts tool unable
+   to run (exit 127): pushes through `gh auth git-credential`. No remote: commits stay local, say so. Remote neither GitHub nor local or ssh: push by
    hand, tell user. Rejected: never forced, user runs `git pull --rebase`.
 10. Report in user's language: one line per commit (short hash, subject), push result, each path left out and
-    why.
+    why. Public repository pushed: issue URLs per github-access, or `issues: none left`.
 
 ## Push and the accounts tool
 

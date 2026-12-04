@@ -18,7 +18,7 @@ clean-code calls clean-commits at the end of each step with the exact list of fi
 
 ## What never goes through
 
-No AI tool signature in a message (Claude, Codex, Copilot, Cursor, Gemini, Jules, Devin, Aider): it is refused, and removed if it is lingering in a commit that has not been pushed yet. In a commit already pushed, Claude reports it and rewrites nothing. Secret files, build output and the `.ia/` and `.claude/` folders never go out. No `git add .`, `--no-verify`, forced push or stash of another session's work.
+No AI tool signature in a message (Claude, Codex, Copilot, Cursor, Gemini, Jules, Devin, Aider): it is refused, and removed if it is lingering in a commit that has not been pushed yet. In a commit already pushed, Claude reports it and rewrites nothing. Secret files, build output and the `.claude/` folder never go out. The `.ia/` folder stays out of public repositories, but in a private one it is always committed and pushed: the push is refused while it holds unsaved files. No `git add .`, `--no-verify`, forced push or stash of another session's work.
 
 ## The folder
 

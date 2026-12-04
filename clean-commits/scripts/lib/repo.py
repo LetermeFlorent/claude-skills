@@ -12,7 +12,7 @@ RENAMED = ("R", "C")
 CODE_WIDTH = 2
 SEPARATOR = "\0"
 RECORD, FIELD = chr(0x1E), chr(0x1F)
-GITHUB = re.compile(r"github\.com[:/](?P<owner>[^/]+)/")
+GITHUB = re.compile(r"github\.com[:/](?P<owner>[^/]+)/(?P<name>[^/\s]+?)(?:\.git)?/?$")
 PLAIN = re.compile(r"^(file://|ssh://|[\w.-]+@[\w.-]+:|[A-Za-z]:[\\/]|\.{0,2}/|\\\\)")
 OPERATIONS = {"MERGE_HEAD": "merge", "rebase-merge": "rebase", "rebase-apply": "rebase", "CHERRY_PICK_HEAD":
               "cherry-pick", "REVERT_HEAD": "revert", "BISECT_LOG": "bisect"}
@@ -64,7 +64,7 @@ def remote(root):
     if not url:
         return {"kind": NO_REMOTE, "url": url, "owner": None}
     if found:
-        return {"kind": GITHUB_KIND, "url": url, "owner": found.group("owner")}
+        return {"kind": GITHUB_KIND, "url": url, "owner": found.group("owner"), "name": found.group("name")}
     return {"kind": PLAIN_KIND if PLAIN.match(url) else OTHER_KIND, "url": url, "owner": None}
 
 
@@ -101,3 +101,10 @@ def pushed_matching(root, pattern):
 
 def unpushed_matching(root, pattern):
     return _matching(root, pattern, *UNPUSHED) if _has_head(root) else []
+
+
+def unpushed_files(root):
+    if not _has_head(root):
+        return []
+    return [path for path in _strict(root, LOG, "--name-only", "--diff-filter=d", "--format=", *UNPUSHED).split("\n")
+            if path]
