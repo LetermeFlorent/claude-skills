@@ -9,9 +9,8 @@ In this order, none skipped.
    port you opened; `git status`, `git diff --stat`, `git log -1` in each repo touched. Empty session id
    makes digest refuse: rerun with `--latest`, check ids match your agents. `NO_AGENT` is not an id. Agent
    list = ListAgents plus digest (ListAgents forgets finished agents within minutes).
-   Then close mode: argument `force` or `wait` decides. Else, ListAgents shows running subagent -> one
-   AskUserQuestion: `Wait for their reports (Recommended)` (steps 6, 7, then 8) or `Force close now` (no
-   report asked, wait delay ignored: skip steps 6, 7, go to 8). No running subagent: wait mode, no question.
+   Then close mode: argument `force` or `wait` decides. Else wait mode, no question (steps 6, 7, then 8).
+   `force`: no report asked, wait delay ignored: skip steps 6, 7, go to 8.
 3. Earlier stop of same session (newest `find` result with your session id, `State: STOPPED`): nothing runs
    in ListAgents and no work since -> answer "deja arrete" with its path, end. Else carry on; agents with
    no activity since keep old section (copy it in step 5, no message in step 6).

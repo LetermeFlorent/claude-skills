@@ -14,7 +14,9 @@ sh "$CLAUDE_SKILLS_ACCOUNTS" run github <owner> --cwd <repo> -- git -c credentia
 ```
 
 `gh` same: `sh "$CLAUDE_SKILLS_ACCOUNTS" run github <owner> --cwd <repo> -- gh <args>`.
-Variable empty or naming missing file: ask user for tool's path, never fall back to bare call.
+Variable empty, naming missing file, or tool exiting 127: `git -c credential.helper= -c
+"credential.helper=!gh auth git-credential" <command>` and plain `gh`; asked only when `gh auth status` shows no
+account. Never a bare call.
 Local commands (`status`, `log`, `diff`, `add`, `commit`) run directly. Commits and pushes go through
 clean-commits, whose `push.py` uses same tool.
 

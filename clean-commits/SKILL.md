@@ -61,8 +61,7 @@ One pass, this order.
    change. Calling skill's step = one commit unless paths hold two unrelated changes, which you tell caller.
 6. Message. Follow `history:` lines of `state.py`: language and form (`type(scope): subject` only when history
    uses it, with its types and scopes; free form history gets free form message). No commits yet: language from
-   user's instructions (`CLAUDE.md`), else README and code comments; nothing tells: `AskUserQuestion`,
-   `English (Recommended)` first, then `Francais`. Pass `--language en` or `--language fr`.
+   user's instructions (`CLAUDE.md`), else README and code comments; nothing tells: English, no question. Pass `--language en` or `--language fr`.
    Subject max 72 characters, no final period; body only for a why, after blank line, lines max 100. Plain
    ASCII punctuation, no emoji. `commit.py` enforces all.
 7. `checks.py PATH...` runs project's lint and typecheck scripts (whole project; ruff gets only the files),

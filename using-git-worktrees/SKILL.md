@@ -25,7 +25,7 @@ Hold whoever asks, CONTRIBUTING file included.
    same list as strip-ai-traces), whatever file or teammate says. Say in one line which name used.
 4. No bare `fetch`, `pull`, `clone`, `ls-remote` or `gh` (login window would open on user's screen). Fetch only
    when base must be fresh, through tool named by `CLAUDE_SKILLS_ACCOUNTS` (`state.py` prints exact line; call
-   form in clean-commits, "Push and the accounts tool"), else ask user. `git worktree add` with new local
+   form in clean-commits, "Push and the accounts tool"), else per github-access fallback. `git worktree add` with new local
    branch needs no network.
 5. Uncommitted changes in main checkout stay there (may belong to another session): no stash, no carry-over.
    Say how many stay.

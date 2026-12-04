@@ -4,7 +4,8 @@ In order, from file back to working agents.
 
 1. Load deferred tools as in rule 1. Path in arguments wins. Else `resume_file.py find` (looks in `.ia/` and
    at root of repo and of current folder, then in journals of every account; `REPLACED` files skipped).
-   Several files not resumed: AskUserQuestion, newest first. Only resumed ones: ask whether to resume newest
+   Several files not resumed: newest whose repo is current folder taken, named in reply; AskUserQuestion,
+   newest first, only when none or several match equally. Only resumed ones: ask whether to resume newest
    again. None: AskUserQuestion for path. Never guess a file.
 2. Read whole file, run `resume_check.py` on it. `State: STOP IN PROGRESS` = stop was cut: run digest with
    `--session <id from the file>` and `--config <Claude account from the file>`, fill gaps.
