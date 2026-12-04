@@ -28,7 +28,7 @@ WORKING DIRECTORY: your shell may start elsewhere. The project is <absolute proj
 
 WHAT YOU DO, IN THIS ORDER:
 1. Re-read every file you are about to edit before editing it: line numbers in the report may have moved.
-2. Check that the steps reported as done are really done. Do not redo a step that is done and correct.
+2. Check that the steps reported as done are really done. Do not redo a step that is done and correct. A progress file under `.ia/progress/` among its files: go on from its first unticked part, never rebuild a part already on disk.
 3. Continue with these remaining steps: <numbered list>.
 4. Verify your work the way the original mission asks, then stop.
 

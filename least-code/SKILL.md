@@ -58,3 +58,8 @@ Same rule for effort around code:
 - Question code, repo or sensible default answers = work, not question.
 - Part of request need does not justify: say so before building it.
 - Skipped or unchecked item carrying risk: one last line saying it. None: no line.
+- Task in several parts (3D model, map, level, assets, many files, long generation): each part written to disk
+  as soon as done, never held whole in memory or saved in one final write; `<project>/.ia/progress/<task>.md`
+  lists parts as `- [ ]` boxes, each ticked with its path right after it lands. Start, resume or relaunch:
+  that file exists -> check ticked parts on disk, go on from first unticked, never rebuild a part on disk.
+  Forced stop then loses one part at most.

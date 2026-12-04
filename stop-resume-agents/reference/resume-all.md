@@ -16,7 +16,8 @@ In order, from file back to working agents.
 5. Depth 1 agents only, one by one (parent's brief lists its children and their reports).
    `Status: done` or `To relaunch: no`: skip, write why. Worker of a /drive run (prompt starting
    `You are a worker of a /drive run` or `Worker of a /drive run`): skip, write why; main session takes its
-   /drive run back through drive-project skill, which resumes from plan file. File written by same session
+   /drive run back through drive-project skill (reference/resume.md), which relaunches each such worker
+   with its section of this file as `Earlier attempt:`, so it goes on where it stopped. File written by same session
    (origin session equals `$CLAUDE_CODE_SESSION_ID`): SendMessage RESUME-ALL text of `relaunch-brief.md`
    to old id, check as that file says. Else, or if that fails: Agent in background, same subagent_type,
    model and effort as its `Model and effort:` line, description `<old description> (resumed)`, prompt

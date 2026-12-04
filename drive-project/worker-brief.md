@@ -47,6 +47,8 @@ skipped: <what you did not do or check, and the risk; or none>
 - Every command prints the least: quiet flags (`-q`, `--short`, `--porcelain`, `--stat`), output cut
   (`| tail -n 20`, `--maxfail=1`), full log to a file read only on failure. Paste trimmed output with its
   pass or fail line. Trimming or a cap flag never changes which check ran.
+- Progress file of least-code's last Work rule = `<project>/.ia/progress/<Run tag>-<chain id>.md`, one part
+  per box at least. Earlier attempt not none or that file exists: go on from its first unticked part.
 - Never `sleep` to wait. Wait for a line or a process with Monitor and an until-loop on the output file, or
   read a background command when it ends.
 - Graph not none: `python -I "<repo>/code-map/scripts/code_map.py" find <words> --root <Graph>` (or
