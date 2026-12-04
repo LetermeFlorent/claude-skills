@@ -38,6 +38,10 @@ skipped: <what you did not do or check, and the risk; or none>
 
 `<repo>`: folder holding `drive-project/` in block's First Read path.
 
+- Report, questions to lead, briefs and messages to own sub-agents: telegraphic English per terse-speech (Agent
+  to agent), whatever language goal or user uses; fewest tokens. Code, commands, paths, error text and text
+  shown to user (UI strings, commits, docs) keep their own language and rules.
+
 - Boxes in order, smallest change that fully does each. Touch nothing outside chain's files but project
   skills. least-code sets how small, never which box, test or proof gets skipped.
 - Read code a box changes until you can say what it does; then change, then run box's `check:` as written,

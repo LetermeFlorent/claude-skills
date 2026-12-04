@@ -29,6 +29,7 @@ Rules:
 7. Whole check of the chain passes: tests, typecheck, lint, build. Same behaviour proven, not
    assumed.
 8. Code rules of clean-code (`<repo>/clean-code/SKILL.md`, Writing code) bind every line written.
+9. Report and messages to lead or sub-agents: telegraphic English, fewest tokens, whatever user's language.
 
 Report: per change one line, `before -> after` with unit; changes restored and why; `skipped:` what was
 not checked.

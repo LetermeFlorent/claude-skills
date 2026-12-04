@@ -38,8 +38,9 @@ costs more" = excuses this rule exists for.
 6. Report with `split:` lines: not failed; each line becomes new chain or box in its place.
 7. Workers out: lead never waits blind. Watch per watch-subagents skill, started in same message as first
    chain, again after each watch ends while a worker runs. Worker it stops = failed box, rule 4.
-8. Text lead sends a worker = strict minimum per terse-speech, Agent to agent. `worker-brief.md` block stays as
-   is, nothing added around it. Code, commands, paths, error text quoted exact.
+8. Text lead sends a worker = strict minimum per terse-speech, Agent to agent, in telegraphic English whatever
+   user's language (fewest tokens); workers answer same way. `worker-brief.md` block stays as is, nothing added
+   around it. Code, commands, paths, error text quoted exact. Only lead and workers: user keeps own language.
 
 ## Speaking
 
