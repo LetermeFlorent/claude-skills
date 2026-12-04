@@ -27,6 +27,7 @@ Each line gives the command that starts the skill and what it does.
 | clean-code | `/clean-code` | audits and tidies code: short files, one logic per file, dead code |
 | clean-architecture | `/clean-arch` | audits and reorganises the folder tree: misplaced, duplicated and useless files, crowded folders, cycles |
 | clean-database-code | `/clean-db-code` | audits and fixes the code that talks to a database: injection, queries in loops, transactions, connections, lost errors |
+| clean-network | `/clean-net` | audits and fixes the network side: timeouts, calls in loops, reused connections, retries, compression, caching, HTTP/2 |
 | clean-database-architecture | `/clean-db-arch` | audits and fixes a database schema through new migrations: keys, indexes, column types, naming, migrations, where SQL lives |
 | drive-project | `/drive` | takes a goal to pushed commits: every question first, then a silent run that shows only a percentage, every task handed to helper agents |
 | clean-commits | `/commit` | splits changes into clean commits, one per intention |

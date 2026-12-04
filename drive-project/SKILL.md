@@ -80,6 +80,7 @@ language.
 | Failure then fix that worked | project skill (reference/project-skills.md) |
 | End of work | clean-code + strip-ai-traces scan (clean box), clean-commits (clean and closing boxes) |
 | Run changed queries, schema, migrations or models | clean-database-code, clean-database-architecture (clean box) |
+| Run changed network calls, HTTP client or server, proxy config | clean-network (clean box) |
 | Push, close box | github-access: no AI file pushed to a public repository, what is left becomes issues there |
 | Start answer optimise `yes` | `<repo>/drive-project/optimise-brief.md` (scout and optimise boxes) |
 

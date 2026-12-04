@@ -17,6 +17,9 @@ In order.
    `measure.py` on same files once, no second verifier, no `score.py`.
 3. Database: a file of `files:` holds SQL, a schema, a migration or a database model: section Database below.
    Else skipped, nothing about it in report.
+   Network: a file of `files:` makes an outgoing call, starts an HTTP server or is a proxy config (nginx,
+   Caddy, Apache): `python -I <repo>/clean-network/scripts/measure.py <file> ...` once, same caller mode as
+   Database (no `score.py`, validator per its never-bend rule 2). Else skipped.
 4. `python -I <repo>/strip-ai-traces/scripts/scan.py <file> --no-git --fix` per file still existing, one shell
    call; fixes every `by hand` row; passes at `0 to fix by hand`.
 

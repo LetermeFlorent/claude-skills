@@ -90,6 +90,7 @@ Each command starts one skill.
 | `/clean-arch` | clean-architecture |
 | `/clean-db-code` | clean-database-code |
 | `/clean-db-arch` | clean-database-architecture |
+| `/clean-net` | clean-network |
 | `/commit` | clean-commits |
 | `/drive` | drive-project |
 | `/stop-all`, `/resume-all` | stop-resume-agents |
