@@ -4,7 +4,7 @@ argument-hint: "[scope: folder holding the schema, migrations or models]"
 allowed-tools: Read,Write,Edit,Bash,Grep,Glob,Skill,Agent,SendMessage,AskUserQuestion
 ---
 
-Scope: $ARGUMENTS. Empty: ask for it with `AskUserQuestion`.
+Scope: $ARGUMENTS. Empty: skill picks it from conversation and repo, asks only when nothing tells.
 
 Load the `clean-database-architecture` skill with the `Skill` tool and follow Audit then Apply.
 

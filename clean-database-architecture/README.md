@@ -4,7 +4,7 @@ A skill and a command for Claude Code. To install it, see `INSTALL.md` at the ro
 
 ## Usage
 
-`/clean-db-arch` followed by the folder that holds the schema, the migrations or the models. With no argument, Claude asks for the scope. The skill also starts when you ask to review a database schema, or when a table has no key, money is stored as a float or two migrations share a number.
+`/clean-db-arch` followed by the folder that holds the schema, the migrations or the models. With no argument, Claude takes the scope from the conversation and the project, and asks only when nothing tells. The skill also starts when you ask to review a database schema, or when a table has no key, money is stored as a float or two migrations share a number.
 
 Where clean-architecture looks at the folder tree, this one looks at the database itself. Scripts read every `CREATE TABLE`, `CREATE INDEX` and `ALTER TABLE`, in `.sql` files and in SQL written inside code, and find what can be counted: tables with no primary key, `_id` columns that are not foreign keys, foreign keys with no index, money in floats, dates and booleans in text, mixed naming, migrations spread over several folders or sharing a number, test rows inserted by a migration, a migration changed after it was added, a table written in two places, a table no code uses, and SQL written in a handler or a page instead of the data layer. Claude reads the rest: missing constraints and badly split tables. A fresh agent confirms or rejects each finding, and a script turns the confirmed ones into a note out of 20.
 

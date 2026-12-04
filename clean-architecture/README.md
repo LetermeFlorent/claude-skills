@@ -4,7 +4,7 @@ A skill and a command for Claude Code. To install it, see `INSTALL.md` at the ro
 
 ## Usage
 
-`/clean-arch` followed by a folder or an app. With no argument, Claude asks for the scope. The skill also starts when you ask to reorganise a project's folders, or when files look misplaced or duplicated.
+`/clean-arch` followed by a folder or an app. With no argument, Claude takes the scope from the conversation and the project, and asks only when nothing tells. The skill also starts when you ask to reorganise a project's folders, or when files look misplaced or duplicated.
 
 Where clean-code looks inside files, this one looks at the tree. Scripts find what can be counted: two files with the same content, a file only used from another folder, empty folders, tracked leftovers such as logs, backups and "copy" files, crowded folders with a suggested split by name, import cycles between folders, chains of nested folders that hold a single subfolder, mixed file naming styles and tests spread over several conventions. Claude then reads the tree for what a script cannot judge, such as a folder that mixes several concerns. A fresh agent confirms or rejects each finding, and a script turns the confirmed ones into a note out of 20.
 

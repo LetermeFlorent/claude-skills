@@ -42,7 +42,9 @@ Defaults in brackets.
 
 Each step ends before next.
 
-1. Scope: `/clean-arch` argument, else `AskUserQuestion`, narrowest folder first.
+1. Scope: `/clean-arch` argument, else picked from conversation and repo (files or folder just worked on, app named),
+   named in reply; `AskUserQuestion` only when nothing tells, narrowest
+   folder first.
 2. Measure: `measure.py <scope>`.
 3. Suite: project tests once, low priority, two workers at most. Result = plan `Suite:` line.
 4. Read: tree (`git ls-files <scope>`), then files candidates name. Rules 9, 10, 0, look-alike files:

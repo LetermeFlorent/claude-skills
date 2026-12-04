@@ -25,7 +25,8 @@ Adding check module or running this skill's tests: read `reference/extending.md`
 Every mode, whatever user asks.
 
 1. Read-only until `plan_check.py` prints `plan ok`: nothing written in project apart from `.ia/`.
-2. Scope first: `/clean-code` argument, else one question. In doubt, narrowest. Outside scope:
+2. Scope first: `/clean-code` argument, else picked from conversation and repo; one question only when nothing
+   tells. In doubt, narrowest. Outside scope:
    reported, never fixed.
 3. Finding needs `file:line` and proof. Verdicts from fresh agent that never saw measuring, never from you.
 4. Repository shared with other sessions: commit only your own paths, never `git add .`, never on red check,
@@ -120,8 +121,8 @@ pass: diff never mixes fix and comment sweep.
 
 In order, each step ending before next.
 
-1. Scope and passes. Scope: `/clean-code` argument, else one `AskUserQuestion`: narrowest app or top folder
-   first (recommended), wider next, whole project last. Passes never asked: count or target note in argument
+1. Scope and passes. Scope: `/clean-code` argument, else picked from conversation and repo (files or folder just worked on, app named), named in reply; `AskUserQuestion` only when nothing tells:
+   narrowest app or top folder first (recommended), wider next, whole project last. Passes never asked: count or target note in argument
    taken as given; else passes go on while you judge the next one worth it, target note over 90/100.
    Caller forbidding questions and naming none: 1 pass.
 2. Measure: `python -I "<skill>/scripts/measure.py" <scope>`, several folders or files as several arguments.

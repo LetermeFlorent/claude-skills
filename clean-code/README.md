@@ -4,7 +4,7 @@ A skill and a command for Claude Code. To install it, see `INSTALL.md` at the ro
 
 ## Usage
 
-`/clean-code` followed by a folder, an app or a file. With no argument, Claude asks for the scope. The skill also starts on a request to audit or tidy up, or when a file or folder has grown too big.
+`/clean-code` followed by a folder, an app or a file. With no argument, Claude takes the scope from the conversation and the project, and asks only when nothing tells. The skill also starts on a request to audit or tidy up, or when a file or folder has grown too big.
 
 The audit touches nothing before its plan is checked. A code map of the scope comes first (the code-map skill), and the readers use it to find dead and duplicate code faster. Code that has to pass security scanners goes to the secure-code-loop skill. A script measures what can be counted (file and folder sizes, dead code, comments, French names, hardcoded values, text outside translation files, images, AI traces, secrets), Claude reads the rest, and a fresh agent confirms or rejects each finding. The note out of 100 comes from a script. Each confirmed finding takes points off with no limit, so a very messy project can go far below zero. Some findings also cap the note: a secret at 25, a broken build at 40, a swallowed error, shipped test code or an AI signature at 50.
 

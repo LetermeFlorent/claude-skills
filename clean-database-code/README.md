@@ -4,7 +4,7 @@ A skill and a command for Claude Code. To install it, see `INSTALL.md` at the ro
 
 ## Usage
 
-`/clean-db-code` followed by the folder or files that hold the queries. With no argument, Claude asks for the scope. The skill also starts when you ask to review the code that talks to a database, or when a query is built by pasting values into it.
+`/clean-db-code` followed by the folder or files that hold the queries. With no argument, Claude takes the scope from the conversation and the project, and asks only when nothing tells. The skill also starts when you ask to review the code that talks to a database, or when a query is built by pasting values into it.
 
 Where clean-code looks at code in general, this one looks at the code that talks to the database. Scripts find what can be counted: values pasted into a query instead of placeholders, a query run once per item of a loop, several writes committed one by one, connections never closed, `SELECT *`, list queries with no limit, database errors caught and dropped, and a database path or password written in the code. Claude reads the rest: data-access code with no test on a real throwaway database, and work done in code that SQL should do. A fresh agent confirms or rejects each finding, and a script turns the confirmed ones into a note out of 20. A query open to injection holds the note at 5.
 

@@ -69,8 +69,9 @@ Cap: `secret` (password in tracked schema or seed file) holds note at 5.
 
 Each step ends before next.
 
-1. Scope, and every data deletion rule 4 names: `/clean-db-arch` argument, else `AskUserQuestion`,
-   narrowest folder first.
+1. Scope: `/clean-db-arch` argument, else picked from conversation and repo (files or folder just worked on, app named),
+   named in reply; `AskUserQuestion` only when nothing tells, narrowest
+   folder first. Every data deletion rule 4 names: always `AskUserQuestion`.
 2. Measure: `measure.py <scope>`.
 3. Suite: project tests once, low priority, two workers at most. Result = plan `Suite:` line. Also every
    migration from empty on throwaway database: its command goes on plan `Check:` lines.
