@@ -1,6 +1,6 @@
 # terse-speech
 
-Agents talk to each other a lot: the main agent sends instructions to helper agents, and each helper sends a report back. Every extra word in those messages is paid for, and long reports fill the main agent's memory, so a long job runs out of room sooner. This skill makes every agent write those messages short: facts only, no titles or bold, no recap, but with code, paths, commands, numbers and every "not" or "only when" kept word for word. Your own replies stay in normal sentences, following your own rules, only shorter. To install it, see `INSTALL.md` at the root of the repository.
+Agents talk to each other a lot: the main agent sends instructions to helper agents, and each helper sends a report back. Every extra word in those messages is paid for, and long reports fill the main agent's memory, so a long job runs out of room sooner. This skill makes every agent write those messages short: facts only, no titles or bold, no recap, but with code, paths, commands, numbers and every "not" or "only when" kept word for word. Those messages are always in English, whatever language you speak, since English takes the fewest tokens. Your own replies stay in normal sentences, following your own rules, only shorter. To install it, see `INSTALL.md` at the root of the repository.
 
 The installer adds two hooks, so the skill is always on: one loads it at the start of every session, the other gives it to every helper agent as it starts. There is nothing to type.
 

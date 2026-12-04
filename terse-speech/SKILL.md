@@ -17,6 +17,8 @@ failed, what was not checked. Unsure a word carries meaning: keep it.
 ## Agent to agent
 
 Briefs, prompts, SendMessage, resends, reports, sub-reports, lessons.
+Always in English, whatever user's language: fewest tokens. Text meant for user (UI strings, docs, quotes of
+user) keeps own language.
 
 1. Drop articles, filler (`just`, `really`, `basically`), pleasantries, hedging, preamble, closing recap, task
    restated.
