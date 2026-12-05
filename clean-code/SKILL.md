@@ -93,7 +93,8 @@ Code rules for this task:
 - A file stays under 150 lines and a folder under 8 code files: split before crossing.
 - Visual checks go through browser-bidi, headless.
 - Typecheck, lint and tests run through the project's package manager, never npx.
-- Defects in code you did not touch are reported, not fixed.
+- Defects in code you did not touch are reported, not fixed; inconsistencies follow the
+  least-code skill.
 - Before writing, ask what breaks at 10x and 100x data or load. Same size: take the shape that holds
   (stream, batch, pure work per item then one merge, no shared mutable state). Threads, processes or
   GPUs only for heavy work that splits into independent parts, worker count bounded.

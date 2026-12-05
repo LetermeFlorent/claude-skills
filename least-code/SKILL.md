@@ -1,6 +1,6 @@
 ---
 name: least-code
-description: Use when writing, fixing, refactoring or reviewing code, choosing a dependency, planning a task or deciding how far to search, when a change grows wrappers, options or config nobody asked for, when code must hold 10x more data or load or use threads or GPUs, or the user says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
+description: Use when writing, fixing, refactoring or reviewing code, when code disagrees with config, docs, tests or itself, choosing a dependency, planning a task or deciding how far to search, when a change grows wrappers, options or config nobody asked for, when code must hold 10x more data or load or use threads or GPUs, or the user says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
 ---
 
 # Doing the least that fully works
@@ -42,6 +42,20 @@ Every change, any size.
 - Two options of equal size: take one right on edge cases.
 - New non-trivial logic (branch, loop, parser, money, security, new script) leaves one small test.
 - Shortcut with known limit: named in reply or report with when to upgrade, never as code comment.
+
+## Inconsistencies
+
+Every task, any size. Code read for task gets checked for places that disagree: value in code against config,
+constant, README, docs or test; one rule computed two ways (rate, rounding, threshold, limit, format); one thing
+under two names; comment saying other than code. Each one seen is handled in this task, never only listed.
+
+- One side backed by what code reads (config, named constant, test) or by most call sites: fix the other side in
+  same change, even when output changes, run its test, name it in reply in one line.
+- Nothing backs either side (doc against code only, two call sites, no source): `AskUserQuestion`, one question
+  per inconsistency, each side an option with `file:line`, recommended first; rest of task goes on meanwhile.
+  Subagent: same question in its report.
+- Never one bundled "fix them too?" yes/no, never "outside the task", "not asked" or "no test covers it" as reason
+  to leave one.
 
 ## Never cut
 
