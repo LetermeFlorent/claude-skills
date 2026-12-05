@@ -1,6 +1,6 @@
 ---
 name: limited-run
-description: Use when the user types /limited-run, before starting a dev server, watcher, build, test run, docker container or long command on a machine shared with other agent sessions, when RAM runs low or the PC slows down, when node, vite, vitest, jest, java, gradle or python processes were left running, or before ending a turn or session that started processes.
+description: Use when the user types /limited-run, before starting a dev server, watcher, build or compile, test run, docker container or long command on a machine shared with other agent sessions, when RAM runs low or the PC slows down, when node, vite, vitest, jest, java, gradle or python processes were left running, before ending a turn or session that started processes, or when a GitHub Actions workflow is written, edited or slow.
 ---
 
 # Running task processes with a cap, then closing them
@@ -37,6 +37,15 @@ in `LIMITED_RUN_STATE`); `list` drops those whose launcher died.
 
 Every agent, every project.
 
+0. Project whose `git remote -v` shows `github.com`: every compile and build runs on GitHub Actions, never on
+   this machine, even when the user wants it fast, a local build looks quicker or a runtime is at hand. Workflow
+   already building it: push through clean-commits, or `gh workflow run <file>` when it has `workflow_dispatch`
+   and the commit is already pushed. None: add `.github/workflows/build.yml` (`on: push` and `workflow_dispatch`,
+   project's own build command, output uploaded with `actions/upload-artifact`, versions from each action's
+   README), commit and push it. Then `gh run watch <id> --exit-status`, fetch output with `gh run download <id>`;
+   every `gh` and push through github-access. Push not allowed in this session: write the workflow, report the
+   commands, build nothing locally. Tests, dev servers and previews stay local under rule 1.
+   Every workflow written or edited, build or not: as fast and small as `reference/fast-builds.md` makes it.
 1. Every dev server, watcher, build, test run and container goes through `run.py start`. Agent cannot wrap command
    (a tool runs it for you): give runtime its own cap, picked from free RAM same way:
 
