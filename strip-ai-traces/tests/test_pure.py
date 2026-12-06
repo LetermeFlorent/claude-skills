@@ -99,6 +99,11 @@ class TextTest(unittest.TestCase):
         for line in ("<think>\n\n</think> Here it is", "<|im_end|>", "Answer below /no_think", "<thinking>x"):
             self.assertTrue(any(m.startswith("residue") for m in line_markers(line, True)), line)
 
+    def test_rust_identifiers_not_residue(self):
+        for line in ("    thought: &Thought,", "let v: Vec<Thinking> = x;"):
+            self.assertFalse(any(m.startswith("residue") for m in line_markers(line, True)), line)
+        self.assertTrue(any(m.startswith("residue") for m in line_markers("Thought: I should", True)))
+
     def test_wide_punctuation_next_to_latin_letters(self):
         self.assertTrue(any(m.startswith("wide punctuation") for m in line_markers("Done，next step", True)))
         self.assertFalse(any(m.startswith("wide punctuation") for m in line_markers("你好，世界", True)))

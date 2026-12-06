@@ -60,11 +60,11 @@ PHRASES = re.compile(
     re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\.\.\.\s*(existing|rest of( the)?) code\s*\.\.\.|TODO:?\s*implement|Example usage|"
                          r"your[-_]api[-_]key[-_]here|replace with your|\[insert [^\]]+\]", re.IGNORECASE)
-RESIDUE = re.compile(r"</?think>|^\s*(Thought|Step \d+):|let'?s think step by step|as an ai( language model)?\b"
+RESIDUE = re.compile(r"</?think>|^\s*(?-i:Thought|Step \d+):|let'?s think step by step|as an ai( language model)?\b"
                      r"|as of my (last )?(knowledge|training) (cutoff|update)|oaicite|contentReference\["
                      r"|\bturn\d+(search|view|news|image|fetch)\d+|utm_source=(chatgpt\.com|openai)|\bciteturn"
                      r"|\[cite:\s*\d+|\[span_\d+\]\(start_span\)|grok_card|【\d+†|\[web:\d+\]"
-                     r"|:::writing\{|</?thinking>|<\|im_(start|end)\|>|<\|endoftext\|>|(^|\s)/no_think\b",
+                     r"|:::writing\{|(?-i:</?thinking>)|<\|im_(start|end)\|>|<\|endoftext\|>|(^|\s)/no_think\b",
                      re.IGNORECASE)
 SIGNATURE = re.compile(TRAILER.pattern + r"|made with cursor|pr created automatically by jules"
                        r"|link to devin session", re.IGNORECASE | re.MULTILINE)
