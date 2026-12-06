@@ -4,7 +4,7 @@ To install it, see `INSTALL.md` at the root of the repository.
 
 When Claude hands work to helper agents running in the background, it used to wait for their answers. A helper stuck on a command that never ends, or trying the same thing again and again, never answers, and everything stopped there without anyone noticing.
 
-Now Claude checks every 5 minutes. A small script reads each helper's log and says, for each one, whether it is working, silent for more than 10 minutes, or repeating the same command. A helper flagged once gets a message telling it how to get out. Flagged a second time, it is stopped and a fresh helper takes over from where the first one was, with the list of files it had already written.
+Now Claude checks at a pace it picks itself: about half the time the helpers still need, between 2 and 15 minutes, and not at all when it is sure they finish within 2 minutes. A small script reads each helper's log and says, for each one, whether it is working, silent for more than 10 minutes, or repeating the same command. A helper flagged once gets a message telling it how to get out. Flagged a second time, it is stopped and a fresh helper takes over from where the first one was, with the list of files it had already written.
 
 `/drive` uses it on its own for every run. `/watch` starts it by hand in any session; `/watch 10` checks every 10 minutes.
 
