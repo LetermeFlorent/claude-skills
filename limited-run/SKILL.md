@@ -47,16 +47,18 @@ Every agent, every project.
    commands, build nothing locally. Tests, dev servers and previews stay local under rule 1.
    Every workflow written or edited, build or not: as fast and small as `reference/fast-builds.md` makes it.
 1. Every dev server, watcher, build, test run and container goes through `run.py start`. Agent cannot wrap command
-   (a tool runs it for you): give runtime its own cap, picked from free RAM same way:
+   (a tool runs it for you): give runtime its own cap, picked from free RAM same way. Cores: agent picks N each
+   time, `nproc` x (100 - cpu % of resource-guard `guard.py check`) / 100, rounded down, minus 1 left to other
+   sessions, at least 1; same N in `taskset -c` and the table's flags:
 
    |Runtime|Cap|
    |---|---|
    |node, vite, next|`node --max-old-space-size=<MB>`, or `NODE_OPTIONS=--max-old-space-size=<MB>`|
    |java|`-Xmx<MB>m`; gradle: `org.gradle.jvmargs=-Xmx<MB>m` in `gradle.properties`|
-   |vitest, jest|`--maxWorkers=2`|
-   |make, cargo|`-j2`|
-   |turbo, lerna|`--concurrency 2`; pnpm: `--workspace-concurrency 2`; nx: `--parallel=2`|
-   |docker|`docker run --memory <MB>m --cpus 1`; compose: `mem_limit` and `cpus` under service|
+   |vitest, jest|`--maxWorkers=<N>`|
+   |make, cargo|`-j<N>`|
+   |turbo, lerna|`--concurrency <N>`; pnpm: `--workspace-concurrency <N>`; nx: `--parallel=<N>`|
+   |docker|`docker run --memory <MB>m --cpus <N>`; compose: `mem_limit` and `cpus` under service|
 
    Inside `run.py start` too: node heap or `-Xmx` at about three quarters of cap (cap counts whole process).
 2. Long-lived process (server, watcher) runs in agent's background mode, still wrapped: `run_in_background` in

@@ -1,7 +1,8 @@
+import os
 import re
 import shlex
 
-MAX_CORES = 2
+MAX_CORES = os.cpu_count() or 1
 SHELLS = {"bash", "sh", "zsh", "dash"}
 SEPARATORS = set(";&|()\n")
 ASSIGNMENT = re.compile(r"^[A-Za-z_]\w*=")

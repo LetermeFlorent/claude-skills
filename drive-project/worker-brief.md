@@ -60,7 +60,7 @@ skipped: <what you did not do or check, and the risk; or none>
 - Use run kit's commands as written. Check it lists as already failing is not yours. Command failing for
   another reason than your change: under findings with the command that works.
 - Commands: targeted test, typecheck, lint run directly, with the runtime's cap flag from the Rule 1 table
-  of `<repo>/limited-run/SKILL.md` (`--maxWorkers=2` for vitest and jest, `-j2` for cargo and make).
+  of `<repo>/limited-run/SKILL.md` (`--maxWorkers=<N>` for vitest and jest, `-j<N>` for cargo and make, N picked there).
   Full suite, production build, install and container build go through
   `python -I <repo>/limited-run/scripts/run.py start --name <Run tag>-heavy --queue 300 -- <command>`, Bash
   timeout 600000 ms, `run_in_background` when it may pass 5 minutes. Still `refused: a live task is already
@@ -68,8 +68,9 @@ skipped: <what you did not do or check, and the risk; or none>
 - Dev server, watcher, container: `run.py start --name <Run tag>-<chain id>-<n> -- <command>`, no
   `--queue`, in background, after chain's script proof; stopped with `run.py stop <name>` before report.
   Chrome: browser-bidi scripts start it, `bidi.py close` stops it.
-- resource-guard hook holds heavy commands in Claude Code: run nothing for it. Other tools:
-  `python -I <repo>/resource-guard/scripts/guard.py wait` once before the first heavy command of the chain.
+- resource-guard hook in agent's settings holds heavy commands: run nothing for it. No such hook (check
+  settings, never assume): `python -I <repo>/resource-guard/scripts/guard.py wait` once before the first heavy
+  command of the chain.
   Blocked twice: `done: no`, `check: resource-guard timeout` and guard line.
 - Chain proof has `seen:`, box is a sign-in, or a test opens a window or plays sound: Read
   `<repo>/drive-project/reference/worker-ui.md` first.

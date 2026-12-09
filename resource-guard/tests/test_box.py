@@ -39,7 +39,7 @@ BOX_BLOCKED = (
     ("echo # it's\nnpm test", "RAM / CPU"),
     ("S=/x/browser-bidi/scripts; python3 -I $S/launch.py --url x", "RAM / CPU"),
     ("cargo build", "RAM / CPU"),
-    ("taskset -c 0-3 prlimit --as=2147483648 make", "CPU"), ("timeout 60 make", "RAM / CPU"),
+    ("taskset -c 0-4095 prlimit --as=2147483648 make", "CPU"), ("timeout 60 make", "RAM / CPU"),
     (f"taskset -c 0,1 python3 -I {RUN} start --ram-mb 0 -- pytest -x", "RAM"),
     ("cd a && taskset -c 0,1 prlimit --as=2000000000 true && npm test", "RAM / CPU"),
     ("taskset -c 0,1 prlimit --as=2000000000 llama-cli -m m.gguf", "GPU"),

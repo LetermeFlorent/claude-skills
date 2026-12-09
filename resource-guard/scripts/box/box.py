@@ -63,7 +63,7 @@ def _message(text, missing, prefix):
              "  node, npm, vite, java: keep taskset, cap the heap instead of prlimit, which breaks them: "
              "NODE_OPTIONS=--max-old-space-size=1536, or -Xmx1536m.",
              "  RAM: prlimit --as=<bytes>, ulimit -v <KB>, run.py start (not --ram-mb 0) or a heap cap. "
-             f"CPU: taskset -c with at most {MAX_CORES} cores.",
+             f"CPU: taskset -c with N cores, N picked from load (limited-run skill), at most {MAX_CORES}.",
              "  Once done, stop it (run.py stop <name>, or kill its PID): a heavy job never outlives its task."]
     if "GPU" in missing:
         lines.append("  GPU: pin a device and cap VRAM: HIP_VISIBLE_DEVICES=0 GPU_MAX_HEAP_SIZE=<1-99 %> (HIP: torch, "

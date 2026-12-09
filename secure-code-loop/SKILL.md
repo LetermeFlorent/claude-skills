@@ -48,7 +48,7 @@ Hold on every run, whatever scope.
    it sits in git history once committed. Never rewrite history without consent.
 8. Only manifest entries get deleted. Each temporary file goes into `manifest.txt` the moment it exists.
 
-Heavy runs: resource-guard's `guard.py wait` before `scan.py` and each test run (Claude Code hook does it),
+Heavy runs: resource-guard's `guard.py wait` before `scan.py` and each test run (resource-guard hook in settings, when installed, does it),
 start on exit 0. Long scan through limited-run, so all scanners share one memory cap:
 
 ```

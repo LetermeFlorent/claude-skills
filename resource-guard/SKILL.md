@@ -17,7 +17,7 @@ Several agent sessions share one PC. Before heavy command, check there is room; 
 | `wait` | re-checks every 5 s; one line when it starts waiting, one when done | 0 ok, 2 timeout |
 | `hook` | reads pre-tool event on stdin, waits only when shell command is heavy | 0 go, 2 blocked |
 
-Before heavy command, run `wait`, start only on exit 0 (in Claude Code installed hook already does this);
+Before heavy command, run `wait`, start only on exit 0 (hook in agent's settings, when installed, does this; never assume it is);
 `check` only prints numbers. Heavy = build, test runner, docker, dev server, install, script run through npm,
 pnpm, yarn or bun, pip, uv or uvx, java, gradle, maven, cargo, rustc, go, dotnet, tauri, tsc, webpack, vitest,
 jest or playwright, or interpreter running test, server, build or heavy module (`-m pytest`, `-m http.server`,
