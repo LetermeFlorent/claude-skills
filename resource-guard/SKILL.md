@@ -18,9 +18,10 @@ Several agent sessions share one PC. Before heavy command, check there is room; 
 | `hook` | reads pre-tool event on stdin, waits only when shell command is heavy | 0 go, 2 blocked |
 
 Before heavy command, run `wait`, start only on exit 0 (in Claude Code installed hook already does this);
-`check` only prints numbers. Heavy = build, test runner, docker, dev server, install, or script run through npm,
-pnpm, yarn or bun, pip, uv or uvx, python, java, gradle, maven, cargo, rustc, go, dotnet, deno, tauri, tsc,
-webpack, vitest, jest or playwright. Full list: pattern in `scripts/lib/heavy.py`.
+`check` only prints numbers. Heavy = build, test runner, docker, dev server, install, script run through npm,
+pnpm, yarn or bun, pip, uv or uvx, java, gradle, maven, cargo, rustc, go, dotnet, tauri, tsc, webpack, vitest,
+jest or playwright, or interpreter running test, server, build or heavy module (`-m pytest`, `-m http.server`,
+`server.js`). Plain script or `node a.js` call is light. Full list: pattern in `scripts/lib/heavy.py`.
 
 ## Thresholds
 

@@ -13,7 +13,7 @@ CONTAINER_MARK = Path("/run/.containerenv")
 RUN_PY = Path(__file__).resolve().parents[3] / "limited-run" / "scripts" / "run.py"
 RUNTIME_RAM = re.compile(r"--max-old-space-size=\d|-Xmx\d")
 BOX_PROGRAM = re.compile(
-    r"(?:python[\d.]*|py|pip[\d.]*|node|npm|npx|pnpm|yarn|bun|bunx|deno|ruby|perl|php|lua[\w.]*|rscript|julia|"
+    r"(?:pip[\d.]*|npm|npx|pnpm|yarn|bunx|"
     r"gcc[\w.-]*|g\+\+[\w.-]*|cc|c\+\+|clang[\w.+-]*|rustc|javac|java|zig|go|cargo|make|cmake|ninja|meson|"
     r"gem|composer|conda|mamba|pipx|uv|uvx|podman|docker|ffmpeg|blender|whisper[\w.-]*|llama-[\w.-]+|ollama|sd)"
 )
@@ -24,7 +24,9 @@ GPU_PINS = {"HIP_VISIBLE_DEVICES", "ROCR_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES
             "LLAMA_ARG_DEVICE"}
 GPU_PIN_FLAGS = {"--device", "-dev"}
 GPU_LAYER_FLAGS = {"-ngl", "--gpu-layers", "--n-gpu-layers"}
-LIGHT_ONLY = {"--version", "-V", "--help", "-h", "version"}
+LIGHT_ONLY = {"--version", "-version", "-V", "-v", "--help", "-h", "version"}
+LIGHT_VERBS = {"cargo": {"fmt", "metadata", "tree"}, "go": {"fmt", "env", "version", "list"}}
+REDIRECT = re.compile(r"\d*[<>]+&?\d*|\d|/dev/null")
 OLLAMA_SERVER = "serve"
 
 
@@ -61,7 +63,8 @@ def _message(text, missing, prefix):
              "  node, npm, vite, java: keep taskset, cap the heap instead of prlimit, which breaks them: "
              "NODE_OPTIONS=--max-old-space-size=1536, or -Xmx1536m.",
              "  RAM: prlimit --as=<bytes>, ulimit -v <KB>, run.py start (not --ram-mb 0) or a heap cap. "
-             f"CPU: taskset -c with at most {MAX_CORES} cores."]
+             f"CPU: taskset -c with at most {MAX_CORES} cores.",
+             "  Once done, stop it (run.py stop <name>, or kill its PID): a heavy job never outlives its task."]
     if "GPU" in missing:
         lines.append("  GPU: pin a device and cap VRAM: HIP_VISIBLE_DEVICES=0 GPU_MAX_HEAP_SIZE=<1-99 %> (HIP: torch, "
                      "blender), --device <dev> -ngl <layers> (llama.cpp), HIP_VISIBLE_DEVICES=0 "
@@ -92,7 +95,9 @@ def _check(words, caps, prefix, kinds):
     if not words or prefix is None:
         return None
     text, program, env = shlex.join(words), name(words[0]), caps["env"]
-    if GUARD_CALL.search(text) or LIGHT_SCRIPT.match(text) or (len(words) == 2 and words[1] in LIGHT_ONLY):
+    rest = [word for word in words[1:] if not REDIRECT.fullmatch(word)]
+    light = bool(rest) and (len(rest) == 1 and rest[0] in LIGHT_ONLY or rest[0] in LIGHT_VERBS.get(program, ()))
+    if GUARD_CALL.search(text) or LIGHT_SCRIPT.match(text) or light:
         return None
     gpu = _gpu(program, words, env)
     if program == "ollama" and not gpu:

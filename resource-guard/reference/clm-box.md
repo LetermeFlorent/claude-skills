@@ -1,8 +1,10 @@
 # Inside the clm-box container
 
 Hook knows it runs in box when hostname is `clm-box` or `/run/.containerenv` exists. Box has no cgroups, so
-caps come from each command. Real work there (build, test, interpreter, compiler, package manager, server,
-container, GPU program) is blocked with exit 2 unless every program carries:
+caps come from each command. Real work there (build, test, compiler, package manager, server, container, GPU
+program, interpreter running a test, server or heavy module) is blocked with exit 2 unless every program carries
+caps below. Plain interpreter call (`python3 x.py`, `python3 -c`, `node a.js`) passes. Heavy job, once done, is
+stopped (`run.py stop <name>` or kill its PID), never left running.
 
 | Cap | Accepted |
 |---|---|

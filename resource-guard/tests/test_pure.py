@@ -16,7 +16,7 @@ from payload import command_of
 HEAVY = (
     "npm test", "npm run build", "pnpm install", "yarn", "yarn add react", "bun run dev", "npx vite build",
     "cd app && npm ci", "docker compose up -d", "docker-compose build", "python -m pytest", "pytest -x",
-    "C:/Python312/python.exe x.py", "./gradlew test", "mvn package", "cargo build --release", "go test ./...",
+    "C:/Python312/python.exe -m pytest -x", "./gradlew test", "mvn package", "cargo build --release", "go test ./...",
     "dotnet build", "tsc --noEmit", "FOO=1 vitest run", "sudo nice -n 10 make -j2", "bash -lc 'npm run build'",
     "./build.sh", "git pull; node server.js", "jest --ci", "npx playwright test", "webpack", "pnpm tauri dev",
     "java -jar app.jar", "py -3 setup.py", "./test",
@@ -28,6 +28,8 @@ HEAVY = (
     "pip install x", "uv pip install -r r.txt", "uv run pytest", "uvx ruff check", "deno task build", "rustc a.rs",
     "cd ~/.claude/claude-skills/resource-guard && npm run build", "npm run build # resource-guard",
     'git commit -m "x" && npm test', "cat <<EOF > a.md\nx\nEOF\nnpm test",
+    "python3 -m http.server 8000", "node --test", "python manage.py runserver", "deno test",
+    "node --max-old-space-size=1536 server.js", "python3 -I tests/test_pure.py",
 )
 LIGHT = (
     "", "ls -la", "git status", 'git commit -m "run the test suite"', "cat build.log", "echo hello",
@@ -44,7 +46,8 @@ LIGHT = (
     "python -I C:/x/resource-guard/scripts/guard.py wait && npm run build",
     'git commit -m "$(cat <<EOF\nfix hook\n\nMake the guard lighter\nEOF\n)"',
     "cat > a.md <<'EOF'\nNode is used\nEOF", 'rg -n "(node|vite)" src', 'git log --grep "; make"',
-    "grep -e 'make' -e 'node' f",
+    "grep -e 'make' -e 'node' f", "python3 x.py", "python3 -c 'print(1)'", "node a.js", "perl -e 1",
+    "python3 - <<'EOF'\nprint(1)\nEOF", "python3 -I /x/tools/inject.py SessionStart",
 )
 
 

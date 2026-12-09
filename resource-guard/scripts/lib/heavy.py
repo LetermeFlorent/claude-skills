@@ -1,24 +1,34 @@
 import re
 
 PROGRAMS = (
-    "docker-compose", "docker", "podman", "vite", "next", "node", "npx", "pnpx", "bunx", r"python[\d.]*", "py",
-    "pytest", "java", "gradlew", "gradle", "mvnw", "mvn", "cargo", "dotnet", "tauri", "tsc", "webpack", "vitest",
-    "jest", "playwright", "make", "cmake", "ninja", "msbuild", r"pip[\d.]*", "uv", "uvx", "deno", "rustc",
+    "docker-compose", "docker", "podman", "vite", "next", "npx", "pnpx", "bunx", "pytest", "java", "gradlew",
+    "gradle", "mvnw", "mvn", "cargo", "dotnet", "tauri", "tsc", "webpack", "vitest",
+    "jest", "playwright", "make", "cmake", "ninja", "msbuild", r"pip[\d.]*", "uv", "uvx", "rustc",
 )
 MANAGERS = "npm|pnpm|yarn|bun"
 MANAGER_VERBS = "run-script|run|install|i|ci|add|test|t|build|exec|x|dlx|start|dev|tauri|vite|next"
 GO_VERBS = "build|test|run|install|generate|vet"
 SCRIPT_NAMES = "build|test"
+INTERPRETERS = r"python[\d.]*|py|node|deno|bun|ruby|perl|php"
+HEAVY_MODULES = (r"pytest|unittest|pip|venv|virtualenv|http\.server|build|uvicorn|gunicorn|flask|django|streamlit|"
+                 r"jupyter|notebook|torch|PyInstaller|nuitka")
+HEAVY_FLAGS = "--test|--watch"
+HEAVY_VERBS = "test|serve|compile|task|install"
+HEAVY_SCRIPT = (r"(?:test\w*|\w*_tests?|build|setup|manage|server|serve|app|train\w*|launch|measure_images|vite|"
+                r"webpack|next)\.(?:py|[cm]?[jt]s)")
 SUFFIX = r"(?:\.exe|\.cmd|\.bat|\.sh|\.ps1|\.py)?"
 START = r"(?:^|&&|\|\||[;&|(\n`]|\$\()\s*"
 ENV = r"(?:\w+=\S*\s+)*"
 WRAPPER = r"(?:(?:sudo|nice|time|env|nohup|exec|command|start)\s+(?:[-/]\S+\s+(?:\d+\s+)?)*(?:\w+=\S*\s+)*)*"
 SHELL = r"(?:(?:bash|sh|zsh|cmd|pwsh|powershell)(?:\.exe)?\s+(?:[-/]\w+\s+)*[\"']?)?"
-PATH = r"(?:[\"']?[\w.~:/\\-]*[/\\])?"
+PATH = r"(?:[\"']?[\w.~:/\\${}-]*[/\\])?"
 END = r"[\"']?(?=\s|$|[;&|)`])"
 TARGET = (
     rf"(?:(?:{'|'.join(PROGRAMS)}){SUFFIX}{END}"
     rf"|(?:{MANAGERS}){SUFFIX}\s+(?:-\S+\s+)*(?:{MANAGER_VERBS})\b"
+    rf"|(?:{INTERPRETERS}){SUFFIX}[\"']?(?:\s+-(?!m\b)(?!(?:{HEAVY_FLAGS})\b)\S+)*\s+(?:-m\s+(?:{HEAVY_MODULES})\b"
+    rf"|(?:{HEAVY_FLAGS}|{HEAVY_VERBS})\b|(?:run\s+(?:-\S+\s+)*)?{PATH}{HEAVY_SCRIPT}{END}"
+    rf"|{PATH}run\.py[\"']?\s+start\b)"
     rf"|yarn{SUFFIX}\s*(?=$|[;&|)`\"'])"
     rf"|go{SUFFIX}\s+(?:{GO_VERBS})\b"
     rf"|[\w.~:/\\-]*[/\\](?:{SCRIPT_NAMES}){SUFFIX}{END}"

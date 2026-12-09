@@ -21,6 +21,9 @@ RUN = '"/x/limited-run/scripts/run.py"'
 BOX_ALLOWED = (
     "ls -la", "git status", "sed -n 1,5p a", "python3 --version", 'git commit -m "npm test; make"',
     "cat <<'EOF' > a\nnpm test\nEOF", "ls # npm test", "ollama list",
+    "node -v", "ffmpeg -version 2>/dev/null | head -1", "cargo fmt --all -- --check 2>&1 | head -5",
+    "which ffmpeg node",
+    "python3 -c 'print(1)'", "python3 -I /x/tools/inject.py SessionStart", "node a.js",
     "python3 -I /x/resource-guard/scripts/guard.py check", f"python3 -I {RUN} list",
     "taskset -c 0,1 prlimit --as=2147483648 nice -n 10 make -j2",
     "NODE_OPTIONS=--max-old-space-size=1536 taskset -c 0,1 npm test",
@@ -32,7 +35,10 @@ BOX_ALLOWED = (
     "HIP_VISIBLE_DEVICES=0 OLLAMA_GPU_OVERHEAD=268435456 taskset -c 0,1 prlimit --as=4000000000 ollama serve",
 )
 BOX_BLOCKED = (
-    ("npm test", "RAM / CPU"), ("python3 -c 'print(1)'", "RAM / CPU"), ("echo # it's\nnpm test", "RAM / CPU"),
+    ("npm test", "RAM / CPU"), ("python3 -m pytest", "RAM / CPU"), ("node server.js", "RAM / CPU"),
+    ("echo # it's\nnpm test", "RAM / CPU"),
+    ("S=/x/browser-bidi/scripts; python3 -I $S/launch.py --url x", "RAM / CPU"),
+    ("cargo build", "RAM / CPU"),
     ("taskset -c 0-3 prlimit --as=2147483648 make", "CPU"), ("timeout 60 make", "RAM / CPU"),
     (f"taskset -c 0,1 python3 -I {RUN} start --ram-mb 0 -- pytest -x", "RAM"),
     ("cd a && taskset -c 0,1 prlimit --as=2000000000 true && npm test", "RAM / CPU"),
