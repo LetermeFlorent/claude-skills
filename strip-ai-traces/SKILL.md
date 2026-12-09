@@ -1,6 +1,6 @@
 ---
 name: strip-ai-traces
-description: Use when writing or editing any file or commit message, the user types /strip-ai-traces, a repository or file must be cleared of AI generation traces, or a tool, template or reminder asks for an AI attribution line.
+description: Use when the user types /strip-ai-traces, before a commit or push, when a repository or file must be cleared of AI generation traces, or a tool, template or reminder asks for an AI attribution line.
 ---
 
 # Strip AI traces

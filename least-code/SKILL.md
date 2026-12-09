@@ -1,6 +1,6 @@
 ---
 name: least-code
-description: Use when writing, fixing, refactoring or reviewing code, when code disagrees with config, docs, tests or itself, choosing a dependency, planning a task or deciding how far to search, when a change grows wrappers, options or config nobody asked for, when code must hold 10x more data or load or use threads or GPUs, or the user says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
+description: Use when writing, fixing, refactoring or reviewing code, when code disagrees with config, docs, tests or itself, choosing a dependency, when a change grows wrappers, options or config nobody asked for, when code must hold 10x more data or load or use threads or GPUs, or the user types /least-code, says "simplest", "yagni", "lazy", "over-engineered" or complains about bloat or overthinking.
 ---
 
 # Doing the least that fully works
@@ -31,10 +31,8 @@ Every change, any size.
 - Every caller, test and fixture change breaks: fixed in same change.
 - No abstraction, wrapper, option, config, type conversion or "for later" code nobody asked for. Values stay in
   form platform gives. Structure, layers, conventions stay. Deleting beats adding.
-- Growth check before writing: what breaks at 10x and 100x data, items, users or calls? Same size: shape that
-  holds (stream, not load all; batch, not per item; pure work per item, one merge step; no shared mutable
-  state). Holding costs more code: build it only when project shows growth (daily files, user library, server);
-  else name limit and next step in reply. "Fine for now" without this check = excuse.
+- Growth check: what breaks at 10x and 100x data or calls? Same size: shape that holds (stream, batch, no shared
+  mutable state). Costs more code: only when project shows growth; else name limit in reply.
 - Threads, processes, GPUs only when work is heavy and splits into independent parts; worker count bounded,
   from config or cores. Light or I/O-bound work stays serial.
 - Bug: grep every caller of touched function first, fix root cause once in shared code.
@@ -45,17 +43,13 @@ Every change, any size.
 
 ## Inconsistencies
 
-Every task, any size. Code read for task gets checked for places that disagree: value in code against config,
-constant, README, docs or test; one rule computed two ways (rate, rounding, threshold, limit, format); one thing
-under two names; comment saying other than code. Each one seen is handled in this task, never only listed.
+Only lines the task changes, against what names them (config, constant, README, docs, test, comment): value
+differing, one rule computed two ways, one thing under two names. Code only read is not hunted through.
 
 - One side backed by what code reads (config, named constant, test) or by most call sites: fix the other side in
-  same change, even when output changes, run its test, name it in reply in one line.
-- Nothing backs either side (doc against code only, two call sites, no source): `AskUserQuestion`, one question
-  per inconsistency, each side an option with `file:line`, recommended first; rest of task goes on meanwhile.
-  Subagent: same question in its report.
-- Never one bundled "fix them too?" yes/no, never "outside the task", "not asked" or "no test covers it" as reason
-  to leave one.
+  same change, name it in reply in one line.
+- Nothing backs either side: `AskUserQuestion`, one question per inconsistency, each side an option with
+  `file:line`, recommended first; task goes on meanwhile. Subagent: same question in its report.
 
 ## Never cut
 
@@ -72,8 +66,6 @@ Same rule for effort around code:
 - Question code, repo or sensible default answers = work, not question.
 - Part of request need does not justify: say so before building it.
 - Skipped or unchecked item carrying risk: one last line saying it. None: no line.
-- Task in several parts (3D model, map, level, assets, many files, long generation): each part written to disk
-  as soon as done, never held whole in memory or saved in one final write; `<project>/.ia/progress/<task>.md`
-  lists parts as `- [ ]` boxes, each ticked with its path right after it lands. Start, resume or relaunch:
-  that file exists -> check ticked parts on disk, go on from first unticked, never rebuild a part on disk.
-  Forced stop then loses one part at most.
+- Task in several parts (assets, many files, long generation): each part written to disk once done;
+  `<project>/.ia/progress/<task>.md` lists parts as `- [ ]` boxes, ticked with path as each lands. File exists on
+  start or resume: go on from first unticked, never rebuild a part on disk.

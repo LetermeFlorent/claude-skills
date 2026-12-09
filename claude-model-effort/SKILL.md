@@ -1,6 +1,6 @@
 ---
 name: claude-model-effort
-description: Use when user types /claude-model-effort, before starting a subagent or workflow agent on a Claude model whose model or effort must be picked, when a task needs a stronger or cheaper model, or before max effort.
+description: Use when user types /claude-model-effort, before starting a workflow or several subagents at once, when a subagent needs a model or effort other than the session's, when a task needs a stronger or cheaper model, or before max effort.
 ---
 
 # Picking a Claude model and an effort level

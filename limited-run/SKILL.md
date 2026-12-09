@@ -1,6 +1,6 @@
 ---
 name: limited-run
-description: Use when the user types /limited-run, before starting a dev server, watcher, build or compile, test run, docker container or long command on a machine shared with other agent sessions, when RAM runs low or the PC slows down, when node, vite, vitest, jest, java, gradle or python processes were left running, before ending a turn or session that started processes, or when a GitHub Actions workflow is written, edited or slow.
+description: Use when the user types /limited-run, before starting a dev server, watcher, build or compile, test suite or docker container on a machine shared with other agent sessions, when RAM runs low or the PC slows down, when node, vite, vitest, jest, java, gradle or python processes were left running, when a server, watcher or job started this session still runs at the end of a turn, or when a GitHub Actions workflow is written, edited or slow.
 ---
 
 # Running task processes with a cap, then closing them
