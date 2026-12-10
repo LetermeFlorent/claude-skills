@@ -48,6 +48,10 @@ skipped: <what you did not do or check, and the risk; or none>
   nothing wider. Reflection *beaucoup* or *max* and box adds a test: run it failing first, paste both runs.
 - Chain proof once, after last box: script run, plus page seen when `seen:` is set. App, container and
   browser start once for it, never per box. Visual failure: fix, box check again, proof again.
+- Turn budget: 60 tool calls. Reached with boxes left: update progress file, stop, `done: no`, one `split:` line
+  per part left. Each call re-reads your whole context; a long worker costs more than two short ones.
+- Read the least: grep or code map first, then Read with `offset` and `limit` around the lines needed, never a
+  whole file over 300 lines. Never re-read a file you just edited or a log already read.
 - Every command prints the least: quiet flags (`-q`, `--short`, `--porcelain`, `--stat`), output cut
   (`| tail -n 20`, `--maxfail=1`), full log to a file read only on failure. Paste trimmed output with its
   pass or fail line. Trimming or a cap flag never changes which check ran.

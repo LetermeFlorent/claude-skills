@@ -71,7 +71,7 @@ language.
 
 | When | Skill |
 |---|---|
-| Whole run | terse-speech, least-code, loaded by their hooks |
+| Whole run | terse-speech, least-code, loaded by lead at start when no hook loads them |
 | Each percentage | progress-board, lead only |
 | Workers running | watch-subagents, lead only |
 | `~/.ia/away.md` exists (user typed `/away`) | away-mode: start questions take recommended option, logged |
@@ -128,6 +128,12 @@ One pass, in order.
    - Chain `proof:` = proof whole chain works, taken once after last box: script run, plus page seen when
      result is a page (`seen:`). Visual proof, container rebuild and app start happen there, never per box.
      Result nothing here can capture: `script only`.
+   - Claude model: every chain starts on Sonnet (Haiku when row's minimum is Haiku), whatever row's minimum
+     names, except rows Hard debugging, Security review, Rewrite or migration, Architecture and stack choices
+     and the `clean` chain.
+     Opus only through step up (lead rule 4). `model` set on every Agent call, never left out: left out, worker
+     inherits lead's model. Runs measured: 86 % of tokens on Opus.
+     Every step, at start or on failure, raises effort on Sonnet (up to high, never past row ceiling) before moving to Opus.
    - Starting setting from reflection: *peu* and *moyen* row minimum, *beaucoup* one step above, *max* two
      steps, never past ceiling, never `max` effort on Claude. Climbs only per lead rule 4.
    - `lessons:` = project skills whose `Use when` names a command, file or error of chain; picked from mapping
@@ -139,7 +145,8 @@ One pass, in order.
        kit lists as already failing stays), then proof of start answer on what done means, end to end. Row
        Running tests at minimum. New failure: fix box added to chain owning the file, `final` resent after.
      - `scout` then `optimise`, only on start answer optimise `yes`: reference/optimise-chains.md, Chains.
-     - `clean`: step 6, only when plan holds more than three code chains; else close worker runs the
+     - `clean`: step 6, only when plan holds more than three code chains or run changed queries, schema,
+       migrations, models, network calls or proxy config; else close worker runs the
        strip-ai-traces scan on changed files.
      - `close`: step 7.
    Nothing to do lives outside this file.

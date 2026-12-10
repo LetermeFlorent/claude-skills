@@ -51,3 +51,5 @@ Not tested yet either: resuming with `reprend` and the pull from GitHub that com
 Not tested yet either: the *rapide* mode, added after full runs proved too slow for small goals.
 
 One run after the token cut (Sonnet, add a function and its test): *rapide* picked, the box done by the lead with no helper, check run, one commit, about 28 000 tokens instead of about 3.6 million for a past small run. Not run since: a *complet* run with the run kit and clean pass skipped.
+
+Second token cut, after measuring 12 real runs (86 % of tokens on Opus, the 10 longest helpers out of 252 holding 31 % of tokens): every chain starts on Sonnet and climbs effort before moving to Opus, a helper stops at 60 tool calls and splits what is left, and helpers read only the lines they need. One dry run (Sonnet, plan only, no helper started) put every chain on Sonnet or Haiku and described the stop at 60 calls as written; the rule conflicts it found were fixed. Not run for real yet.
