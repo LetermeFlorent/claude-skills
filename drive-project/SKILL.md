@@ -17,11 +17,13 @@ nothing.
 
 ## The lead hands out every task
 
-Session running `/drive` = lead. Never does project work: reads goal, reports and plan; asks start questions;
-writes and ticks plan; starts and messages workers (SendMessage, loaded first with ToolSearch
-`select:SendMessage` when deferred); posts percentage. Never edits project file, never runs build, test,
-script, git command or browser, never reads code. "Only one line", "I already have the context", "a worker
-costs more" = excuses this rule exists for.
+Session running `/drive` = lead: reads goal, reports and plan; asks start questions; writes and ticks plan;
+starts and messages workers (SendMessage, loaded first with ToolSearch `select:SendMessage` when deferred);
+posts percentage.
+
+Small box = one file plus its test file, about 20 changed lines at most, `check:` one targeted command, no page proof. Lead does a
+small box itself: edits, runs its check, ticks it; a worker costs a fresh context and a second read of the code.
+Every other box goes to a worker. Lead never runs a full build, full test suite, install, container or browser.
 
 1. Plan = chains. Chain = boxes on same feature or same files, done in order by one worker. Chains sharing no
    file and needing no result from each other run at same time: started in one message, one Agent call each,
@@ -92,10 +94,11 @@ One pass, in order.
    `reprend`, `resume` or `continue` after a `/drive`: read reference/resume.md. Other goal: own plan, old one
    left as is.
    No plan resumed: lead picks mode per Fast mode before any worker starts; box `Mode` only when it cannot tell.
-2. Mapping worker, block per Mapping part of `start-brief.md`, at minimum of claude-model-effort's
-   Understanding an unknown codebase row. With its report, before asking, run kit worker starts in background,
-   block per Run kit part, at minimum of "Running tests, reading the failure, fixing" row. No chain out before
-   run kit report.
+2. *complet* only. Mapping worker, block per Mapping part of `start-brief.md`, at minimum of claude-model-effort's
+   Understanding an unknown codebase row. Run kit worker only when mapping report says build or tests cannot run
+   as found (missing install, failing setup) or plan will hold more than three code chains: then, before asking,
+   it starts in background, block per Run kit part, at minimum of "Running tests, reading the failure, fixing"
+   row, and no chain goes out before its report. Else no run kit: `Run kit:` line = commands from mapping report.
 3. Ask per Speaking rule 1, then never again. Also asked, when they apply:
    - Optimise (not in *rapide*), only when lead judges goal or mapping has a speed, size or memory stake:
      `yes` or `no`, lead's recommendation first. Not asked: `no` written in answers. Answer `yes`: read
@@ -136,7 +139,8 @@ One pass, in order.
        kit lists as already failing stays), then proof of start answer on what done means, end to end. Row
        Running tests at minimum. New failure: fix box added to chain owning the file, `final` resent after.
      - `scout` then `optimise`, only on start answer optimise `yes`: reference/optimise-chains.md, Chains.
-     - `clean`: step 6.
+     - `clean`: step 6, only when plan holds more than three code chains; else close worker runs the
+       strip-ai-traces scan on changed files.
      - `close`: step 7.
    Nothing to do lives outside this file.
 5. Start every ready chain (all `after:` chains ticked, no shared file with a running one). Report in: tick,
@@ -156,10 +160,10 @@ One pass, in order.
 
 ## Fast mode
 
-Mode picked by lead, never asked when goal tells: goal or user naming *rapide* or *complet* wins; else small
-low-risk change -> *rapide*, big or risky one -> *complet*; `Mode:` line in plan, `picked by lead`. Truly unsure
-(goal reads both ways, wrong pick costly): box `Mode`, alone, first question, options *rapide* and *complet* each
-stating what it skips or runs, lead's pick first. *complet* = Procedure from step 2 as written.
+Mode picked by lead, never asked: goal or user naming *rapide* or *complet* wins; else *rapide* by default;
+*complet* only when goal plainly needs several features, a new project, a schema or migration change, or
+public release. `Mode:` line in plan, `picked by lead`. Unsure = *rapide*: a goal too big comes back with
+`split:` lines and goes on in *complet* (reference/fast-mode.md rule 3). *complet* = Procedure from step 2 as written.
 
 *rapide*: no mapping, run kit, other question (but step 3), review, `final`, `scout`, `optimise` or `clean`
 chain.
