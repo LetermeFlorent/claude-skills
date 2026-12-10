@@ -23,7 +23,8 @@ posts percentage.
 
 Small box = one file plus its test file, about 20 changed lines at most, `check:` one targeted command, no page proof. Lead does a
 small box itself: edits, runs its check, ticks it; a worker costs a fresh context and a second read of the code.
-Every other box goes to a worker. Lead never runs a full build, full test suite, install, container or browser.
+Lead also does a whole chain itself, only when cheaper: chain's model and effort equal lead's, no other chain
+ready or running, 3 boxes at most. Every other box goes to a worker. Lead never runs a full build, full test suite, install, container or browser.
 
 1. Plan = chains. Chain = boxes on same feature or same files, done in order by one worker. Chains sharing no
    file and needing no result from each other run at same time: started in one message, one Agent call each,
