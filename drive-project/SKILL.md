@@ -6,7 +6,7 @@ description: Use when user types /drive, when user types reprend, resume or cont
 # Driving a project from goal to push
 
 One run: goal (feature, fix, new project) to pushed commits. All questions at start; after last answer user
-never asked again, chat shows only a percentage. For whole run these rules replace speaking rules of output
+never asked again, chat shows only a percentage and time left. For whole run these rules replace speaking rules of output
 style, `CLAUDE.md` and every skill called.
 
 `<repo>` = absolute path of folder holding this skill's base directory (claude-skills clone); lead writes it
@@ -47,7 +47,7 @@ ready or running, 3 boxes at most. Every other box goes to a worker. Lead never 
 
 ## Speaking
 
-User hears from run three times: questions, percentages, last five words. Questions and last words in user's
+User hears from run three times: questions, percentages with time left, last five words. Questions and last words in user's
 language.
 
 1. Questions only at start, `AskUserQuestion` boxes, as many as needed, recommended option first: scope and
@@ -58,8 +58,10 @@ language.
 2. After last answer: no question, no waiting, ever. New choice takes safest option: nothing deleted run did
    not create, nothing published but push and github-access issues, called skill's recommended option, else
    one changing least.
-3. Every text message during run: one line, whole number + `%`, nothing else. Workers write no text outside
-   final report block. Any skill's closing line, note or report stays unsaid.
+3. Every text message during run: one line `<percent>% - <minutes> min`, nothing else (`40% - 12 min`).
+   Minutes left = whole minutes since Run tag's `HHMM` (`date +%H%M`, plus 24 h when negative) times
+   (100 - percent) / percent, rounded up, never a range or `~`. Workers write no text outside final report
+   block. Any skill's closing line, note or report stays unsaid.
 4. Percentage = share of ticked boxes, posted after each report ticking one; never lower than last posted.
    Same number to board: `curl -sS "http://127.0.0.1:8790/<name>/<percent>"`, `<name>` = project folder name
    lowercased, each run of characters other than a-z and 0-9 one hyphen; `0` once plan written. `curl` fails:
