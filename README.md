@@ -47,4 +47,4 @@ Each line gives the command that starts the skill and what it does.
 
 ## License
 
-MIT, see `LICENSE`. Copyright (c) 2026 Florent Leterme.
+MIT, see `LICENSE`. Copyright (c) 2026 Dreyka Oas.
